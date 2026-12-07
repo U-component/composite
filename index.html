@@ -1,0 +1,265 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-Space 브리핑 12.8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9e3f7,#1b1530);--panel:light-dark(#faf8ff,#251d3d);--ink:light-dark(#0c1222,#eef1f8);--mute:light-dark(#566079,#97a0b8);--line:light-dark(#d3c9ec,#3a2f5a);--red:light-dark(#d62f22,#ff5a48);--blue:light-dark(#1a4fd6,#7aa2ff);--hero:#070a14;--heroInk:#eef1f8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1b1530;--panel:#251d3d;--ink:#eef1f8;--mute:#97a0b8;--line:#3a2f5a;--red:#ff5a48;--blue:#7aa2ff}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);font-weight:900;margin-bottom:18px}
+.num{font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+html{scroll-padding-top:72px}
+a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{background:var(--hero);color:var(--heroInk);background-image:radial-gradient(1200px 500px at 85% 0%,#1a2550 0%,transparent 60%),radial-gradient(600px 300px at 10% 100%,#2a1020 0%,transparent 70%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:stretch}
+.date{color:#97a0b8;font-size:15px;margin-bottom:14px}
+.date b{color:#ff5a48;font-weight:700}
+.hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:900;line-height:1.08}
+.lede{color:#c9cfdf;font-size:17px;margin:18px 0 0;max-width:34em}
+.today{margin-top:24px;border:1px solid #2b3558;border-radius:14px;padding:16px 18px;background:#0d1328}
+.today .t{font-size:14px;color:#97a0b8}
+.today p{margin:6px 0 0;font-size:15px;color:#dfe4f0}
+.today p+p{margin-top:8px;padding-top:8px;border-top:1px solid #1e2744}
+.hero .fig{min-height:400px}
+.figcap{font-size:13px;color:#8d96ad;margin-top:6px}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.hero .fig{min-height:340px}}
+
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.kpi{background:var(--panel);padding:20px}
+.kpi .v{font-size:clamp(28px,3.2vw,40px);font-weight:700;line-height:1.1}
+.kpi .v small{font-size:.5em;font-weight:500;margin-left:2px}
+.kpi .l{font-size:15px;font-weight:700;margin-top:6px}
+.kpi .d{font-size:14px;color:var(--mute);margin-top:2px}
+.up{color:var(--red)}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.kpis{grid-template-columns:1fr}}
+
+.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.card .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:6px}
+.tag{border:1px solid var(--line);border-radius:99px;padding:0 9px}
+.card h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.card p{margin:0;font-size:15.5px;color:var(--ink)}
+.card .why{margin-top:10px;font-size:14px;color:var(--mute)}
+.card .why b{color:var(--red);font-weight:700}
+@media(max-width:760px){.news{grid-template-columns:1fr}}
+.region{font-size:15px;color:var(--mute);margin:-8px 0 14px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.jump a{display:inline-flex;align-items:center;min-height:36px;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:4px 13px;color:var(--ink);background:var(--panel)}
+.jump a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.corner{margin-top:30px}
+.corner>h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:21px;font-weight:900;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+.corner>h3 small{font-size:14px;font-weight:500;color:var(--mute)}
+.cnote{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.none{font-size:15px;color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:14px 18px;margin:0}
+details.card summary{list-style:none;cursor:pointer;padding:18px 22px;border-radius:14px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:hover h3{text-decoration:underline;text-underline-offset:3px}
+details.card summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.more{font-size:13px;color:var(--blue)}
+.more::after{content:'내용·출처 보기 ▾'}
+details[open] .more::after{content:'접기 ▴'}
+.body{padding:0 22px 18px}
+.src1{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.src1 a{font-weight:700;overflow-wrap:anywhere}
+
+.bud{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,48px)}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.5em;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bar{height:16px;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.row:first-child .bar i{background:var(--red)}
+.row .num{text-align:right}
+.split{display:flex;height:44px;border-radius:8px;overflow:hidden;margin-top:14px;font-size:14px;font-weight:700}
+.split div{display:flex;align-items:center;justify-content:center;color:#fff}
+.legend{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-top:8px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:760px){.bud{grid-template-columns:1fr}.row{grid-template-columns:7.5em minmax(0,1fr) 4.8em;font-size:14px}}
+
+.watch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.w{border-top:3px solid var(--ink);padding-top:14px}
+.w .q{font-size:13px;color:var(--mute)}
+.w h3{font-size:18px;font-weight:700;margin:4px 0 6px}
+.w p{margin:0;font-size:15px}
+@media(max-width:860px){.watch{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap hgrid">
+  <div>
+   <div class="date">K-Space 데일리 브리핑 · <b>2026년 12월 8일 (화)</b></div>
+   <h1>총리가 꺼낸 ‘발사 수요’, 모레 제2우주센터로 답 나온다</h1>
+   <p class="lede">한성숙 총리가 어제 우주산업 간담회에서 발사체를 국가안보 핵심 인프라로 규정하고 발사 횟수 확대를 주문했습니다. 재사용 발사체 거점이 될 제2우주센터 입지는 9일 국가우주위원회 심의 뒤 발표되고, 오늘 개막하는 K-DEX에서는 한화가 자체 발사체 HLV(2029년 상용화 목표)를 앞세웁니다.</p>
+   <div class="today">
+    <div class="t">오늘 일정 · 12.8 (화)</div>
+    <p><b>K-DEX 2026 개막(12.8–11, 고양 킨텍스)</b> — 한화가 발사체·SAR 위성·AI를 묶은 우주 기반 통합 방산 구상을 공개합니다.</p>
+    <p><b>차세대발사체 80t급 메탄 엔진 PDR 2일차</b> — 대전 항우연, 예비설계 검토 마무리.</p>
+    <p><b>NASA–이탈리아 달 기지 계획 설명회</b> — 워싱턴 이탈리아 대사관, 한국시간 9일 01:00부터.</p>
+   </div>
+  </div>
+  <div>
+   <div class="fig"><svg id="trajsvg" role="img" aria-label="2026년부터 2035년까지 한국 우주 개발 로드맵 궤적"></svg></div>
+   <div class="figcap">주요 일정 궤적 · 우주항공청 발표와 언론 보도 기준, 일정은 변경될 수 있음</div>
+  </div>
+ </div>
+</header>
+
+<section class="band" style="padding-bottom:0">
+ <div class="wrap kpis">
+  <div class="kpi"><div class="v num">1,729<small>억 원</small></div><div class="l">고흥 우주발사체 국가산단</div><div class="d">약 152만㎡ · 11.25 계획 승인, 2032년까지 조성</div></div>
+  <div class="kpi"><div class="v num">46.8<small>km</small></div><div class="l">고흥 ‘우주선 철도’</div><div class="d">사업비 1조2000억 원 · 국가철도망 계획안 반영</div></div>
+  <div class="kpi"><div class="v num">64<small>기</small></div><div class="l">한화시스템 초고해상도 SAR 군집</div><div class="d">0.15m급 · K-DEX에서 구상 공개</div></div>
+  <div class="kpi"><div class="v num">120<small>회</small></div><div class="l">아마존, 뉴글렌 추가 발사 계약</div><div class="d">기존 포함 <span class="up num">144회</span> · 2029년부터</div></div>
+ </div>
+</section>
+
+<section class="band" id="domestic">
+ <div class="wrap">
+  <h2>국내 코너</h2>
+  <p class="region">정부부처 · 출연연 · 대학 · 기업 — 12.1–12.8 소식 중심</p>
+  <nav class="jump" aria-label="코너 바로가기"><a href="#gov">정부부처</a><a href="#gri">출연연</a><a href="#univ">대학</a><a href="#corp">국내 기업</a><a href="#nasa">NASA</a><a href="#jaxa">JAXA</a><a href="#esa">ESA</a><a href="#cnsa">CNSA</a><a href="#gcorp">해외 기업</a><a href="#data">데이터</a><a href="#watch">관전 포인트</a></nav>
+  <div id="dom"></div>
+ </div>
+</section>
+<section class="band" id="global" style="padding-top:0">
+ <div class="wrap">
+  <h2>해외 코너</h2>
+  <p class="region">NASA · JAXA · ESA · CNSA · 해외 기업</p>
+  <div id="glob"></div>
+ </div>
+</section>
+
+<section class="band" id="data" style="background:var(--panel);border-block:1px solid var(--line)">
+ <div class="wrap bud">
+  <div>
+   <h2>고흥, 발사 거점에 깔리는 돈</h2>
+   <div id="alloc"></div>
+   <p class="note">고흥 우주발사체 관련 확정·계획 인프라 사업비(억 원). 철도는 12.4 공청회를 거친 제5차 국가철도망 구축계획안(2026–2035) 반영 단계로, 최종 확정 전입니다.</p>
+  </div>
+  <div>
+   <h3 style="font-size:19px;font-weight:700">국가산단 1,729억 원 재원 분담</h3>
+   <div class="split"><div style="flex:70;background:var(--blue)">LH 70%</div><div style="flex:30;background:var(--red)">30%</div></div>
+   <div class="legend"><span>한국토지주택공사 <span class="num">1,210억</span></span><span>전남개발공사 <span class="num">519억</span></span></div>
+   <p class="note">고흥군 봉래면 약 152만㎡ 부지에 2032년까지 조성. 국토교통부가 11월 25일 계획을 승인했습니다.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="watch">
+ <div class="wrap">
+  <h2>이번 주 관전 포인트</h2>
+  <div class="watch">
+   <div class="w"><div class="q">12.9 (수)</div><h3>제2우주센터 입지 확정</h3><p>국가우주위원회가 선정위 평가 결과를 심의한 뒤 공식 발표합니다. 고흥 유력 보도가 나왔지만 우주청은 “미확정”이라는 입장이고, 선정 과정의 공정성 논란도 함께 지켜볼 대목입니다.</p></div>
+   <div class="w"><div class="q">한국시간 12.10 (목) 새벽</div><h3>베피콜롬보 궤도선 분리</h3><p>05:17쯤 분리 진행 여부를 결정하고, 분리에는 약 2시간 반이 걸립니다. 같은 날 18:00 ESA·JAXA 공동 브리핑이 예정돼 있습니다.</p></div>
+   <div class="w"><div class="q">12.16 이후(미확정)</div><h3>스타십 16차 비행</h3><p>항공교통 계획 자료에 ‘12.16 이후’로 잡혔지만 SpaceX 공식 발표는 아직 없습니다. 15차에서 놓친 부스터 타워 회수가 이번에 이뤄질지가 관심사입니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gov=[
+ {d:'12.7',t:'국무총리',h:'한성숙 총리 “발사체는 안보 핵심 인프라, 발사 늘려야”',p:'정부서울청사에서 우주산업 경쟁력 강화 간담회를 주재했습니다. 발사 횟수 확대, 민간 기술이전, 발사 인프라 확충, 민간 투자를 받쳐 줄 발사 수요 확보를 과제로 꼽았습니다. 우주청은 우주수송 역량 확대 전략을, 방위사업청은 국방우주 산업 육성 방안을 보고했고, 한화에어로스페이스·KAI·현대로템·컨텍·페리지에어로스페이스·무인탐사연구소가 참석했습니다.',w:'국방 수요를 민간 발사 시장의 기반으로 삼겠다는 신호.',s:['이투데이','https://www.etoday.co.kr/news/view/2657890']},
+ {d:'12.9 예정',t:'우주항공청 · 국가우주위',h:'제2우주센터 입지, 9일 국가우주위 심의 뒤 발표',p:'재사용 발사체 거점이 될 제2우주센터를 두고 고흥 선정 보도가 나오자, 우주청은 행정 절차가 남아 아직 확정되지 않았다고 밝혔습니다. 선정위원회 평가 결과를 국가우주위원회가 최종 심의한 뒤 공식 발표합니다. 평가 과정의 공정성 문제 제기에 대해서는 산·학·연 전문가가 정해진 기준으로 평가했다고 해명했습니다.',w:'차세대발사체·민간 발사 수요를 받을 두 번째 발사장의 향방이 이번 주 결정.',s:['한국사회복지저널','https://www.ksw-news.com/news/articleView.html?idxno=3073630']},
+ {d:'11.25 · 12.4',t:'국토부 · 인프라',h:'고흥 우주발사체 국가산단 승인, ‘우주선 철도’도 계획안 반영',p:'국토교통부가 고흥군 봉래면 약 152만㎡ 규모 국가산단 계획(총사업비 1729억 원, 2032년 조성)을 승인했습니다. 벌교–고흥–녹동 46.8km를 잇는 1조2000억 원 규모 철도는 4일 공청회를 거친 제5차 국가철도망 구축계획안에 포함됐습니다.',w:'발사장 주변 제조·물류 기반이 정부 계획에 들어가기 시작.',s:['재경일보','https://news.jkn.co.kr/post/1149925']}
+];
+const gri=[
+ {d:'12.7–8',t:'항우연 · 발사체',h:'80t급 메탄 엔진 예비설계 검토(PDR) 오늘 마무리',p:'대전 항우연에서 재사용 차세대발사체용 엔진의 설계와 개발 계획을 우주청·항우연·한화에어로스페이스와 산·학·연 전문가가 이틀간 점검합니다.',w:'통과하면 구성품 제작과 상세설계(CDR) 단계로 넘어갑니다.',s:['연합뉴스','https://www.koreancenter.or.kr/news/articleView.html?idxno=1449602']}
+];
+const corp=[
+ {d:'12.8–11',t:'한화 · K-DEX',h:'한화, 자체 발사체·SAR 군집 묶은 우주 방산 구상 공개',p:'오늘 개막하는 K-DEX 2026에서 한화에어로스페이스는 2029년 상용화를 목표로 한 자체 발사체 HLV를, 한화시스템은 0.15m급 초고해상도 SAR 위성과 64기 군집 계획을 내놓습니다. 위성 정보를 AI로 분석해 저궤도 위성통신망으로 육·해·공군에 전달하는 구상입니다.',w:'누리호·차세대발사체 체계종합에 이어 자체 발사체로 수송 시장 독자 진입을 노림.',s:['파이낸셜뉴스','https://www.fnnews.com/news/202612070951032085']},
+ {d:'12.1–3',t:'KAI · 위성',h:'수자원 위성 차중 5호 상세설계 검토, KAI에서 진행',p:'우주청과 기후에너지환경부가 KAI에서 차세대중형위성 5호 상세설계검토(CDR)를 열었습니다. 해상도 10m급·관측폭 120km급 C-밴드 영상레이더로 홍수·가뭄·녹조를 감시하며, 2028년 하반기 누리호 7차에 실릴 예정입니다.',w:'설계 확정 뒤 제작·조립·시험 단계로 진입.',s:['경기남부뉴스','https://www.gyeongginambu.com/news/article.html?no=52256']}
+];
+const nasa=[
+ {d:'12.7',t:'우주망원경',h:'로먼 우주망원경, 첫 과학 이미지 7장 공개',p:'AGU 연례회의에서 카리나 성운, 대마젤란은하, 우리은하 중심부 등 7장을 공개했습니다. 우리은하 중심부 모자이크는 100억 화소가 넘고 별 약 3억 개가 담겼습니다. 시운전이 약 1주 반 남았고 과학 관측은 1월 초 시작하며, 데이터는 12월 8일 공개됩니다.',w:'허블과 같은 2.4m 거울로 한 번에 허블의 100배 시야 — 일정보다 앞서 가는 대형 미션.',s:['Astronomy','https://www.astronomy.com/science/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/']},
+ {d:'12.8 (현지)',t:'달 기지',h:'NASA·이탈리아, 달 기지 계획 공동 설명',p:'아이작먼 청장과 이탈리아우주청(ASI)이 워싱턴 이탈리아 대사관에서 달 남극 상주 기지 계획을 설명합니다. NASA 계획은 2029년까지 로봇 탐사, 2029–2032년 기반시설, 2032년부터 장기 체류 거주시설의 3단계입니다. 아르테미스 3호 승무원 패널도 열립니다.',w:'ASI의 다목적 거주 모듈(운용 수명 10년)이 달 기지 핵심 구성품으로 자리 잡는지 확인.',s:['EconoTimes','https://econotimes.com/NASA-Italy-to-Discuss-Moon-Base-Plans-at-Dec-8-Washington-Event-1783422']}
+];
+const jaxa=[
+ {d:'12.2',t:'국제협력',h:'ESA·JAXA, 유럽–일본 우주기업 협력 틀 마련',p:'도쿄 니혼바시 스페이스 위크에서 서한을 교환하고, 일본 우주전략기금(10년간 1조 엔 규모)의 공동 지원 틀 아래 양측 기업 간 협력을 돕기로 했습니다. ESA는 ACCESS 프로그램의 BASS를 통해 파트너 연결과 사업 개발을 지원합니다.',w:'우주전략기금이 해외 기업과의 공동 사업으로 범위를 넓힘.',s:['NewSpace Economy','https://newspaceeconomy.ca/2026/12/04/esa-jaxa-cofunded-business-promotion-framework-2026/']},
+ {d:'11.20',t:'발사체',h:'H3 발사, 미쓰비시중공업으로 단계 이관',p:'JAXA는 H3 22형 발사를 앞으로 미쓰비시중공업이 법적 발사 주체로서 맡는다고 발표했습니다. 2027년 1월 11일 정보수집위성을 싣는 H3 11호기가 첫 사례이며, JAXA는 LE-9 Type2 개발과 H3 고도화에 집중합니다.',w:'일본 주력 발사체의 상업 운용 전환 — 한국 누리호 기술이전 모델과 비교할 만한 사례.',s:['Impress Watch','https://www.watch.impress.co.jp/docs/news/2158299.html']}
+];
+const esa=[
+ {d:'12.9–10',t:'JAXA 공동 · 수성',h:'베피콜롬보, 수성 궤도에서 두 궤도선 분리',p:'ESA 궤도선(MPO)과 JAXA ‘미오’가 한국시간 10일 새벽 분리됩니다. 11월 21일 궤도 진입은 소프트웨어 문제로 추력기가 일찍 꺼져 계획(58시간)보다 긴 75시간 주기 궤도에 들어갔지만, ESA는 분리 일정에 영향이 없다고 밝혔습니다. 16일에는 MPO에서 차양막 구조물을 떼어 냅니다.',w:'두 탐사선을 동시에 수성 궤도에 올리는 첫 임무의 마지막 관문.',s:['ESA','https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury']}
+];
+const cnsa=[
+ {d:'12.6',t:'재사용 발사체',h:'CNSA, ‘재사용 발사체 표준체계 1.0’ 발표',p:'개발·발사·회수·재사용 전 과정을 뒷받침하는 표준 체계로, 10개 1급 분야와 65개 2급 분야로 짜였습니다. 설계 분석·시험 검증·제조·발사 및 관제·회수·재사용 6개 임무 분야와 안전·감독 등 4개 지원 분야로 나뉩니다.',w:'국가와 상업 발사체 모두 재사용 경쟁에 들어간 중국이 규칙부터 정비.',s:['광명망(光明网)','https://m.gmw.cn/2026-12/06/content_1304592471.htm']}
+];
+const gcorp=[
+ {d:'12.3',t:'블루오리진 · 아마존',h:'아마존, 뉴글렌 발사 120회 추가 계약',p:'아마존 레오 2세대 위성 5000기 이상과 직접 통신(D2D) 위성을 2029년부터 쏘아 올립니다. 뉴글렌 7×2형 50회, 9×4형 70회로, 기존 24회까지 합치면 144회입니다. 다만 뉴글렌은 5월 말 정지 연소 시험 중 발사대 폭발로 발사가 멈춘 상태입니다.',w:'블루오리진이 아마존 레오 최대 발사 사업자로 — 스타링크와의 경쟁 구도가 뚜렷해짐.',s:['Via Satellite','https://www.satellitetoday.com/launch/2026/12/03/amazon-doubles-down-on-blue-origin-with-120-launch-order/']},
+ {d:'12.16 이후',t:'SpaceX · 스타십',h:'스타십 16차 비행, 12월 16일 이후 잠정 일정',p:'12월 3일 항공교통 계획 자료에 ‘12월 16일 이후’ 고위험 임무로 올라왔습니다. SpaceX의 공식 발표나 비행 계획은 아직 없습니다. 15차 비행에서는 스타십 2단을 타워로 회수했지만 부스터는 바다에 내려앉았습니다.',w:'15차 이후 약 한 달 만의 재비행이 될지 주목.',s:['Tesla North','https://teslanorth.com/2026/12/03/starship-flight-16-december-16-target']},
+ {d:'12.1',t:'SpaceX · 스타링크',h:'스타링크 위성 약 1000기 제어 폐기',p:'모든 위성이 지상과 상시 교신해야 한다는 새 운용 기준을 맞추지 못하는 위성을 대기권으로 내립니다. 미 우주사령부 등과 조율해 사람이 없는 해상 위에서 재진입시키며, 충돌 회피 기능은 하강 중에도 켜 둡니다.',w:'저궤도 혼잡 속 운용 기준 강화 — 대기권 재진입 영향 논의도 함께 커지는 중.',s:['Tesla North','https://teslanorth.com/2026/12/01/starlink-deorbit-1000-satellites-safety-rule/']}
+];
+const card=n=>`<details class="card"><summary><div class="meta"><span class="num">${esc(n.d)}</span><span class="tag">${esc(n.t)}</span></div><h3>${esc(n.h)}</h3><span class="more"></span></summary><div class="body"><p>${esc(n.p)}</p><div class="why"><b>의미</b> · ${esc(n.w)}</div>${n.s?`<div class="src1">출처 · ${esc(n.s[0])} · <a href="${esc(n.s[1])}" target="_blank" rel="noopener">원문 보기 ↗</a></div>`:''}</div></details>`;
+const corner=c=>`<div class="corner" id="${c.id}"><h3>${esc(c.t)}<small>${esc(c.s)}</small></h3>${c.n?`<p class="cnote">${esc(c.n)}</p>`:''}${c.items.length?`<div class="news">${c.items.map(card).join('')}</div>`:`<p class="none">새 소식 없음</p>`}</div>`;
+document.getElementById('dom').innerHTML=[
+ {id:'gov',t:'정부부처',s:'국무총리실 · 우주항공청 · 국토교통부',items:gov},
+ {id:'gri',t:'출연연',s:'항우연 · 천문연 · ETRI 등',n:'천문연·ETRI는 이번 주 새로 확인된 소식이 없습니다.',items:gri},
+ {id:'univ',t:'대학',s:'연구실·학생 위성',items:[]},
+ {id:'corp',t:'국내 기업',s:'체계종합 · 위성',items:corp}
+].map(corner).join('');
+document.getElementById('glob').innerHTML=[
+ {id:'nasa',t:'NASA',s:'미국 항공우주국',items:nasa},
+ {id:'jaxa',t:'JAXA',s:'일본 우주항공연구개발기구',n:'베피콜롬보 ‘미오’ 분리 소식은 ESA 코너에 정리했습니다. H3 이관은 11.20 발표로, 최근 동향으로 넣었습니다.',items:jaxa},
+ {id:'esa',t:'ESA',s:'유럽우주국',items:esa},
+ {id:'cnsa',t:'CNSA',s:'중국 국가항천국',items:cnsa},
+ {id:'gcorp',t:'해외 기업',s:'SpaceX · 블루오리진',items:gcorp}
+].map(corner).join('');
+
+const alloc=[['우주선 철도(계획안)',12000],['우주발사체 국가산단',1729]];
+const mx=alloc[0][1];
+document.getElementById('alloc').innerHTML=alloc.map(a=>`<div class="row"><span>${esc(a[0])}</span><div class="bar"><i style="width:${(a[1]/mx*100).toFixed(1)}%"></i></div><span class="num">${a[1].toLocaleString()}</span></div>`).join('');
+
+const ms=[
+ {y:2026.0,l:'이번 주',s:'PDR · 제2우주센터',hot:1},
+ {y:2027.0,l:'2027',s:'누리호 6차 · 군집위성'},
+ {y:2028.6,l:'2028 하반기',s:'누리호 7차 · 차중 5호'},
+ {y:2029.6,l:'2029',s:'한화 HLV 상용화 목표'},
+ {y:2031.5,l:'2031',s:'차세대발사체 1차'},
+ {y:2032.5,l:'2032',s:'달 착륙선 · 고흥 산단'},
+ {y:2035.0,l:'2035',s:'K-LEO 구축'}
+];
+const s=document.getElementById('trajsvg');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const narrow=W<520,pl=narrow?18:30,pr=narrow?18:30,pt=40,pb=46;
+ const x=y=>pl+(y-2026)/9*(W-pl-pr);
+ const yv=t=>H-pb-Math.pow((t-2026)/9,0.62)*(H-pt-pb);
+ let d='';for(let t=2026;t<=2035.001;t+=0.1){d+=(d?'L':'M')+x(t).toFixed(1)+' '+yv(t).toFixed(1)}
+ let stars='';for(let i=0;i<60;i++){const a=(i*97)%W,b=(i*53)%(H-pb);stars+=`<circle cx="${a}" cy="${b}" r="${i%7?0.8:1.4}" fill="#fff" opacity="${0.15+(i%5)*0.08}"/>`}
+ let ticks='';if(!narrow){for(let t=2026;t<=2035;t++)ticks+=`<text x="${x(t)}" y="${H-18}" fill="#6f7894" font-size="12" text-anchor="middle" font-family="Space Grotesk">${t}</text>`}
+ else{[2026,2030,2035].forEach(t=>ticks+=`<text x="${x(t)}" y="${H-18}" fill="#6f7894" font-size="12" text-anchor="${t==2026?'start':t==2035?'end':'middle'}" font-family="Space Grotesk">${t}</text>`)}
+ const pts=narrow?ms.filter((m,i)=>[0,2,4,6].includes(i)):ms;
+ let marks='';pts.forEach((m,i)=>{
+  const cx=x(m.y),cy=yv(m.y),above=i%2===0;
+  const anchor=cx<W*0.2?'start':cx>W*0.8?'end':'middle';
+  const ty=above?cy-30:cy+26;
+  marks+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${above?cy-18:cy+12}" stroke="#3a4670"/>`
+   +`<circle cx="${cx}" cy="${cy}" r="${m.hot?8:5}" fill="${m.hot?'#ff5a48':'#eef1f8'}" stroke="#070a14" stroke-width="2"/>`
+   +(m.hot?`<circle cx="${cx}" cy="${cy}" r="14" fill="none" stroke="#ff5a48" opacity=".5"><animate attributeName="r" values="8;18;8" dur="2.4s" repeatCount="indefinite"/></circle>`:'')
+   +`<text x="${cx}" y="${ty}" text-anchor="${anchor}" font-size="12" fill="${m.hot?'#ff8f80':'#97a0b8'}" font-family="Space Grotesk">${esc(m.l)}</text>`
+   +`<text x="${cx}" y="${ty+15}" text-anchor="${anchor}" font-size="${narrow?12:13}" fill="#eef1f8" font-family="Noto Sans KR" font-weight="500">${esc(m.s)}</text>`;
+ });
+ s.innerHTML=`<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff5a48"/><stop offset="1" stop-color="#7aa2ff"/></linearGradient></defs>${stars}<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="#222a40"/>${ticks}<path d="${d}" fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>${marks}`;
+};
+new ResizeObserver(draw).observe(s);
+}
+</script>
+</body>
+</html>
+
+</body></html>
