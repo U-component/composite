@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-Space 브리핑 12.9</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 관제실 아침 브리핑 — 간결, 사실 중심
+   IDEA: 발사 관제 콘솔의 비행 궤적 기록지
+   PICTURE: 2026→2035 한국 우주 로드맵 상승 궤적
+   COLOUR/TYPE: 라벤더 바탕, 깊은 우주색 히어로, 적색 하나 / Noto Sans KR 900 + Space Grotesk 숫자
+   LAYOUT: 히어로 → 수치 → 국내·해외 코너 → 데이터 → 관전 포인트 */
+:root{color-scheme:light dark;--bg:light-dark(#e9e3f7,#1b1530);--panel:light-dark(#faf8ff,#251d3d);--ink:light-dark(#0c1222,#eef1f8);--mute:light-dark(#566079,#a8a3c0);--line:light-dark(#d3c9ec,#3a2f5a);--red:light-dark(#d62f22,#ff5a48);--blue:light-dark(#1a4fd6,#8fb0ff);--hero:#070a14;--heroInk:#eef1f8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);font-weight:900;margin-bottom:18px}
+.num{font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+html{scroll-padding-top:72px}
+a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--hero);color:var(--heroInk);background-image:radial-gradient(1200px 500px at 85% 0%,#1a2550 0%,transparent 60%),radial-gradient(600px 300px at 10% 100%,#2a1020 0%,transparent 70%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:stretch}
+.date{color:#97a0b8;font-size:15px;margin-bottom:14px}
+.date b{color:#ff5a48;font-weight:700}
+.hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:900;line-height:1.08}
+.lede{color:#c9cfdf;font-size:17px;margin:18px 0 0;max-width:34em}
+.today{margin-top:24px;border:1px solid #2b3558;border-radius:14px;padding:16px 18px;background:#0d1328}
+.today .t{font-size:14px;color:#97a0b8}
+.today p{margin:6px 0 0;font-size:15px;color:#dfe4f0}
+.today p+p{margin-top:8px;padding-top:8px;border-top:1px solid #1e2744}
+.hero .fig{min-height:400px}
+.figcap{font-size:13px;color:#8d96ad;margin-top:6px}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.hero .fig{min-height:340px}}
+</style>
+<header class="band hero">
+ <div class="wrap hgrid">
+  <div>
+   <div class="date">K-Space 데일리 브리핑 · <b>2026년 12월 9일 (수)</b></div>
+   <h1>재사용 발사체의 집, 오늘 주소가 정해진다</h1>
+   <p class="lede">국비 약 1조 1400억 원이 들어갈 제2우주센터 입지가 오늘 국가우주위원회에서 고흥과 제주 중 한 곳으로 결정됩니다. 해외에서는 블루오리진이 첫 외부 투자로 100억 달러 이상을 모았고, 베피콜롬보는 내일 새벽 수성 궤도에서 두 궤도선으로 나뉩니다.</p>
+   <div class="today">
+    <div class="t">오늘 일정 · 12.9 (수)</div>
+    <p><b>제6회 국가우주위원회</b> — 제2우주센터 건립지 최종 심의·발표, 차기 부위원장 선출.</p>
+    <p><b>K-DEX 2026 2일차(12.8–11, 고양 킨텍스)</b> — 한화·KAI·LIG D&amp;A 우주·방산 전시.</p>
+    <p><b>베피콜롬보 궤도선 분리 결정</b> — 한국시간 10일 05:17 진행 여부 결정, 07:47쯤 분리 예정.</p>
+   </div>
+  </div>
+  <div>
+   <div class="fig"><svg id="trajsvg" role="img" aria-label="2026년부터 2035년까지 한국 우주 개발 로드맵 궤적"></svg></div>
+   <div class="figcap">주요 일정 궤적 · 우주항공청 발표와 언론 보도 기준, 일정은 변경될 수 있음</div>
+  </div>
+ </div>
+</header>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.kpi{background:var(--panel);padding:20px}
+.kpi .v{font-size:clamp(28px,3.2vw,40px);font-weight:700;line-height:1.1}
+.kpi .v small{font-size:.5em;font-weight:500;margin-left:2px}
+.kpi .l{font-size:15px;font-weight:700;margin-top:6px}
+.kpi .d{font-size:14px;color:var(--mute);margin-top:2px}
+.up{color:var(--red)}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.kpis{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-bottom:0">
+ <div class="wrap kpis">
+  <div class="kpi"><div class="v num">1조1400<small>억 원</small></div><div class="l">제2우주센터 국비</div><div class="d">2028년 착공 · 2034년 준공 목표</div></div>
+  <div class="kpi"><div class="v num">10<small>회+</small></div><div class="l">재사용발사체 연간 발사 목표</div><div class="d">2030년대 중후반부터</div></div>
+  <div class="kpi"><div class="v num">1400<small>억 달러</small></div><div class="l">블루오리진 기업가치</div><div class="d">첫 외부 투자 <span class="up num">100억 달러+</span></div></div>
+  <div class="kpi"><div class="v num">2036</div><div class="l">ESA 유럽 유인 발사 목표</div><div class="d">15일 로마 각료회의서 정치적 승인 요청</div></div>
+ </div>
+</section>
+
+<style>
+.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.card .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:6px}
+.tag{border:1px solid var(--line);border-radius:99px;padding:0 9px}
+.card h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.card p{margin:0;font-size:15.5px;color:var(--ink)}
+.card .why{margin-top:10px;font-size:14px;color:var(--mute)}
+.card .why b{color:var(--red);font-weight:700}
+@media(max-width:760px){.news{grid-template-columns:1fr}}
+.region{font-size:15px;color:var(--mute);margin:-8px 0 14px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.jump a{display:inline-flex;align-items:center;min-height:36px;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:4px 13px;color:var(--ink);background:var(--panel)}
+.jump a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.corner{margin-top:30px}
+.corner>h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:21px;font-weight:900;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+.corner>h3 small{font-size:14px;font-weight:500;color:var(--mute)}
+.cnote{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+details.card summary{list-style:none;cursor:pointer;padding:18px 22px;border-radius:14px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:hover h3{text-decoration:underline;text-underline-offset:3px}
+details.card summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.more{font-size:13px;color:var(--blue)}
+.more::after{content:'내용·출처 보기 ▾'}
+details[open] .more::after{content:'접기 ▴'}
+.body{padding:0 22px 18px}
+.src1{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.src1 a{font-weight:700;overflow-wrap:anywhere}
+</style>
+<section class="band" id="domestic">
+ <div class="wrap">
+  <h2>국내 코너</h2>
+  <p class="region">정부부처 · 출연연 · 대학 · 기업 — 12.3–12.9 소식 중심</p>
+  <nav class="jump" aria-label="코너 바로가기"><a href="#gov">정부부처</a><a href="#gri">출연연</a><a href="#univ">대학</a><a href="#corp">국내 기업</a><a href="#nasa">NASA</a><a href="#jaxa">JAXA</a><a href="#esa">ESA</a><a href="#cnsa">중국</a><a href="#gcorp">해외 기업</a><a href="#data">고흥 vs 제주</a><a href="#watch">관전 포인트</a></nav>
+  <div id="dom"></div>
+ </div>
+</section>
+<section class="band" id="global" style="padding-top:0">
+ <div class="wrap">
+  <h2>해외 코너</h2>
+  <p class="region">NASA · JAXA · ESA · 중국(CNSA 등) · 해외 기업</p>
+  <div id="glob"></div>
+ </div>
+</section>
+
+<style>
+.vs{display:grid;grid-template-columns:8em minmax(0,1fr) minmax(0,1fr);border-top:2px solid var(--ink)}
+.vs>div{padding:12px 10px;border-bottom:1px solid var(--line);font-size:15px}
+.vs .h{font-weight:900;font-size:17px}
+.vs .k{color:var(--mute);font-size:14px}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:600px){.vs{grid-template-columns:5.5em minmax(0,1fr) minmax(0,1fr)}.vs>div{font-size:14px;padding:10px 6px}}
+</style>
+<section class="band" id="data" style="background:var(--panel);border-block:1px solid var(--line)">
+ <div class="wrap">
+  <h2>고흥 vs 제주, 무엇을 비교했나</h2>
+  <div class="vs">
+   <div></div><div class="h">전남광주 고흥</div><div class="h">제주 서귀포 중문</div>
+   <div class="k">제안 방식</div><div>나로우주센터 인근 육상 발사장</div><div>앞바다 바지선·해상 플랫폼 발사장 + 항만 배후 지원시설</div>
+   <div class="k">강점</div><div>기존 발사 인프라·국가산단 연계, 고흥–사천–대전 우주 클러스터</div><div>주변국 영공과 멀어 발사 방향 선택 폭이 넓음</div>
+   <div class="k">약점</div><div>일본·중국·필리핀 영공 탓에 발사 방향 제한, 나로센터와 동시 운영 시 주민 불편 우려</div><div>대규모 육상 부지가 없어 요건(반경 3km 무민가, 150만~170만 평) 충족 논란, 기상·해상 교통</div>
+  </div>
+  <p class="note">우주항공청은 발사 운용성, 인프라 구축 여건, 입지·사회 여건을 종합 평가했습니다. 당초 10월 발표 예정이던 결과는 두 달가량 늦어졌습니다.</p>
+ </div>
+</section>
+
+<style>
+.watch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.w{border-top:3px solid var(--ink);padding-top:14px}
+.w .q{font-size:13px;color:var(--mute)}
+.w h3{font-size:18px;font-weight:700;margin:4px 0 6px}
+.w p{margin:0;font-size:15px}
+@media(max-width:860px){.watch{grid-template-columns:1fr}}
+</style>
+<section class="band" id="watch">
+ <div class="wrap">
+  <h2>이번 주 관전 포인트</h2>
+  <div class="watch">
+   <div class="w"><div class="q">12.9 (수) 오늘</div><h3>제2우주센터 발표</h3><p>고흥 유력 보도에 우주청은 “미확정”이라는 입장입니다. 결과와 함께 선정위원회 공정성 논란이 어떻게 정리될지도 지켜볼 대목입니다.</p></div>
+   <div class="w"><div class="q">12.10 (목) 새벽</div><h3>베피콜롬보 궤도선 분리</h3><p>05:17 진행 여부 결정, 07:47쯤 분리. 도플러 신호와 미오·MPO 첫 교신으로 성공을 확인합니다.</p></div>
+   <div class="w"><div class="q">12.15 (화)</div><h3>ESA 로마 각료회의</h3><p>유럽 독자 유인 발사(2036년 목표)에 대한 정치적 승인이 걸렸습니다. 큰 예산 결정은 2028년 각료회의로 넘어갑니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gov=[
+ {d:'12.9 오늘',t:'국가우주위원회 · 우주항공청',h:'제2우주센터 건립지, 오늘 최종 심의·발표',p:'제6회 국가우주위원회가 고흥과 제주 중문(해상 발사) 가운데 건립지를 의결합니다. 선정위원회가 고흥을 사실상 낙점했다는 보도가 나오자 우주청은 7일 설명자료에서 아직 확정되지 않았고 행정 절차를 진행 중이라고 밝혔습니다. 선정위원 이해충돌 논란에는 평가 지표에 따라 공정하게 비교했다고 해명했습니다. 이날 차기 부위원장도 선출합니다.',w:'2028년 착공·2034년 준공, 재사용발사체 연 10회 이상 운용의 출발점.',s:['이투데이','https://www.etoday.co.kr/news/view/2657664']},
+ {d:'12.2 보도',t:'사업 규모',h:'제2우주센터, 국비 1조 1400억 원 규모',p:'재사용발사체 전용 발사장·착륙장과 조립동 등 지원시설을 2028년부터 2034년까지 짓는 사업입니다. 우주청은 8월 공모를 마감하고 10월 발표할 계획이었지만 후보지 검토가 길어졌습니다.',w:'누리호 이후 민간 발사 수요를 받을 두 번째 국가 발사장.',s:['아시아경제','https://view.asiae.co.kr/article/2026120207354156850']}
+];
+const gri=[
+ {d:'12.7',t:'항우연 · 국제협력',h:'항우연, 타지키스탄 ‘K-공간정보’ 기획연구 착수',p:'KOICA와 우주청 지원으로 두샨베에서 타지키스탄 국토관리위원회와 착수회의를 열었습니다. 위성·드론 기반 공간정보 구축과 국토 활용 로드맵, AI 데이터 활용 모델, 현지 인력 양성을 다루며 지오스토리가 함께합니다.',w:'위성 데이터 서비스가 ODA를 통해 중앙아시아 인프라 시장으로 나가는 사례.',s:['굿모닝충청','https://www.goodmorningcc.com/news/articleView.html?idxno=457369']},
+ {d:'12.7–8',t:'항우연 · 발사체',h:'80t급 메탄 엔진 예비설계 검토 종료',p:'우주청과 항우연이 엔진 주요 부품의 예비설계, 성능 시험·검증 방안, 엔진 시험시설 구축과 제작 일정을 이틀간 점검했습니다. 검토 결과는 아직 공식 발표되지 않았습니다.',w:'통과 시 구성품 제작과 상세설계(CDR) 단계로 진입.',s:['우주항공청','https://www.kasa.go.kr/']}
+];
+const univ=[
+ {d:'12.4 (8일 발표)',t:'경상국립대',h:'학부생 91명, 8개월 우주항공 연구 결과 발표',p:'우주항공대학과 글로컬대학사업단이 19개 팀의 RE-Meet 연구경험 프로젝트 결과보고회를 열었습니다. 틸트윙 UAM 항공기의 낙뢰 영향 연구가 최우수상을, 3D 프린팅 시편 파손 해석과 헬기 배기 적외선 저감 연구가 우수상을 받았습니다.',w:'사천 우주항공 클러스터 인재를 학부 단계부터 연구 현장에 붙이는 모델.',s:['서울신문','https://www.seoul.co.kr/news/society/education-news/2026/12/08/20261208500249']},
+ {d:'12.3',t:'숭실대 · 위성 부품',h:'위성 자세제어 모터 설계 계산 99.5% 단축',p:'민선기 교수팀이 제어모멘트자이로(CMG)용 모터 성능을 예측하는 하이브리드 해석 모델을 개발했습니다. 정밀 시뮬레이션보다 계산 시간이 약 99.5% 줄었고, 진동·소음 원인인 토크리플 예측 오차는 약 89% 감소했습니다.',w:'고성능 위성 구동부 설계 기간과 비용을 줄일 국산 기반 기술.',s:['파이낸셜뉴스','https://www.fnnews.com/news/202612031521189464']}
+];
+const corp=[
+ {d:'12.8–11',t:'한화 · K-DEX',h:'한화, 발사체–위성–우주 AI 데이터센터 잇는 구상 공개',p:'한화에어로스페이스는 2029년 상용화를 목표로 한 독자 발사체 HLV를, 한화시스템은 0.15m급 초고해상 SAR 위성과 64기 군집 계획을 내놨습니다. 위성 데이터를 우주 AI 데이터센터에서 분석해 저궤도 통신망 K-LEO로 육·해·공군에 전달하는 구조입니다.',w:'체계종합을 넘어 발사·위성·데이터를 한 그룹 안에서 수직계열화하려는 전략.',s:['데일리안','https://www.dailian.co.kr/news/view/1723850']},
+ {d:'12.8',t:'KAI · 오픈이노베이션',h:'KAI, 시너지IB투자와 항공우주 유망기업 발굴',p:'K-DEX 현장에서 3년간 협약을 맺었습니다. KAI가 AI·시뮬레이션 등 필요한 기술을 제시하면 투자사가 기업을 찾아 투자 유치와 기술이전을 돕습니다. KAI 부스에는 차세대중형위성과 저궤도 통신위성도 전시됐습니다.',w:'정부 과제 중심이던 협력을 민간 투자 영역으로 확대.',s:['아시아경제','https://view.asiae.co.kr/article/2026120817015510720']},
+ {d:'12.8 발표',t:'스페이스네트워크',h:'인도네시아 APT와 위성 네트워크 협력 MOU',p:'인도네시아 위성통신 기업과 통신 음영지역·기업 대상 서비스 모델을 함께 만들기로 했습니다. 목표 시장과 용량, 지상 인프라·인허가 로드맵을 공동 작성하고 18개월 안에 상용 계약을 맺는 것이 목표입니다.',w:'국내 위성통신 사업의 동남아 진출 시도.',s:['연합뉴스(서플 요약)','https://supple.kr/news/cmxe1ktr7efwfdgw0itulk8i9']}
+];
+const nasa=[
+ {d:'12.8',t:'의회 · 정책',h:'NASA 수권법 최종 합의, 영구 달 기지 첫 승인',p:'상원 상무위원회와 하원 과학위원회가 NASA 수권법 최종안에 합의했습니다. 영구 달 기지를 처음으로 승인하고 국제우주정거장(ISS) 운용을 연장하며 상업 우주정거장을 지원하는 내용입니다.',w:'아르테미스 이후 달 상주 계획에 법적 근거가 생기는 단계.',s:['미 상원 상무위원회','https://commerce.senate.gov/press/dem/release/nasa-authorization-act-of-2026-ensures-u-s-will-remain-global-leader-in-space-exploration']},
+ {d:'12.7',t:'우주망원경',h:'로먼 우주망원경 첫 이미지 공개',p:'8월 30일 발사된 로먼 우주망원경이 카리나 성운 복합체 등 첫 이미지를 공개했습니다. 코로나그래프로 밝은 별의 빛을 가려 외계행성을 직접 촬영할 수 있는 성능도 시연했습니다.',w:'암흑에너지·암흑물질 탐사용 광시야 관측의 본격 시작.',s:['NASA APOD','https://science.nasa.gov/image-article/apod-2026-december-8-carina-nebula-complex-from-roman-space-telescope/']},
+ {d:'12.8',t:'태양권',h:'IMAP, 태양계 경계에서 새 구조 발견',p:'성간 지도 탐사선 IMAP의 첫 6개월 관측 결과가 나왔습니다. 태양이 만든 거대한 풍선 모양 보호막인 태양권의 형태와 새로운 구조를 보여 줬습니다.',w:'우주방사선 환경 이해 — 유인 심우주 탐사의 안전과 직결.',s:['NASA','https://www.nasa.gov/news/recently-published/']},
+ {d:'12.8 (현지)',t:'국제협력',h:'NASA·이탈리아, 달 기지 계획 업데이트',p:'이탈리아 우주의 날 행사에서 아이작먼 NASA 청장과 이탈리아 대사, 이탈리아우주청이 달 기지 협력 현황을 설명했습니다.',w:'달 기지 구성 요소를 맡을 국제 파트너 구도가 구체화.',s:['SpacePolicyOnline','https://spacepolicyonline.com/events/nasa-and-italy-update-moon-base-plans-dec-8-2026-dc/']}
+];
+const jaxa=[
+ {d:'11.26 발표',t:'보급선',h:'HTV-X, 개발 종료하고 양산·운용 체제로',p:'1호기 임무로 성공 기준을 충족했다고 보고 개발 프로젝트를 마무리했습니다. 후속 제작과 운용은 상설 조직이 맡으며, NASA와 조율해 4~6호기가 추가됐습니다.',w:'일본 ISS 보급 능력이 장기 운용 단계로 전환.',s:['NewSpace Economy','https://newspaceeconomy.ca/2026/11/27/jaxa-htv-x-development-closeout-continuing-operations/']},
+ {d:'11.24 발표',t:'보안',h:'지구관측 데이터 공개 시스템 해킹, 계정 2000건 유출',p:'강수·기상 데이터를 제공하는 공개 시스템에 무단 접근이 확인돼 이용자 2000명의 계정명과 암호화된 비밀번호가 유출됐습니다. 관측 데이터 접근 흔적은 없었고, 시스템은 11월 18일부터 멈춰 있으며 복구 일정은 미정입니다.',w:'우주기관 사이버 보안 — 국내 위성 데이터 서비스도 참고할 사례.',s:['정리 블로그(JAXA 발표 인용)','https://atsoho.com/blog/jaxa-data-breach']}
+];
+const esa=[
+ {d:'12.10 새벽(한국)',t:'JAXA 공동 · 수성',h:'베피콜롬보, 오늘 밤 궤도선 분리 결정',p:'다름슈타트 관제센터가 한국시간 10일 05:17에 진행 여부를 결정하고, 승인되면 약 2시간 반 뒤 ESA 궤도선(MPO)이 JAXA 미오를 내보냅니다. 운동을 드러내는 도플러 신호, 미오의 첫 송신, MPO의 첫 송신 세 가지로 성공을 확인합니다.',w:'두 탐사선이 동시에 수성 궤도를 도는 첫 임무의 마지막 관문.',s:['GeekRadar','https://geekradar.co/article/bepicolombo-mercury-mio-mpo-separation-three-radio-signals']},
+ {d:'12.8 브리핑',t:'유인 탐사',h:'ESA, 2036년 유럽 독자 유인 발사 추진',p:'15일 로마 중간 각료회의에서 23개 회원국에 유럽 땅에서 우주비행사를 쏘아 올릴 역량 준비에 대한 정치적 지지를 요청합니다. 기존 예산 2억 6000만 유로를 승무원 수송, 오리온 서비스 모듈, 신속 달 임무 준비에 재배정하는 안입니다. ESA는 예산이 아닌 정치적 결정이라고 설명했습니다.',w:'큰 예산 결정은 2028년 정식 각료회의 — 이번엔 방향 설정.',s:['tafs.uz','https://tafs.uz/en/2026/12/08/esa-to-ask-member-states-to-approve-astronaut-launches-from-european-territory']}
+];
+const cnsa=[
+ {d:'12.8 보도',t:'유인 · 우주외교',h:'톈궁에 첫 외국인 우주인, 파키스탄 출신',p:'선저우 24호에 탑승한 파키스탄의 무함마드 지샨 알리가 톈궁 우주정거장을 방문한 첫 외국인 우주인이 됐습니다. ISS 퇴역을 앞두고 중국이 우주 협력을 외교 수단으로 넓히고 있다는 분석이 나옵니다.',w:'ISS 이후 궤도 접근권을 둘러싼 미·중 협력국 경쟁.',s:['CNBC','https://www.cnbc.com/2026/12/08/china-us-space-diplomacy-moon.html']},
+ {d:'12.8 보도',t:'군사 위성',h:'실험위성 ‘스옌 33호’ 영상 공개, 위성 요격 논란',p:'민간 위성영상 기업이 중국 실험위성 스옌 33호 영상을 공개했습니다. 이 위성과 요격 시험이 우주 무기 논쟁의 중심에 섰고, 미 국방정보국은 10월 보고서에서 중국의 대위성 무기 개발을 경고했습니다.',w:'우주 안보 경쟁이 국내 위성 방어·감시 수요로 이어지는 배경.',s:['GV Wire(NYT 전재)','https://gvwire.com/2026/12/08/new-images-of-attack-satellite-highlight-chinas-rapid-space-advances/']},
+ {d:'12.14 잠정',t:'발사체',h:'창정 10A 첫 시험 발사 일정 거론',p:'발사 일정 집계 사이트에 원창발사장 12월 14일로 올라 있습니다. 신형 유인우주선 멍저우의 저궤도 시제기를 실을 것으로 예상되며, 공식 발표는 아직 없습니다.',w:'중국 유인 달 착륙용 발사체 계열의 첫 비행 여부.',s:['RocketLaunch.org','https://rocketlaunch.org/launch-schedule/china-aerospace-science-and-technology-corporation']}
+];
+const gcorp=[
+ {d:'12.7',t:'블루오리진',h:'첫 외부 투자 100억 달러+, 기업가치 약 1400억 달러',p:'코투와 베이조스가 공동 주도했고 아마존·엔비디아·오픈AI·골드만삭스 등이 참여했습니다. 자금은 뉴글렌 고빈도 발사와 위성군 테라웨이브·프로젝트 선라이즈에 쓰입니다. 뉴글렌은 5월 발사대 폭발 이후 아직 비행하지 않았습니다.',w:'SpaceX 상장(6월) 이후 대형 경쟁사의 실탄 확보.',s:['CNBC','https://cnbc.com/2026/12/07/blue-origin-funding-round-valuation.html']},
+ {d:'12.7',t:'SpaceX · 로켓랩',h:'미 우주군, 로켓랩 제작 위성 발사에 SpaceX 선정',p:'우주개발청(SDA) 임무를 국가안보 발사 프로그램으로 SpaceX에 맡겼습니다. 발사 시장에서 경쟁하는 두 회사가 위성 제작과 발사로 한 임무에 묶였습니다.',w:'위성 제작과 발사의 분리 발주 — 국내 방산 위성 사업에도 시사점.',s:['24/7 Wall St.','https://247wallst.com/investing/2026/12/08/elon-musks-spacex-will-launch-rocket-labs-satellites-for-the-space-force-rocket-lab-just-rose-4-heres-what-it-means-for-a-65-year-old-with-100000-in-rocket-lab/']},
+ {d:'12.8',t:'아마존 레오',h:'UAE 스페이스42와 저궤도 광대역 서비스 협약',p:'아랍에미리트에서 대용량 저궤도 위성 광대역 서비스를 함께 제공하기로 했습니다. UAE 우주전략 2031과 연계됩니다.',w:'스타링크와의 중동 시장 경쟁 본격화.',s:['GlobeNewswire','https://www.globenewswire.com/news-release/2026/12/08/3416907/0/ko/%EC%8A%A4%ED%8E%98%EC%9D%B4%EC%8A%A442%EC%99%80-%EC%95%84%EB%A7%88%EC%A1%B4-%EB%A0%88%EC%98%A4-uae-%EB%82%B4-%EC%A0%80%EA%B6%A4%EB%8F%84-%EC%9C%84%EC%84%B1-%EA%B4%91%EB%8C%80%EC%97%AD-%ED%86%B5%EC%8B%A0-%EC%84%9C%EB%B9%84%EC%8A%A4-%EA%B5%AC%EC%B6%95.html']}
+];
+const card=n=>`<details class="card"><summary><div class="meta"><span class="num">${esc(n.d)}</span><span class="tag">${esc(n.t)}</span></div><h3>${esc(n.h)}</h3><span class="more"></span></summary><div class="body"><p>${esc(n.p)}</p><div class="why"><b>의미</b> · ${esc(n.w)}</div>${n.s?`<div class="src1">출처 · ${esc(n.s[0])} · <a href="${esc(n.s[1])}" target="_blank" rel="noopener">원문 보기 ↗</a></div>`:''}</div></details>`;
+const corner=c=>`<div class="corner" id="${c.id}"><h3>${esc(c.t)}<small>${esc(c.s)}</small></h3>${c.n?`<p class="cnote">${esc(c.n)}</p>`:''}<div class="news">${c.items.map(card).join('')}</div></div>`;
+document.getElementById('dom').innerHTML=[
+ {id:'gov',t:'정부부처',s:'국가우주위원회 · 우주항공청',items:gov},
+ {id:'gri',t:'출연연',s:'항우연 · 천문연 · ETRI 등',n:'천문연·ETRI는 이번 주 새로 확인된 소식이 없습니다.',items:gri},
+ {id:'univ',t:'대학',s:'연구실 · 인재 양성',items:univ},
+ {id:'corp',t:'국내 기업',s:'체계종합 · 위성 · 통신',items:corp}
+].map(corner).join('');
+document.getElementById('glob').innerHTML=[
+ {id:'nasa',t:'NASA',s:'미국 항공우주국 · 의회',items:nasa},
+ {id:'jaxa',t:'JAXA',s:'일본 우주항공연구개발기구',n:'이번 주 새 발표가 적어 11월 말 발표를 최근 동향으로 넣었습니다. 베피콜롬보 ‘미오’ 분리는 ESA 코너에 정리했습니다.',items:jaxa},
+ {id:'esa',t:'ESA',s:'유럽우주국',items:esa},
+ {id:'cnsa',t:'중국',s:'CNSA · 유인우주국 · 군사 위성',items:cnsa},
+ {id:'gcorp',t:'해외 기업',s:'블루오리진 · SpaceX · 아마존',items:gcorp}
+].map(corner).join('');
+
+const ms=[
+ {y:2026.0,l:'오늘',s:'제2우주센터 입지 결정',hot:1},
+ {y:2027.0,l:'2027',s:'누리호 6차'},
+ {y:2028.2,l:'2028',s:'제2우주센터 착공'},
+ {y:2029.5,l:'2029',s:'한화 HLV 상용화 목표'},
+ {y:2031.5,l:'2031',s:'차세대발사체 1차'},
+ {y:2032.5,l:'2032',s:'달 착륙선'},
+ {y:2034.0,l:'2034',s:'제2우주센터 준공'},
+ {y:2035.0,l:'2035',s:'K-LEO 구축'}
+];
+const s=document.getElementById('trajsvg');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const narrow=W<520,pl=narrow?18:30,pr=narrow?18:30,pt=40,pb=46;
+ const x=y=>pl+(y-2026)/9*(W-pl-pr);
+ const yv=t=>H-pb-Math.pow((t-2026)/9,0.62)*(H-pt-pb);
+ let d='';for(let t=2026;t<=2035.001;t+=0.1){d+=(d?'L':'M')+x(t).toFixed(1)+' '+yv(t).toFixed(1)}
+ let stars='';for(let i=0;i<60;i++){const a=(i*97)%W,b=(i*53)%(H-pb);stars+=`<circle cx="${a}" cy="${b}" r="${i%7?0.8:1.4}" fill="#fff" opacity="${0.15+(i%5)*0.08}"/>`}
+ let ticks='';if(!narrow){for(let t=2026;t<=2035;t++)ticks+=`<text x="${x(t)}" y="${H-18}" fill="#6f7894" font-size="12" text-anchor="middle" font-family="Space Grotesk">${t}</text>`}
+ else{[2026,2030,2035].forEach(t=>ticks+=`<text x="${x(t)}" y="${H-18}" fill="#6f7894" font-size="12" text-anchor="${t==2026?'start':t==2035?'end':'middle'}" font-family="Space Grotesk">${t}</text>`)}
+ const pts=narrow?ms.filter((m,i)=>[0,2,4,6].includes(i)):ms;
+ let marks='';pts.forEach((m,i)=>{
+  const cx=x(m.y),cy=yv(m.y),above=i%2===0;
+  const anchor=cx<W*0.2?'start':cx>W*0.8?'end':'middle';
+  const ty=above?cy-30:cy+26;
+  marks+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${above?cy-18:cy+12}" stroke="#3a4670"/>`
+   +`<circle cx="${cx}" cy="${cy}" r="${m.hot?8:5}" fill="${m.hot?'#ff5a48':'#eef1f8'}" stroke="#070a14" stroke-width="2"/>`
+   +(m.hot?`<circle cx="${cx}" cy="${cy}" r="14" fill="none" stroke="#ff5a48" opacity=".5"><animate attributeName="r" values="8;18;8" dur="2.4s" repeatCount="indefinite"/></circle>`:'')
+   +`<text x="${cx}" y="${ty}" text-anchor="${anchor}" font-size="12" fill="${m.hot?'#ff8f80':'#97a0b8'}" font-family="Space Grotesk">${esc(m.l)}</text>`
+   +`<text x="${cx}" y="${ty+15}" text-anchor="${anchor}" font-size="${narrow?12:13}" fill="#eef1f8" font-family="Noto Sans KR" font-weight="500">${esc(m.s)}</text>`;
+ });
+ s.innerHTML=`<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff5a48"/><stop offset="1" stop-color="#7aa2ff"/></linearGradient></defs>${stars}<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="#222a40"/>${ticks}<path d="${d}" fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>${marks}`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
