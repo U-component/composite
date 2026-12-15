@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-Space 브리핑 12.16</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 관제실 아침 브리핑 — 간결, 사실 중심
+   IDEA: 발사 관제 콘솔의 비행 궤적 기록지
+   PICTURE: 2026→2035 한국 우주 로드맵 상승 궤적
+   COLOUR/TYPE: 라벤더 바탕, 깊은 우주색 히어로, 적색 하나 / Noto Sans KR 900 + Space Grotesk 숫자
+   LAYOUT: 히어로 → 수치 → 국내·해외 코너 → 데이터 → 관전 포인트 */
+:root{color-scheme:light dark;--bg:light-dark(#e9e3f7,#1b1530);--panel:light-dark(#faf8ff,#251d3d);--ink:light-dark(#0c1222,#eef1f8);--mute:light-dark(#566079,#a8a3c0);--line:light-dark(#d3c9ec,#3a2f5a);--red:light-dark(#d62f22,#ff5a48);--blue:light-dark(#1a4fd6,#8fb0ff);--hero:#070a14;--heroInk:#eef1f8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);font-weight:900;margin-bottom:18px}
+.num{font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+html{scroll-padding-top:72px}
+a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--hero);color:var(--heroInk);background-image:radial-gradient(1200px 500px at 85% 0%,#1a2550 0%,transparent 60%),radial-gradient(600px 300px at 10% 100%,#2a1020 0%,transparent 70%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:stretch}
+.date{color:#97a0b8;font-size:15px;margin-bottom:14px}
+.date b{color:#ff5a48;font-weight:700}
+.hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:900;line-height:1.08}
+.lede{color:#c9cfdf;font-size:17px;margin:18px 0 0;max-width:34em}
+.today{margin-top:24px;border:1px solid #2b3558;border-radius:14px;padding:16px 18px;background:#0d1328}
+.today .t{font-size:14px;color:#97a0b8}
+.today p{margin:6px 0 0;font-size:15px;color:#dfe4f0}
+.today p+p{margin-top:8px;padding-top:8px;border-top:1px solid #1e2744}
+.hero .fig{min-height:400px}
+.figcap{font-size:13px;color:#8d96ad;margin-top:6px}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.hero .fig{min-height:340px}}
+</style>
+<header class="band hero">
+ <div class="wrap hgrid">
+  <div>
+   <div class="date">K-Space 데일리 브리핑 · <b>2026년 12월 16일 (수)</b></div>
+   <h1>유럽, ‘자기 우주선’ 첫발 — 2억 6000만 유로 승인</h1>
+   <p class="lede">ESA 회원국들이 로마에서 독자 유인 우주수송 능력 준비를 결의했습니다. 국내에서는 한화시스템이 1292억 원 규모의 아리랑 8호 위성 본체 개발을 따내며 중대형 위성 체계종합에 뛰어들었습니다.</p>
+   <div class="today">
+    <div class="t">오늘 일정 · 12.16 (수)</div>
+    <p><b>2027년 신규프로젝트 탐색연구 사전설명회</b> — 대전 KW컨벤션, 예산 54억 원.</p>
+    <p><b>SKA Korea 겨울 워크숍(12.16–18)</b> — 연세대, 80여 명 참석.</p>
+    <p><b>아세안 국제우주교육 3일차(12.14–19)</b></p>
+   </div>
+  </div>
+  <div>
+   <div class="fig"><svg id="trajsvg" role="img" aria-label="2026년부터 2035년까지 한국 우주수송 로드맵 궤적"></svg></div>
+   <div class="figcap">우주수송 역량 확대 전략 일정 궤적 · 우주항공청 발표와 언론 보도 기준, 일정은 변경될 수 있음</div>
+  </div>
+ </div>
+</header>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.kpi{background:var(--panel);padding:20px}
+.kpi .v{font-size:clamp(28px,3.2vw,40px);font-weight:700;line-height:1.1}
+.kpi .v small{font-size:.5em;font-weight:500;margin-left:2px}
+.kpi .l{font-size:15px;font-weight:700;margin-top:6px}
+.kpi .d{font-size:14px;color:var(--mute);margin-top:2px}
+.up{color:var(--red)}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.kpis{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-bottom:0">
+ <div class="wrap kpis">
+  <div class="kpi"><div class="v num">2.6<small>억 유로</small></div><div class="l">ESA 탐사 예산 재배분 승인</div><div class="d">유인 수송 준비에 1억 유로</div></div>
+  <div class="kpi"><div class="v num">1292<small>억 원</small></div><div class="l">아리랑 8호 본체 계약</div><div class="d">한화시스템 · 2032년 12월까지</div></div>
+  <div class="kpi"><div class="v num">54<small>억 원</small></div><div class="l">2027 탐색연구 예산</div><div class="d">오늘 대전 사전설명회</div></div>
+  <div class="kpi"><div class="v num">2036</div><div class="l">유럽 독자 유인 발사 목표</div><div class="d">본 예산 결정은 2028년</div></div>
+ </div>
+</section>
+
+<style>
+.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.card .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:6px}
+.tag{border:1px solid var(--line);border-radius:99px;padding:0 9px}
+.card h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.card p{margin:0;font-size:15.5px;color:var(--ink)}
+.card .why{margin-top:10px;font-size:14px;color:var(--mute)}
+.card .why b{color:var(--red);font-weight:700}
+@media(max-width:760px){.news{grid-template-columns:1fr}}
+.region{font-size:15px;color:var(--mute);margin:-8px 0 14px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.jump a{display:inline-flex;align-items:center;min-height:36px;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:4px 13px;color:var(--ink);background:var(--panel)}
+.jump a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.corner{margin-top:30px}
+.corner>h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:21px;font-weight:900;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+.corner>h3 small{font-size:14px;font-weight:500;color:var(--mute)}
+.cnote{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.none{font-size:15px;color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:14px 18px;margin:0}
+details.card summary{list-style:none;cursor:pointer;padding:18px 22px;border-radius:14px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:hover h3{text-decoration:underline;text-underline-offset:3px}
+details.card summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.more{font-size:13px;color:var(--blue)}
+.more::after{content:'내용·출처 보기 ▾'}
+details[open] .more::after{content:'접기 ▴'}
+.body{padding:0 22px 18px}
+.src1{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.src1 a{font-weight:700;overflow-wrap:anywhere}
+</style>
+<section class="band" id="domestic">
+ <div class="wrap">
+  <h2>국내 코너</h2>
+  <p class="region">정부부처 · 출연연 · 대학 · 기업 — 12.15–12.16 소식 중심</p>
+  <nav class="jump" aria-label="코너 바로가기"><a href="#gov">정부부처</a><a href="#gri">출연연</a><a href="#univ">대학</a><a href="#corp">국내 기업</a><a href="#nasa">NASA</a><a href="#jaxa">JAXA</a><a href="#esa">ESA</a><a href="#cnsa">중국</a><a href="#gcorp">해외 기업</a><a href="#materials">우주 소재 연구</a><a href="#data">ESA 로마 결의</a><a href="#watch">관전 포인트</a></nav>
+  <div id="dom"></div>
+ </div>
+</section>
+<section class="band" id="global" style="padding-top:0">
+ <div class="wrap">
+  <h2>해외 코너</h2>
+  <p class="region">NASA · JAXA · ESA · 중국(CNSA 등) · 해외 기업</p>
+  <div id="glob"></div>
+ </div>
+</section>
+<section class="band" id="materials" style="padding-top:0">
+ <div class="wrap">
+  <h2>우주 소재 연구</h2>
+  <p class="region">방사선 차폐 · 초고온 열방호 · 극저온 · 경량 구조 · 우주 현지 제조 — 최근 연구와 인프라</p>
+  <div id="mat"></div>
+ </div>
+</section>
+
+<style>
+.vs{display:grid;grid-template-columns:8em minmax(0,1fr) minmax(0,1fr);border-top:2px solid var(--ink)}
+.vs>div{padding:12px 10px;border-bottom:1px solid var(--line);font-size:15px}
+.vs .h{font-weight:900;font-size:17px}
+.vs .k{color:var(--mute);font-size:14px}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:600px){.vs{grid-template-columns:5.5em minmax(0,1fr) minmax(0,1fr)}.vs>div{font-size:14px;padding:10px 6px}}
+</style>
+<section class="band" id="data" style="background:var(--panel);border-block:1px solid var(--line)">
+ <div class="wrap">
+  <h2>ESA 로마 결의 — 2억 6000만 유로는 어디로</h2>
+  <div class="vs">
+   <div></div><div class="h">금액</div><div class="h">내용</div>
+   <div class="k">유인 수송</div><div>1억 유로</div><div>저궤도를 오가는 유럽 독자 유인 수송 능력의 준비 연구·기술. 기준 발사체는 아리안 6</div>
+   <div class="k">달 로봇 탐사</div><div>1억 유로</div><div>루나 브리지, 일본과의 쌍둥이 임무, 게이트웨이 거주 모듈을 저궤도·달 표면용으로 전환</div>
+   <div class="k">오리온 서비스 모듈</div><div>6000만 유로</div><div>NASA 아르테미스 협정에 따른 유럽 서비스 모듈 7·8호 산업 활동</div>
+   <div class="k">화성</div><div>—</div><div>로절린드 프랭클린 로버(2028년 발사) 최우선, 이후 궤도선·정밀 착륙선 연구</div>
+   <div class="k">다음 단계</div><div>—</div><div>2028년 각료회의(CM28)에 구체 프로그램 제안 — 전체 프로그램 승인은 아직 아님</div>
+  </div>
+  <p class="note">출처: ESA 공식 발표(2026.12.15). 아래 우주 소재 연구 코너는 매일 이어집니다.</p>
+ </div>
+</section>
+
+<style>
+.watch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.w{border-top:3px solid var(--ink);padding-top:14px}
+.w .q{font-size:13px;color:var(--mute)}
+.w h3{font-size:18px;font-weight:700;margin:4px 0 6px}
+.w p{margin:0;font-size:15px}
+@media(max-width:860px){.watch{grid-template-columns:1fr}}
+</style>
+<section class="band" id="watch">
+ <div class="wrap">
+  <h2>이번 주 관전 포인트</h2>
+  <div class="watch">
+   <div class="w"><div class="q">12.17–18 (목–금)</div><h3>대전 우주수송 행사</h3><p>우주항공청이 대전컨벤션센터에서 우주수송 분야 행사를 엽니다. 제2우주센터·연 20회 발사 전략 후속 논의가 나올지 주목됩니다.</p></div>
+   <div class="w"><div class="q">12.16–18</div><h3>SKA Korea 워크숍</h3><p>한국에 설치되는 SKA 데이터센터 활용과 국내 기업의 건설·운영 참여 전략을 논의합니다.</p></div>
+   <div class="w"><div class="q">12.20 (일) 이후</div><h3>스타십 16차 비행</h3><p>SpaceX는 규제 승인을 전제로 이르면 20일 발사할 수 있다고 밝혔습니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gov=[
+ {d:'12.16',t:'우주항공청 · R&D',h:'오늘 대전서 2027년 탐색연구 사전설명회',p:'우주항공 분야 미래 사업을 미리 발굴하는 사업으로 2027년 54억 원이 투입됩니다. 우주수송·인공위성·우주과학탐사·항공혁신·우주환경 분야 과제와 국제협력·산업 생태계 과제를 소개하고, 의견을 반영해 누리집과 IRIS에 정식 공고합니다.',w:'신규 임무 기획 단계부터 참여할 기회 — 소재·부품 연구자도 해당.',s:['한국사회복지저널','https://www.ksw-news.com/news/articleView.html?idxno=3076648']},
+ {d:'12.16–18',t:'우주항공청 · 천문',h:'SKA Korea 겨울 워크숍 개막',p:'연세대에서 우주청·천문연·10개 대학·4개 기업 등 80여 명이 모여 SKA(스퀘어 킬로미터 어레이) 참여 전략과 국제협력을 논의합니다. 국내 SKA 데이터센터 활용, 신진연구자 양성, 기업 참여 방안도 다룹니다.',w:'세계 최대 전파망원경 사업에서 한국 몫 키우기.',s:['한국사회복지저널','https://www.ksw-news.com/news/articleView.html?idxno=3076647']},
+ {d:'12.15',t:'우주항공청 · 국제협력',h:'한-인도 우주 공동작업반 첫 회의 개최',p:'벵갈루루에서 ISRO·NSIL 고위급 면담과 함께 위성항법·달 착륙선·심우주 안테나 3대 분야의 세부 이행방안을 점검했습니다.',w:'자세한 내용은 12.15 브리핑 참고.',s:['데일리안','https://www.dailian.co.kr/news/view/1727002']}
+];
+const gri=[];
+const univ=[];
+const corp=[
+ {d:'12.15',t:'한화시스템 · 위성',h:'아리랑 8호 본체 개발 1292억 원 수주',p:'한화시스템이 항우연을 수요기관으로 한 다목적실용위성 8호 본체 개발 계약을 맺었습니다. 기간은 2032년 12월까지입니다. 아리랑 8호는 밤이나 흐린 날에도 넓은 지역을 고해상도로 보는 영상레이더(SAR) 위성이며, 본체는 전력·통신·자세·궤도·열 제어를 맡습니다. 제안요청서상 주위성 1기와 소형 동반위성 3기로 구성됩니다.',w:'탑재체 업체에서 중대형 위성 체계종합 업체로 — 차세대 군 정찰위성 수주전 포석.',s:['파이낸셜뉴스','https://www.fnnews.com/news/202612151414062433']}
+];
+const nasa=[
+ {d:'12.15',t:'관측',h:'로먼 우주망원경, 오리온 성운 속 갓 태어난 별 포착',p:'NASA 낸시 그레이스 로먼 우주망원경이 오리온 성운의 먼지 장막을 뚫고 신생 별과 행성 형성 원반을 담은 영상을 공개했습니다.',w:'광시야 적외선 관측 본격화.',s:['ScienceDaily','https://www.sciencedaily.com/news/space_time/']}
+];
+const jaxa=[];
+const esa=[
+ {d:'12.15',t:'유인 우주 · 결의',h:'로마 각료회의, 독자 유인 수송 준비 결의',p:'회원국들이 ‘유럽 우주탐사 강화 결의’를 채택해 ESA에 독자 탐사 역량 개발 권한을 줬습니다. 기존 예산 2억 6000만 유로를 재배분해 유인 수송 준비에 1억 유로, 달 로봇 탐사에 1억 유로, 오리온 서비스 모듈에 6000만 유로를 씁니다. 회의 직후 1단계 산업 작업을 시작하고, 본 프로그램과 예산은 2028년 각료회의에서 결정합니다.',w:'미국 의존에서 벗어나는 첫 예산 — 다만 전체 계획 승인은 아님.',s:['ESA','https://www.esa.int/articles/esa-member-states-make-historic-decision-for-europe-s-future-in-space-exploration']},
+ {d:'12.15',t:'행성 방어',h:'헤라, 디디모스·디모르포스 근접 사진 공개',p:'ESA 헤라 탐사선이 플라이바이 중 소행성 디디모스와 위성 디모르포스가 나란히 붙은 모습을 촬영해 공개했습니다.',w:'NASA DART 충돌 결과를 정밀 검증하는 단계.',s:['Space.com','https://www.space.com/space-exploration/asteroid-comet-missions/two-asteroids-snuggle-close-together-space-photo-of-the-day-for-dec-15-2026']}
+];
+const cnsa=[];
+const gcorp=[
+ {d:'12.15',t:'SpaceX · 스타십',h:'스타십 16차 비행, 이르면 12.20',p:'SpaceX는 규제 승인을 전제로 스타십 16차 비행을 이르면 20일(현지) 발사할 수 있다고 밝혔습니다.',w:'그동안 미확정이던 날짜가 처음 구체화됨.',s:['Yadval Daily Newsletter','https://yadvaljournal.substack.com/p/december-15-2026-daily-newsletter']}
+];
+const matD=[
+ {d:'11.4 (최근 동향)',t:'KIST · 방사선 차폐',h:'BNNT 섬유 직물, 1.62mm 두께로 열중성자 99% 차단',p:'어제 소개한 KIST BNNT 섬유를 직물로 짰을 때 약 1.62mm 두께에서 열중성자의 약 99%를 막았습니다. 연구팀은 세계 최고 수준의 열중성자 차폐 성능이라고 설명했고, 실제 우주 환경 검증을 거쳐 한국형 우주복 개발에 속도를 내겠다고 밝혔습니다.',w:'얇고 유연한 직물로 방호 — 우주복 무게 부담을 줄이는 핵심 수치.',s:['더테크','https://www.the-tech.co.kr/news/article.html?no=42112']},
+ {d:'10.20 (최근 동향)',t:'재료연 · KIST 전북분원',h:'우주·극한환경 복합소재 공동연구 교류회',p:'두 기관이 창원에서 교류회를 열고 표면이 서서히 닳으며 열을 막는 탄소계 열방호 소재, 가볍고 강한 CNT 섬유, 우주용 BNNT 조립 기술, 복합재 손상 예측과 경량 구조 설계 성과를 공유했습니다. 이를 바탕으로 공동연구 분야와 국가 R&D 과제 기획을 논의했습니다.',w:'국내 복합소재 양대 기관의 협력 — 실증시설(2029)과 맞물릴 연구 파이프라인.',s:['데일리안','https://www.dailian.co.kr/news/view/1703715']}
+];
+const matG=[
+ {d:'12.4',t:'리뷰 논문 · 열방호',h:'극초음속·재진입용 ‘유연 열방호 소재’ 연구 동향',p:'가볍고 재사용 가능하며 복잡한 형상에 맞출 수 있는 유연 열방호 소재를 정리한 리뷰입니다. 유연 에어로겔은 열전도율이 0.013 W/(m·K)까지 낮고, 자극 반응형 소재는 열유속 내성을 40% 높였습니다. 일부 소재는 NASA LOFTID 팽창형 열차폐와 중국 창정 5B 재진입 캡슐에서 검증됐습니다.',w:'재사용 발사체·회수형 캡슐 열차폐의 차세대 후보.',s:['Springer · JMEP','https://link.springer.com/article/10.1007/s11665-026-15606-z']},
+ {d:'12월',t:'리뷰 논문 · 방사선 차폐',h:'고분자 방사선 차폐재, “만능 소재는 아직 없다”',p:'차세대 우주 시스템용 고분자 차폐재를 비교한 리뷰는 방사선 차폐·기계·열·환경·가공 요건을 한꺼번에 만족하는 단일 고분자는 없다고 결론지었습니다. 산화티타늄·산화지르코늄 같은 기능성 충전재는 내열·내환경성을 높이지만, 무거운 원소는 2차 방사선을 늘릴 수 있다고 지적했습니다.',w:'복합화(섬유+충전재) 설계가 해법 — KIST BNNT 섬유와 같은 방향.',s:['Frontiers in Materials','https://www.frontiersin.org/journals/materials/articles/10.3389/fmats.2026.1950296/full']}
+];
+const card=n=>`<details class="card"><summary><div class="meta"><span class="num">${esc(n.d)}</span><span class="tag">${esc(n.t)}</span></div><h3>${esc(n.h)}</h3><span class="more"></span></summary><div class="body"><p>${esc(n.p)}</p><div class="why"><b>의미</b> · ${esc(n.w)}</div>${n.s?`<div class="src1">출처 · ${esc(n.s[0])} · <a href="${esc(n.s[1])}" target="_blank" rel="noopener">원문 보기 ↗</a></div>`:''}</div></details>`;
+const corner=c=>`<div class="corner" id="${c.id}"><h3>${esc(c.t)}<small>${esc(c.s)}</small></h3>${c.n?`<p class="cnote">${esc(c.n)}</p>`:''}${c.items.length?`<div class="news">${c.items.map(card).join('')}</div>`:`<p class="none">새 소식 없음</p>`}</div>`;
+document.getElementById('dom').innerHTML=[
+ {id:'gov',t:'정부부처',s:'우주항공청',items:gov},
+ {id:'gri',t:'출연연',s:'항우연 · 천문연 · 재료연 · KIST 등',n:'KIST·재료연구원의 소재 연구는 아래 ‘우주 소재 연구’ 코너에 정리했습니다.',items:gri},
+ {id:'univ',t:'대학',s:'연구실 · 인재 양성',items:univ},
+ {id:'corp',t:'국내 기업',s:'체계종합 · 위성 · 발사',items:corp}
+].map(corner).join('');
+document.getElementById('glob').innerHTML=[
+ {id:'nasa',t:'NASA',s:'미국 항공우주국 · 의회',items:nasa},
+ {id:'jaxa',t:'JAXA',s:'일본 우주항공연구개발기구',items:jaxa},
+ {id:'esa',t:'ESA',s:'유럽우주국',items:esa},
+ {id:'cnsa',t:'중국',s:'CNSA · CASC',n:'15일 하이양 해상 발사(키네티카 1) 일정이 잡혀 있었으나 결과는 아직 확인되지 않았습니다.',items:cnsa},
+ {id:'gcorp',t:'해외 기업',s:'SpaceX 등',items:gcorp}
+].map(corner).join('');
+document.getElementById('mat').innerHTML=[
+ {id:'matd',t:'국내 소재 연구',s:'출연연 · 대학 · 인프라',items:matD},
+ {id:'matg',t:'해외 소재 연구',s:'NASA · 대학 · ISS 실험',items:matG}
+].map(corner).join('');
+
+const ms=[
+ {y:2026.0,l:'지난주',s:'고흥 확정 · 전략 의결',hot:1},
+ {y:2027.0,l:'2027',s:'고체발사체 · 나로 민간 발사장'},
+ {y:2028.2,l:'2028',s:'제2우주센터 착공'},
+ {y:2030.0,l:'2030',s:'누리호 연 2회+ · 달 착륙'},
+ {y:2033.0,l:'2033',s:'1단 해상 회수 시험'},
+ {y:2034.0,l:'2034',s:'제2우주센터 완공'},
+ {y:2035.0,l:'2035',s:'연 20회 발사 역량'}
+];
+const s=document.getElementById('trajsvg');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const narrow=W<520,pl=narrow?18:30,pr=narrow?18:30,pt=40,pb=46;
+ const x=y=>pl+(y-2026)/9*(W-pl-pr);
+ const yv=t=>H-pb-Math.pow((t-2026)/9,0.62)*(H-pt-pb);
+ let d='';for(let t=2026;t<=2035.001;t+=0.1){d+=(d?'L':'M')+x(t).toFixed(1)+' '+yv(t).toFixed(1)}
+ let stars='';for(let i=0;i<60;i++){const a=(i*97)%W,b=(i*53)%(H-pb);stars+=`<circle cx="${a}" cy="${b}" r="${i%7?0.8:1.4}" fill="#fff" opacity="${0.15+(i%5)*0.08}"/>`}
+ let ticks='';if(!narrow){for(let t=2026;t<=2035;t++)ticks+=`<text x="${x(t)}" y="${H-18}" fill="#6f7894" font-size="12" text-anchor="middle" font-family="Space Grotesk">${t}</text>`}
+ else{[2026,2030,2035].forEach(t=>ticks+=`<text x="${x(t)}" y="${H-18}" fill="#6f7894" font-size="12" text-anchor="${t==2026?'start':t==2035?'end':'middle'}" font-family="Space Grotesk">${t}</text>`)}
+ const pts=narrow?ms.filter((m,i)=>[0,3,5,6].includes(i)):ms;
+ let marks='';pts.forEach((m,i)=>{
+  const cx=x(m.y),cy=yv(m.y),above=i%2===0;
+  const anchor=cx<W*0.2?'start':cx>W*0.8?'end':'middle';
+  const ty=above?cy-30:cy+26;
+  marks+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${above?cy-18:cy+12}" stroke="#3a4670"/>`
+   +`<circle cx="${cx}" cy="${cy}" r="${m.hot?8:5}" fill="${m.hot?'#ff5a48':'#eef1f8'}" stroke="#070a14" stroke-width="2"/>`
+   +(m.hot?`<circle cx="${cx}" cy="${cy}" r="14" fill="none" stroke="#ff5a48" opacity=".5"><animate attributeName="r" values="8;18;8" dur="2.4s" repeatCount="indefinite"/></circle>`:'')
+   +`<text x="${cx}" y="${ty}" text-anchor="${anchor}" font-size="12" fill="${m.hot?'#ff8f80':'#97a0b8'}" font-family="Space Grotesk">${esc(m.l)}</text>`
+   +`<text x="${cx}" y="${ty+15}" text-anchor="${anchor}" font-size="${narrow?12:13}" fill="#eef1f8" font-family="Noto Sans KR" font-weight="500">${esc(m.s)}</text>`;
+ });
+ s.innerHTML=`<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff5a48"/><stop offset="1" stop-color="#7aa2ff"/></linearGradient></defs>${stars}<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="#222a40"/>${ticks}<path d="${d}" fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>${marks}`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
