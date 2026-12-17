@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-Space 브리핑 12.18</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 관제실 아침 브리핑 — 간결, 사실 중심
+   IDEA: 발사 관제 콘솔의 비행 궤적 기록지
+   PICTURE: 2026→2035 한국 우주 로드맵 상승 궤적
+   COLOUR/TYPE: 라벤더 바탕, 깊은 우주색 히어로, 적색 하나 / Noto Sans KR 900 + Space Grotesk 숫자
+   LAYOUT: 히어로 → 수치 → 국내·해외 코너 → 데이터 → 관전 포인트 */
+:root{color-scheme:light dark;--bg:light-dark(#e9e3f7,#1b1530);--panel:light-dark(#faf8ff,#251d3d);--ink:light-dark(#0c1222,#eef1f8);--mute:light-dark(#566079,#a8a3c0);--line:light-dark(#d3c9ec,#3a2f5a);--red:light-dark(#d62f22,#ff5a48);--blue:light-dark(#1a4fd6,#8fb0ff);--hero:#070a14;--heroInk:#eef1f8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);font-weight:900;margin-bottom:18px}
+.num{font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+html{scroll-padding-top:72px}
+a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--hero);color:var(--heroInk);background-image:radial-gradient(1200px 500px at 85% 0%,#1a2550 0%,transparent 60%),radial-gradient(600px 300px at 10% 100%,#2a1020 0%,transparent 70%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:stretch}
+.date{color:#97a0b8;font-size:15px;margin-bottom:14px}
+.date b{color:#ff5a48;font-weight:700}
+.hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:900;line-height:1.08}
+.lede{color:#c9cfdf;font-size:17px;margin:18px 0 0;max-width:34em}
+.today{margin-top:24px;border:1px solid #2b3558;border-radius:14px;padding:16px 18px;background:#0d1328}
+.today .t{font-size:14px;color:#97a0b8}
+.today p{margin:6px 0 0;font-size:15px;color:#dfe4f0}
+.today p+p{margin-top:8px;padding-top:8px;border-top:1px solid #1e2744}
+.hero .fig{min-height:400px}
+.figcap{font-size:13px;color:#8d96ad;margin-top:6px}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.hero .fig{min-height:340px}}
+</style>
+<header class="band hero">
+ <div class="wrap hgrid">
+  <div>
+   <div class="date">K-Space 데일리 브리핑 · <b>2026년 12월 18일 (금)</b></div>
+   <h1>‘한국형 COTS’로 연 20회 발사, ㎏당 2500달러</h1>
+   <p class="lede">우주수송 컨퍼런스 첫날, 우주청은 NASA가 스페이스X를 키운 방식을 본뜬 민간 발사체 육성 계획을 공개했습니다. 한화에어로스페이스는 독자 로켓 HLV-1의 기본설계를 마쳤고, 항우연은 500m 수직 이착륙 시연체의 엔진 시험에 들어갔습니다.</p>
+   <div class="today">
+    <div class="t">오늘 일정 · 12.18 (금)</div>
+    <p><b>우주수송 컨퍼런스 2일차</b> — 스페이스-K 빅 사업 성과 발표, 재사용발사체 10대 핵심기술.</p>
+    <p><b>아리안 6, 유럽 기상위성 MetOp-SG B1 발사</b> — 한국시간 오전 9시 36분 예정.</p>
+    <p><b>SKA Korea 워크숍 마지막 날</b></p>
+   </div>
+  </div>
+  <div>
+   <div class="fig"><svg id="trajsvg" role="img" aria-label="2026년부터 2035년까지 한국 우주수송 로드맵 궤적"></svg></div>
+   <div class="figcap">우주수송 역량 확대 전략 일정 궤적 · 우주항공청 발표와 언론 보도 기준, 일정은 변경될 수 있음</div>
+  </div>
+ </div>
+</header>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.kpi{background:var(--panel);padding:20px}
+.kpi .v{font-size:clamp(28px,3.2vw,40px);font-weight:700;line-height:1.1}
+.kpi .v small{font-size:.5em;font-weight:500;margin-left:2px}
+.kpi .l{font-size:15px;font-weight:700;margin-top:6px}
+.kpi .d{font-size:14px;color:var(--mute);margin-top:2px}
+.up{color:var(--red)}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.kpis{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-bottom:0">
+ <div class="wrap kpis">
+  <div class="kpi"><div class="v num">20<small>회+</small></div><div class="l">2035년 연간 발사 목표</div><div class="d">지금 연 1~2회 · 2032년 연 10회</div></div>
+  <div class="kpi"><div class="v num">2500<small>$/㎏</small></div><div class="l">차세대발사체 비용 목표</div><div class="d">누리호 2만4000달러 · 연 10회 전제</div></div>
+  <div class="kpi"><div class="v num">1→10</div><div class="l">발사대 수</div><div class="d">2034년 제2우주센터까지</div></div>
+  <div class="kpi"><div class="v num">2028</div><div class="l">한화 HLV-1 첫 발사</div><div class="d">기본설계 완료 · 다음 주 PDR</div></div>
+ </div>
+</section>
+
+<style>
+.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.card .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:6px}
+.tag{border:1px solid var(--line);border-radius:99px;padding:0 9px}
+.card h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.card p{margin:0;font-size:15.5px;color:var(--ink)}
+.card .why{margin-top:10px;font-size:14px;color:var(--mute)}
+.card .why b{color:var(--red);font-weight:700}
+@media(max-width:760px){.news{grid-template-columns:1fr}}
+.region{font-size:15px;color:var(--mute);margin:-8px 0 14px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.jump a{display:inline-flex;align-items:center;min-height:36px;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:4px 13px;color:var(--ink);background:var(--panel)}
+.jump a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.corner{margin-top:30px}
+.corner>h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:21px;font-weight:900;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+.corner>h3 small{font-size:14px;font-weight:500;color:var(--mute)}
+.cnote{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.none{font-size:15px;color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:14px 18px;margin:0}
+details.card summary{list-style:none;cursor:pointer;padding:18px 22px;border-radius:14px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:hover h3{text-decoration:underline;text-underline-offset:3px}
+details.card summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.more{font-size:13px;color:var(--blue)}
+.more::after{content:'내용·출처 보기 ▾'}
+details[open] .more::after{content:'접기 ▴'}
+.body{padding:0 22px 18px}
+.src1{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.src1 a{font-weight:700;overflow-wrap:anywhere}
+</style>
+<section class="band" id="domestic">
+ <div class="wrap">
+  <h2>국내 코너</h2>
+  <p class="region">정부부처 · 출연연 · 대학 · 기업 — 12.17–12.18 소식 중심</p>
+  <nav class="jump" aria-label="코너 바로가기"><a href="#gov">정부부처</a><a href="#gri">출연연</a><a href="#univ">대학</a><a href="#corp">국내 기업</a><a href="#nasa">NASA</a><a href="#jaxa">JAXA</a><a href="#esa">ESA</a><a href="#cnsa">중국</a><a href="#gcorp">해외 기업</a><a href="#materials">우주 소재 연구</a><a href="#data">우주수송 전략 숫자</a><a href="#watch">관전 포인트</a></nav>
+  <div id="dom"></div>
+ </div>
+</section>
+<section class="band" id="global" style="padding-top:0">
+ <div class="wrap">
+  <h2>해외 코너</h2>
+  <p class="region">NASA · JAXA · ESA · 중국(CNSA 등) · 해외 기업</p>
+  <div id="glob"></div>
+ </div>
+</section>
+<section class="band" id="materials" style="padding-top:0">
+ <div class="wrap">
+  <h2>우주 소재 연구</h2>
+  <p class="region">방사선 차폐 · 초고온 열방호 · 극저온 · 경량 구조 · 우주 현지 제조 — 최근 연구와 인프라</p>
+  <div id="mat"></div>
+ </div>
+</section>
+
+<style>
+.vs{display:grid;grid-template-columns:8em minmax(0,1fr) minmax(0,1fr);border-top:2px solid var(--ink)}
+.vs>div{padding:12px 10px;border-bottom:1px solid var(--line);font-size:15px}
+.vs .h{font-weight:900;font-size:17px}
+.vs .k{color:var(--mute);font-size:14px}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:600px){.vs{grid-template-columns:5.5em minmax(0,1fr) minmax(0,1fr)}.vs>div{font-size:14px;padding:10px 6px}}
+</style>
+<section class="band" id="data" style="background:var(--panel);border-block:1px solid var(--line)">
+ <div class="wrap">
+  <h2>우주수송 역량 확대 전략 — 컨퍼런스에서 나온 숫자</h2>
+  <div class="vs">
+   <div></div><div class="h">지금</div><div class="h">목표</div>
+   <div class="k">연간 발사</div><div>1~2회</div><div>2032년 10회 → 2035년 20회 이상</div>
+   <div class="k">발사 비용</div><div>누리호 ㎏당 2만4000달러</div><div>차세대발사체 ㎏당 2500달러(연 10회 전제) · 연 20~30회여도 1000달러는 어렵다는 설명</div>
+   <div class="k">발사 인프라</div><div>발사대 1곳</div><div>10곳 · 나로 노후설비 개량, 민간 연소시험시설(2029), 고흥 제2우주센터(2034: 회수·정비, 해상 회수 시설)</div>
+   <div class="k">재사용</div><div>기술시연체 엔진 연소시험 중</div><div>차세대발사체 1단 재사용, 2033년 실증</div>
+   <div class="k">국내 발사 수요</div><div>—</div><div>K-LEO 수요 최소 50%(전략 이행 시 170기, 약 74%), 2030년대 중반 공공위성 70% 이상</div>
+   <div class="k">민간 육성</div><div>—</div><div>한국형 COTS — 기업이 설계·개발 주도, 정부는 단계별 성과 달성 시 대가 지급</div>
+  </div>
+  <p class="note">출처: 디일렉, 전자신문, 아시아경제(2026.12.17 컨퍼런스 보도). 일정과 수치는 바뀔 수 있습니다.</p>
+ </div>
+</section>
+
+<style>
+.watch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.w{border-top:3px solid var(--ink);padding-top:14px}
+.w .q{font-size:13px;color:var(--mute)}
+.w h3{font-size:18px;font-weight:700;margin:4px 0 6px}
+.w p{margin:0;font-size:15px}
+@media(max-width:860px){.watch{grid-template-columns:1fr}}
+</style>
+<section class="band" id="watch">
+ <div class="wrap">
+  <h2>이번 주 관전 포인트</h2>
+  <div class="watch">
+   <div class="w"><div class="q">12.18 (금)</div><h3>재사용발사체 10대 핵심기술</h3><p>스페이스-K 빅 사업 성과 발표회에서 국내 재사용 기술 수준과 후속 과제가 공개됩니다.</p></div>
+   <div class="w"><div class="q">다음 주</div><h3>한화 HLV-1 예비설계검토(PDR)</h3><p>기본설계를 마친 독자 로켓의 설계 타당성을 검증합니다. 개발 기간은 33개월로 잡혀 있습니다.</p></div>
+   <div class="w"><div class="q">12.20 (일) 이후</div><h3>스타십 16차 비행</h3><p>지난 비행과 같은 계획으로, 규제 승인이 나면 이르면 20일 발사합니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gov=[
+ {d:'12.17',t:'우주항공청 · 우주수송',h:'‘한국형 COTS’로 민간 중형발사체 키운다',p:'박순영 재사용발사체프로그램장이 우주수송 역량 확대 전략을 발표했습니다. 연 1~2회인 발사를 2032년 연 10회, 2035년 연 20회 이상으로 늘리고 발사대를 1곳에서 10곳으로 확대합니다. 민간 중형발사체는 NASA의 COTS처럼 기업이 설계·개발을 주도하고 정부가 단계별 성과에 따라 대가를 지급하는 방식으로 추진합니다.',w:'정부 발주·감독형에서 성과 구매형으로 — 민간 발사체 기업의 사업 모델이 바뀜.',s:['디일렉','https://www.thelec.kr/news/articleView.html?idxno=66974']},
+ {d:'12.17',t:'우주항공청 · 비용 목표',h:'㎏당 2500달러는 ‘연 10회 발사’ 전제',p:'기자 간담회에서 차세대발사체 비용 목표 ㎏당 2500달러가 연 10회 발사를 전제로 산정됐다고 설명했습니다. 발사를 연 20~30회로 늘려도 ㎏당 1000달러까지 낮추기는 어렵다는 설명도 나왔습니다.',w:'비용 목표 달성의 관건은 재사용보다 ‘발사 수요 확보’.',s:['아시아경제','https://view.asiae.co.kr/article/2026121717491059047']}
+];
+const gri=[
+ {d:'12.17',t:'항우연 · 재사용',h:'재사용 기술시연체 엔진 연소시험 진행 중',p:'한영민 우주발사체연구소장은 길이 12.2m, 이륙중량 약 6t급 재사용 기술시연체의 엔진 연소시험을 하고 있다고 밝혔습니다. 시연체를 500m 상공까지 수직으로 띄운 뒤 추력을 조절해 지정된 장소에 착륙시키는 것이 목표입니다.',w:'한국판 ‘그래스호퍼’ — 재사용의 첫 관문인 수직 이착륙 실증.',s:['아시아경제','https://view.asiae.co.kr/article/2026121717491059047']},
+ {d:'12.17',t:'항우연 · 성과',h:'누리호 4차 발사, 국가R&D 우수성과 최우수',p:'과기정통부가 발표한 2026년 국가연구개발 우수성과 100선에서 누리호 4차 발사 성공이 기계·소재 분야 최우수성과로 꼽혔습니다.',w:'국가 R&D 대표 성과로 공식 인정 — 차세대발사체 예산 논의에 힘.',s:['디지털투데이','https://www.digitaltoday.co.kr/news/articleView.html?idxno=723318']}
+];
+const univ=[];
+const corp=[
+ {d:'12.17',t:'한화에어로스페이스 · 발사체',h:'독자 로켓 HLV-1, 기본설계 마치고 2028년 발사',p:'HLV-1은 초저궤도 위성 배치용 로켓입니다. 한화는 2031년까지 위성 64기를 배치할 계획인데, 공공위성 중심인 누리호로는 어렵다고 판단했습니다. 개발 기간은 33개월로 잡았고, 제조 효율과 비용을 우선합니다. 다음 주 예비설계검토(PDR)를 받습니다.',w:'누리호·차세대발사체 체계종합사가 ‘자사 위성용 전용 로켓’까지 — 스페이스X식 수직계열화.',s:['매일일보','https://www.m-i.kr/news/articleView.html?idxno=2032548']},
+ {d:'12.17',t:'이노스페이스 · 발사체',h:'소형위성 발사와 로켓 재사용 동시 추진',p:'같은 자리에서 이노스페이스는 궤도 발사 재도전과 함께 소형위성 발사, 로켓 재사용 기술을 함께 추진한다는 계획을 발표했습니다.',w:'민간 발사체 전략이 ‘자체 수요형(한화)’과 ‘서비스·재사용형(이노스페이스)’으로 갈림.',s:['매일일보','https://www.m-i.kr/news/articleView.html?idxno=2032548']},
+ {d:'12.17',t:'스페이스린텍 · JW중외제약 · 우주의약',h:'우주 미세중력 단백질 결정 → AI 신약, 230억 국책과제 선정',p:'스페이스린텍이 주관하고 JW중외제약·KIST·미국 다나파버 암연구소 등 10개 기관이 참여하는 우주의약 컨소시엄이 중기부 딥테크 챌린지 프로젝트에 최종 선정됐습니다. 2030년 7월까지 44개월간 약 230억 원 규모입니다.',w:'206개 컨소시엄 중 5곳 — 우주 환경 활용 산업의 첫 대형 국책과제.',s:['뉴데일리','https://biz.newdaily.co.kr/site/data/html/2026/12/17/2026121750241.html']}
+];
+const nasa=[];
+const jaxa=[
+ {d:'정정',t:'발사 일정',h:'엡실론 S 첫 발사는 2027년 2월 이후',p:'어제 브리핑에서 ‘발사 대기’로 소개한 엡실론 S 실증기는, JAXA 발표상 첫 발사가 2027년 2월 이후로 잡혀 있습니다. 2단 엔진 문제가 반복돼 2단에 기존 고체 모터를 쓰기로 했습니다.',w:'일본 소형 발사체 복귀는 내년으로.',s:['Behind the Black','https://behindtheblack.com/behind-the-black/jaxa-the-first-launch-of-epsilon-s-is-now-scheduled-for-february-2027/']}
+];
+const esa=[
+ {d:'12.18 09:36 KST',t:'발사',h:'아리안 6, 차세대 기상위성 MetOp-SG B1 발사',p:'에어버스가 제작한 유럽 2세대 극궤도 기상위성 B1이 쿠루에서 아리안 6로 발사될 예정입니다. 지난해 8월 발사된 A1과 짝을 이뤄 태양동기궤도에서 관측 장비 구성을 완성합니다.',w:'유럽 독자 발사체로 공공위성 정례 운송.',s:['Airbus','https://www.airbus.com/en/newsroom/press-releases/2026-12-europes-new-era-of-weather-forecasting-to-continue-with-the-launch-of-metop-sg-b1']},
+ {d:'12.16',t:'EU · 규제',h:'유럽의회, ‘유럽 우주법’ 협상 개시 촉구',p:'유럽의회가 EU 이사회에 유럽 우주법(European Space Act) 협상 입장을 채택하라고 요구했습니다.',w:'EU 시장에 위성을 내는 국내 기업도 적용받을 규제.',s:['Yadval Daily Newsletter','https://yadvaljournal.substack.com/p/december-17-2026-daily-newsletter']}
+];
+const cnsa=[
+ {d:'12.17',t:'우주안보',h:'중국, 국가 우주안보 비상대응센터·우주물체 감시센터 신설',p:'중국이 자국 우주선 활동의 안전을 감독하고 우주안보 사건 대응을 조정하는 센터와, 우주물체 감시를 맡는 센터를 세웠습니다. 두 기관 모두 다른 나라와의 조율 업무도 맡습니다.',w:'우주상황인식(SSA)이 국가 안보 조직으로 격상.',s:['Behind the Black','https://behindtheblack.com/behind-the-black/points-of-information/december-17-2026-quick-space-links/']}
+];
+const gcorp=[
+ {d:'12.17',t:'SpaceX',h:'우주군 기밀 임무 USSF-491 발사',p:'SpaceX가 캘리포니아 반덴버그에서 미 우주군 USSF-491 임무를 발사했습니다. 우주군 우주데이터망(SDN) 백본 위성군을 지원하는 여덟 번째 임무입니다.',w:'미 국방 위성망 구축에 민간 발사 의존 심화.',s:['Space.com','https://www.space.com/news']}
+];
+const matD=[
+ {d:'7월 (최근 동향)',t:'KIST 우주용복합소재연구단',h:'‘스페이스-K 3S 컴포지트’ — 구조·차폐·열안정 소재 국산화',p:'KIST는 특수 구조체(Structure), 방사선 차폐(Shielding), 열·전기 전도성 소재(Stabilization)를 묶은 3S 복합소재를 개발 중입니다. 기존 최고 수준 탐사 로버 기술보다 30% 가벼운 구조체, 10배 높은 차폐 성능, 50% 높은 열전도 성능이 목표입니다. 2028년 지상 실증, 2031년 우주환경 실증, 2035년 시스템 통합 실증 순으로 나아가며, 원자력연·항우연·KTL·KAIST와 방사선·열진공·진동 시험을 함께 합니다.',w:'어제 컨퍼런스의 ‘무게=비용’ 논리와 직결 — 우주에선 1㎏ 줄이면 10~20억 원 절감(KIST 전북분원장).',s:['머니투데이','https://www.mt.co.kr/tech/2026/07/07/2026070710054818677']}
+];
+const matG=[
+ {d:'8월 (최근 동향)',t:'JAXA × KIST · 한일 협력',h:'365℃ 폴리이미드 복합재부터 1000℃ SiC·CMC까지',p:'KIST 전북분원이 연 국제 복합소재 학회(KCCI)에서 JAXA 구조재료 전문가들이 365℃를 견디는 폴리이미드 복합재와 1000℃ 극한환경용 탄화규소(SiC)·세라믹기지복합재(CMC) 기술을 소개했습니다. 우주청·항우연·재료연·원자력연·KAIST 등이 함께 참여했습니다.',w:'미국·유럽 중심이던 우주소재 협력을 일본으로 넓힘.',s:['머니투데이','https://www.mt.co.kr/tech/2026/07/23/2026072310215821452']}
+];
+const card=n=>`<details class="card"><summary><div class="meta"><span class="num">${esc(n.d)}</span><span class="tag">${esc(n.t)}</span></div><h3>${esc(n.h)}</h3><span class="more"></span></summary><div class="body"><p>${esc(n.p)}</p><div class="why"><b>의미</b> · ${esc(n.w)}</div>${n.s?`<div class="src1">출처 · ${esc(n.s[0])} · <a href="${esc(n.s[1])}" target="_blank" rel="noopener">원문 보기 ↗</a></div>`:''}</div></details>`;
+const corner=c=>`<div class="corner" id="${c.id}"><h3>${esc(c.t)}<small>${esc(c.s)}</small></h3>${c.n?`<p class="cnote">${esc(c.n)}</p>`:''}${c.items.length?`<div class="news">${c.items.map(card).join('')}</div>`:`<p class="none">새 소식 없음</p>`}</div>`;
+document.getElementById('dom').innerHTML=[
+ {id:'gov',t:'정부부처',s:'우주항공청',items:gov},
+ {id:'gri',t:'출연연',s:'항우연 · 천문연 · 재료연 · KIST 등',n:'KIST 소재 연구는 아래 ‘우주 소재 연구’ 코너에 정리했습니다.',items:gri},
+ {id:'univ',t:'대학',s:'연구실 · 인재 양성',items:univ},
+ {id:'corp',t:'국내 기업',s:'체계종합 · 위성 · 발사',items:corp}
+].map(corner).join('');
+document.getElementById('glob').innerHTML=[
+ {id:'nasa',t:'NASA',s:'미국 항공우주국 · 의회',items:nasa},
+ {id:'jaxa',t:'JAXA',s:'일본 우주항공연구개발기구',items:jaxa},
+ {id:'esa',t:'ESA',s:'유럽우주국',items:esa},
+ {id:'cnsa',t:'중국',s:'CNSA · CASC',items:cnsa},
+ {id:'gcorp',t:'해외 기업',s:'SpaceX',items:gcorp}
+].map(corner).join('');
+document.getElementById('mat').innerHTML=[
+ {id:'matd',t:'국내 소재 연구',s:'출연연 · 대학 · 인프라',items:matD},
+ {id:'matg',t:'해외 소재 연구',s:'NASA · 대학 · ISS 실험',items:matG}
+].map(corner).join('');
+
+const ms=[
+ {y:2026.0,l:'지난주',s:'고흥 확정 · 전략 의결',hot:1},
+ {y:2027.0,l:'2027',s:'고체발사체 · 나로 민간 발사장'},
+ {y:2028.2,l:'2028',s:'제2우주센터 착공'},
+ {y:2030.0,l:'2030',s:'누리호 연 2회+ · 달 착륙'},
+ {y:2033.0,l:'2033',s:'1단 해상 회수 시험'},
+ {y:2034.0,l:'2034',s:'제2우주센터 완공'},
+ {y:2035.0,l:'2035',s:'연 20회 발사 역량'}
+];
+const s=document.getElementById('trajsvg');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const narrow=W<520,pl=narrow?18:30,pr=narrow?18:30,pt=40,pb=46;
+ const x=y=>pl+(y-2026)/9*(W-pl-pr);
+ const yv=t=>H-pb-Math.pow((t-2026)/9,0.62)*(H-pt-pb);
+ let d='';for(let t=2026;t<=2035.001;t+=0.1){d+=(d?'L':'M')+x(t).toFixed(1)+' '+yv(t).toFixed(1)}
+ let stars='';for(let i=0;i<60;i++){const a=(i*97)%W,b=(i*53)%(H-pb);stars+=`<circle cx="${a}" cy="${b}" r="${i%7?0.8:1.4}" fill="#fff" opacity="${0.15+(i%5)*0.08}"/>`}
+ let ticks='';if(!narrow){for(let t=2026;t<=2035;t++)ticks+=`<text x="${x(t)}" y="${H-18}" fill="#6f7894" font-size="12" text-anchor="middle" font-family="Space Grotesk">${t}</text>`}
+ else{[2026,2030,2035].forEach(t=>ticks+=`<text x="${x(t)}" y="${H-18}" fill="#6f7894" font-size="12" text-anchor="${t==2026?'start':t==2035?'end':'middle'}" font-family="Space Grotesk">${t}</text>`)}
+ const pts=narrow?ms.filter((m,i)=>[0,3,5,6].includes(i)):ms;
+ let marks='';pts.forEach((m,i)=>{
+  const cx=x(m.y),cy=yv(m.y),above=i%2===0;
+  const anchor=cx<W*0.2?'start':cx>W*0.8?'end':'middle';
+  const ty=above?cy-30:cy+26;
+  marks+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${above?cy-18:cy+12}" stroke="#3a4670"/>`
+   +`<circle cx="${cx}" cy="${cy}" r="${m.hot?8:5}" fill="${m.hot?'#ff5a48':'#eef1f8'}" stroke="#070a14" stroke-width="2"/>`
+   +(m.hot?`<circle cx="${cx}" cy="${cy}" r="14" fill="none" stroke="#ff5a48" opacity=".5"><animate attributeName="r" values="8;18;8" dur="2.4s" repeatCount="indefinite"/></circle>`:'')
+   +`<text x="${cx}" y="${ty}" text-anchor="${anchor}" font-size="12" fill="${m.hot?'#ff8f80':'#97a0b8'}" font-family="Space Grotesk">${esc(m.l)}</text>`
+   +`<text x="${cx}" y="${ty+15}" text-anchor="${anchor}" font-size="${narrow?12:13}" fill="#eef1f8" font-family="Noto Sans KR" font-weight="500">${esc(m.s)}</text>`;
+ });
+ s.innerHTML=`<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff5a48"/><stop offset="1" stop-color="#7aa2ff"/></linearGradient></defs>${stars}<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="#222a40"/>${ticks}<path d="${d}" fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>${marks}`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
