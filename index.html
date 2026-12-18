@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-Space 브리핑 12.19</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 관제실 아침 브리핑 — 간결, 사실 중심
+   IDEA: 발사 관제 콘솔의 비행 궤적 기록지
+   PICTURE: 2026→2035 한국 우주 로드맵 상승 궤적
+   COLOUR/TYPE: 라벤더 바탕, 깊은 우주색 히어로, 적색 하나 / Noto Sans KR 900 + Space Grotesk 숫자
+   LAYOUT: 히어로 → 수치 → 국내·해외 코너 → 데이터 → 관전 포인트 */
+:root{color-scheme:light dark;--bg:light-dark(#e9e3f7,#1b1530);--panel:light-dark(#faf8ff,#251d3d);--ink:light-dark(#0c1222,#eef1f8);--mute:light-dark(#566079,#a8a3c0);--line:light-dark(#d3c9ec,#3a2f5a);--red:light-dark(#d62f22,#ff5a48);--blue:light-dark(#1a4fd6,#8fb0ff);--hero:#070a14;--heroInk:#eef1f8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);font-weight:900;margin-bottom:18px}
+.num{font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+html{scroll-padding-top:72px}
+a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--hero);color:var(--heroInk);background-image:radial-gradient(1200px 500px at 85% 0%,#1a2550 0%,transparent 60%),radial-gradient(600px 300px at 10% 100%,#2a1020 0%,transparent 70%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:stretch}
+.date{color:#97a0b8;font-size:15px;margin-bottom:14px}
+.date b{color:#ff5a48;font-weight:700}
+.hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:900;line-height:1.08}
+.lede{color:#c9cfdf;font-size:17px;margin:18px 0 0;max-width:34em}
+.today{margin-top:24px;border:1px solid #2b3558;border-radius:14px;padding:16px 18px;background:#0d1328}
+.today .t{font-size:14px;color:#97a0b8}
+.today p{margin:6px 0 0;font-size:15px;color:#dfe4f0}
+.today p+p{margin-top:8px;padding-top:8px;border-top:1px solid #1e2744}
+.hero .fig{min-height:400px}
+.figcap{font-size:13px;color:#8d96ad;margin-top:6px}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.hero .fig{min-height:340px}}
+</style>
+<header class="band hero">
+ <div class="wrap hgrid">
+  <div>
+   <div class="date">K-Space 데일리 브리핑 · <b>2026년 12월 19일 (토)</b></div>
+   <h1>달과 지구를 레이저로 잇는다 — 기업이 만드는 달 궤도 통신위성</h1>
+   <p class="lede">우주청이 2029년 발사할 달 궤도 통신위성을 국내 산업체 주도로 개발한다고 밝혔습니다. 같은 날 한국형 위성항법시스템(KPS) 신호 규격 공개 계획도 나왔습니다. 유럽 아리안 6는 지상 설비 문제로 발사가 연기됐습니다.</p>
+   <div class="today">
+    <div class="t">오늘 일정 · 12.19 (토)</div>
+    <p><b>팰컨 9, 아마존 레오 위성 발사</b> — 플로리다, 한국시간 오후 5시 53분 창 열림.</p>
+    <p><b>아세안 국제우주교육 마지막 날(12.14–19)</b></p>
+    <p><b>아리안 6 VA272</b> — 새 발사일 미정.</p>
+   </div>
+  </div>
+  <div>
+   <div class="fig"><svg id="trajsvg" role="img" aria-label="2026년부터 2035년까지 한국 우주수송 로드맵 궤적"></svg></div>
+   <div class="figcap">우주수송 역량 확대 전략 일정 궤적 · 우주항공청 발표와 언론 보도 기준, 일정은 변경될 수 있음</div>
+  </div>
+ </div>
+</header>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.kpi{background:var(--panel);padding:20px}
+.kpi .v{font-size:clamp(28px,3.2vw,40px);font-weight:700;line-height:1.1}
+.kpi .v small{font-size:.5em;font-weight:500;margin-left:2px}
+.kpi .l{font-size:15px;font-weight:700;margin-top:6px}
+.kpi .d{font-size:14px;color:var(--mute);margin-top:2px}
+.up{color:var(--red)}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.kpis{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-bottom:0">
+ <div class="wrap kpis">
+  <div class="kpi"><div class="v num">2029</div><div class="l">달 궤도 통신위성 발사 목표</div><div class="d">2027년부터 산업체 주도 개발</div></div>
+  <div class="kpi"><div class="v num">38<small>만 km</small></div><div class="l">레이저 광통신 실증 거리</div><div class="d">달–지구 간 RF 대신 레이저</div></div>
+  <div class="kpi"><div class="v num">21<small>개사</small></div><div class="l">KPS 산업계 간담회 참석</div><div class="d">GPS 호환 신호 규격 우선 공개</div></div>
+  <div class="kpi"><div class="v num">350<small>℃</small></div><div class="l">나노케이지 복합재 유리전이온도</div><div class="d">에폭시 160℃ 대비 · 소재 코너</div></div>
+ </div>
+</section>
+
+<style>
+.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.card .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:6px}
+.tag{border:1px solid var(--line);border-radius:99px;padding:0 9px}
+.card h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.card p{margin:0;font-size:15.5px;color:var(--ink)}
+.card .why{margin-top:10px;font-size:14px;color:var(--mute)}
+.card .why b{color:var(--red);font-weight:700}
+@media(max-width:760px){.news{grid-template-columns:1fr}}
+.region{font-size:15px;color:var(--mute);margin:-8px 0 14px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.jump a{display:inline-flex;align-items:center;min-height:36px;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:4px 13px;color:var(--ink);background:var(--panel)}
+.jump a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.corner{margin-top:30px}
+.corner>h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:21px;font-weight:900;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+.corner>h3 small{font-size:14px;font-weight:500;color:var(--mute)}
+.cnote{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.none{font-size:15px;color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:14px 18px;margin:0}
+details.card summary{list-style:none;cursor:pointer;padding:18px 22px;border-radius:14px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:hover h3{text-decoration:underline;text-underline-offset:3px}
+details.card summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.more{font-size:13px;color:var(--blue)}
+.more::after{content:'내용·출처 보기 ▾'}
+details[open] .more::after{content:'접기 ▴'}
+.body{padding:0 22px 18px}
+.src1{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.src1 a{font-weight:700;overflow-wrap:anywhere}
+</style>
+<section class="band" id="domestic">
+ <div class="wrap">
+  <h2>국내 코너</h2>
+  <p class="region">정부부처 · 출연연 · 대학 · 기업 — 12.18–12.19 소식 중심</p>
+  <nav class="jump" aria-label="코너 바로가기"><a href="#gov">정부부처</a><a href="#gri">출연연</a><a href="#univ">대학</a><a href="#corp">국내 기업</a><a href="#nasa">NASA</a><a href="#jaxa">JAXA</a><a href="#esa">ESA</a><a href="#cnsa">중국</a><a href="#gcorp">해외 기업</a><a href="#materials">우주 소재 연구</a><a href="#data">달 궤도 통신위성</a><a href="#watch">관전 포인트</a></nav>
+  <div id="dom"></div>
+ </div>
+</section>
+<section class="band" id="global" style="padding-top:0">
+ <div class="wrap">
+  <h2>해외 코너</h2>
+  <p class="region">NASA · JAXA · ESA · 중국(CNSA 등) · 해외 기업</p>
+  <div id="glob"></div>
+ </div>
+</section>
+<section class="band" id="materials" style="padding-top:0">
+ <div class="wrap">
+  <h2>우주 소재 연구</h2>
+  <p class="region">방사선 차폐 · 초고온 열방호 · 극저온 · 경량 구조 · 우주 현지 제조 — 최근 연구와 인프라</p>
+  <div id="mat"></div>
+ </div>
+</section>
+
+<style>
+.vs{display:grid;grid-template-columns:8em minmax(0,1fr) minmax(0,1fr);border-top:2px solid var(--ink)}
+.vs>div{padding:12px 10px;border-bottom:1px solid var(--line);font-size:15px}
+.vs .h{font-weight:900;font-size:17px}
+.vs .k{color:var(--mute);font-size:14px}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:600px){.vs{grid-template-columns:5.5em minmax(0,1fr) minmax(0,1fr)}.vs>div{font-size:14px;padding:10px 6px}}
+</style>
+<section class="band" id="data" style="background:var(--panel);border-block:1px solid var(--line)">
+ <div class="wrap">
+  <h2>달 궤도 통신위성 사업 — 한눈에</h2>
+  <div class="vs">
+   <div></div><div class="h">내용</div><div class="h">의미</div>
+   <div class="k">일정</div><div>2026년 7월 선행 개념설계 착수 → 2027년부터 국내 산업체 주도 개발 → 2029년 발사 목표</div><div>정부가 설계하고 기업이 납품하던 방식에서, 기업이 주도하는 달 탐사로</div>
+   <div class="k">임무 ① 통신 중계</div><div>소형 실험위성(검증탑재체)이 찍은 달 뒷면 영상 등을 통신위성이 받아 지구로 전달</div><div>달 뒷면처럼 지구와 직접 교신이 안 되는 곳을 잇는 기반 서비스</div>
+   <div class="k">임무 ② 광통신</div><div>전파 대신 레이저로 약 38만 km 떨어진 달과 지구 간 데이터 송수신 실증</div><div>대용량 영상·데이터 전송 기술 확보</div>
+   <div class="k">표준·국제협력</div><div>국제 달 통신·항법 표준 ‘루나넷’ 준용. NASA(신호 호환)·ESA(심우주 통신망)·JAXA(달 항법 공동 실증)와 협의, 유엔 ICG 논의 참여</div><div>해외 달 탐사 임무에 서비스로 연결 가능</div>
+  </div>
+  <p class="note">출처: 우주항공청 사업설명회(2026.12.18, 진주 LH 본사) 보도. 일정은 바뀔 수 있습니다.</p>
+ </div>
+</section>
+
+<style>
+.watch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.w{border-top:3px solid var(--ink);padding-top:14px}
+.w .q{font-size:13px;color:var(--mute)}
+.w h3{font-size:18px;font-weight:700;margin:4px 0 6px}
+.w p{margin:0;font-size:15px}
+@media(max-width:860px){.watch{grid-template-columns:1fr}}
+</style>
+<section class="band" id="watch">
+ <div class="wrap">
+  <h2>다음 주 관전 포인트</h2>
+  <div class="watch">
+   <div class="w"><div class="q">12.20 (일) 이후</div><h3>스타십 16차 비행</h3><p>텍사스에선 비행을 준비하고, 플로리다에선 처음으로 부스터가 39A 발사대에 섰습니다.</p></div>
+   <div class="w"><div class="q">12.23 (수) 04:35 KST</div><h3>스타라이너 무인 시험비행</h3><p>아틀라스 V가 보잉 스타라이너를 무인으로 ISS에 보내는 공학 평가 임무입니다.</p></div>
+   <div class="w"><div class="q">다음 주</div><h3>한화 HLV-1 예비설계검토</h3><p>2028년 첫 발사를 노리는 독자 로켓의 설계 타당성 검증이 이어집니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gov=[
+ {d:'12.18',t:'우주항공청 · 달 탐사',h:'달 궤도 통신위성, 2027년부터 기업 주도 개발·2029년 발사',p:'우주청이 진주 LH 본사에서 사업설명회를 열고 통신·항법·광통신 실증 임무와 개발 방안, 일정을 소개했습니다. 소형 실험위성이 찍은 달 뒷면 영상을 지구로 중계하는 기술과, 레이저로 달–지구 간 데이터를 주고받는 광통신 기술을 검증합니다. 국제 표준 루나넷을 따르고 NASA·ESA·JAXA와 협력을 협의 중입니다.',w:'달 탐사가 과학 임무에서 ‘착륙·통신 서비스 시장’으로 — 국내 통신위성 기업의 첫 심우주 상품.',s:['전자신문','https://www.etnews.com/20261218000437']},
+ {d:'12.18',t:'우주항공청 · 위성항법',h:'KPS 신호 규격 단계적 공개, 산업계 간담회',p:'대전 항우연에서 위성항법 기업 21개사와 간담회를 열었습니다. KPS 일반서비스에 쓰이는 GPS 호환 신호 규격을 먼저 공개하고, KPS 독자 신호는 개발 단계에 따라 설계·검증을 거쳐 공개할 계획입니다.',w:'수신기·서비스 기업이 KPS 개통 전에 제품 개발을 시작할 수 있음.',s:['메가충청뉴스','https://www.megaccnews.com/news/articleView.html?idxno=25784']},
+ {d:'12.17–18',t:'우주항공청 · 우주수송',h:'우주수송 컨퍼런스 폐막',p:'이틀간 150여 개 기관 500여 명이 참석했습니다. 일본 인터스텔라 테크가 자국 발사서비스의 경쟁력 전략을, 이노스페이스가 한빛·세빛을 활용한 상업 발사 계획을 소개했습니다. 둘째 날 스페이스-K 빅 성과 발표회(재사용 10대 핵심기술)의 세부 결과는 아직 보도되지 않았습니다.',w:'첫 회를 마친 국내 우주수송 대표 행사 — 매년 개최 예정.',s:['천지일보','https://www.newscj.com/news/articleView.html?idxno=3458428']}
+];
+const gri=[];
+const univ=[];
+const corp=[];
+const nasa=[
+ {d:'12.23 KST',t:'상업 유인',h:'스타라이너 무인 공학 평가 비행 예정',p:'ULA 아틀라스 V가 화요일(현지) 오후 2시 35분 보잉 스타라이너를 무인으로 ISS에 보내는 공학 평가 임무를 수행할 예정입니다.',w:'보잉 유인 캡슐의 재기 여부를 가를 비행.',s:['WFIT','https://www.wfit.org/podcast/local-state-news/2026-12-18/wfit-local-state-news-december-18-2026']}
+];
+const jaxa=[];
+const esa=[
+ {d:'12.18',t:'발사 연기',h:'아리안 6 VA272, 지상 설비 문제로 발사 취소',p:'어제 브리핑에서 오전 9시 36분 발사 예정으로 소개한 기상위성 MetOp-SG B1 발사는 지상 시스템 문제로 취소됐습니다. 새 발사일은 아직 발표되지 않았습니다.',w:'아리안 6 정례 운용에 첫 연말 차질.',s:['Spaceflight Now','https://spaceflightnow.com/2026/12/17/live-coverage-european-ariane-6-rocket-to-launch-polar-orbiting-weather-satellite/']}
+];
+const cnsa=[];
+const gcorp=[
+ {d:'12.18',t:'SpaceX · 스타십',h:'플로리다용 첫 스타십 부스터, 39A 발사대에',p:'SpaceX가 플로리다 발사용으로 만든 첫 스타십 부스터를 케네디우주센터 39A 발사대로 옮겼습니다. 스타십 부스터가 텍사스 밖 발사대에 선 것은 처음입니다.',w:'내년 초 플로리다 발사를 위한 지상 시험 단계.',s:['Spaceflight Now','https://spaceflightnow.com/']},
+ {d:'12.16',t:'그래비틱스 · 액시엄',h:'민간 우주정거장 화물 2억 7000만 달러 계약',p:'그래비틱스와 액시엄 스페이스가 2억 7000만 달러 규모의 화물 계약 세부 내용을 공개했습니다.',w:'ISS 이후 민간 정거장 보급 시장이 열리는 신호.',s:['NewSpace Economy','https://newspaceeconomy.ca/2026/12/16/space-company-news-2026-12-16/']},
+ {d:'12.19',t:'SpaceX · 아마존',h:'팰컨 9, 오늘 아마존 레오 위성 발사',p:'플로리다에서 아마존 레오(옛 카이퍼) 위성을 싣고 한국시간 오늘 오후 5시 53분부터 발사 창이 열립니다.',w:'경쟁사 위성까지 실어 나르는 SpaceX의 발사 시장 장악력.',s:['WFIT','https://www.wfit.org/podcast/local-state-news/2026-12-18/wfit-local-state-news-december-18-2026']}
+];
+const matD=[
+ {d:'2월 (최근 동향)',t:'한국재료연구원 · 내열 고분자',h:'CNT ‘나노케이지’로 고분자 복합재 내열 350℃',p:'오영석 박사팀이 단일벽 탄소나노튜브를 3차원 그물망으로 얽은 ‘나노케이지’에 고분자 수지를 스며들게 했습니다. 고분자 사슬의 움직임을 물리적으로 가둬, 유리전이온도를 순수 고분자 160℃에서 350℃로 약 119% 끌어올렸습니다. 고분자 자체 열분해 온도에 가까운 수준입니다.',w:'가벼운 복합재가 금속을 대신할 고온 구조재 후보 — 엔진 주변·재진입 구조물.',s:['아시아경제','https://view.asiae.co.kr/article/2026020309052400101']},
+ {d:'보충',t:'KIST · 방사선 차폐',h:'BNNT 직물 ‘열중성자 99% 차단’의 범위',p:'12.16 브리핑에서 소개한 KIST BNNT 직물의 99% 차단은 열중성자를 대상으로 한 실험 결과를 바탕으로 계산한 값입니다. 우주의 다양한 고에너지 방사선을 같은 수준으로 막는다는 뜻은 아니며, 실제 우주 환경 검증이 더 필요합니다.',w:'숫자를 인용할 때 ‘열중성자 기준’임을 함께 밝혀야 함.',s:['더테크','https://www.the-tech.co.kr/news/article.html?no=42112']}
+];
+const matG=[];
+const card=n=>`<details class="card"><summary><div class="meta"><span class="num">${esc(n.d)}</span><span class="tag">${esc(n.t)}</span></div><h3>${esc(n.h)}</h3><span class="more"></span></summary><div class="body"><p>${esc(n.p)}</p><div class="why"><b>의미</b> · ${esc(n.w)}</div>${n.s?`<div class="src1">출처 · ${esc(n.s[0])} · <a href="${esc(n.s[1])}" target="_blank" rel="noopener">원문 보기 ↗</a></div>`:''}</div></details>`;
+const corner=c=>`<div class="corner" id="${c.id}"><h3>${esc(c.t)}<small>${esc(c.s)}</small></h3>${c.n?`<p class="cnote">${esc(c.n)}</p>`:''}${c.items.length?`<div class="news">${c.items.map(card).join('')}</div>`:`<p class="none">새 소식 없음</p>`}</div>`;
+document.getElementById('dom').innerHTML=[
+ {id:'gov',t:'정부부처',s:'우주항공청',items:gov},
+ {id:'gri',t:'출연연',s:'항우연 · 천문연 · 재료연 · KIST 등',n:'재료연구원·KIST 소재 연구는 아래 ‘우주 소재 연구’ 코너에 정리했습니다.',items:gri},
+ {id:'univ',t:'대학',s:'연구실 · 인재 양성',items:univ},
+ {id:'corp',t:'국내 기업',s:'체계종합 · 위성 · 발사',items:corp}
+].map(corner).join('');
+document.getElementById('glob').innerHTML=[
+ {id:'nasa',t:'NASA',s:'미국 항공우주국 · 의회',items:nasa},
+ {id:'jaxa',t:'JAXA',s:'일본 우주항공연구개발기구',items:jaxa},
+ {id:'esa',t:'ESA',s:'유럽우주국',items:esa},
+ {id:'cnsa',t:'중국',s:'CNSA · CASC',items:cnsa},
+ {id:'gcorp',t:'해외 기업',s:'SpaceX · 민간 정거장',items:gcorp}
+].map(corner).join('');
+document.getElementById('mat').innerHTML=[
+ {id:'matd',t:'국내 소재 연구',s:'출연연 · 대학 · 인프라',items:matD},
+ {id:'matg',t:'해외 소재 연구',s:'NASA · 대학 · ISS 실험',n:'주말 사이 새로 확인된 해외 소재 연구 발표가 없습니다.',items:matG}
+].map(corner).join('');
+
+const ms=[
+ {y:2026.0,l:'지난주',s:'고흥 확정 · 전략 의결',hot:1},
+ {y:2027.0,l:'2027',s:'고체발사체 · 나로 민간 발사장'},
+ {y:2028.2,l:'2028',s:'제2우주센터 착공'},
+ {y:2030.0,l:'2030',s:'누리호 연 2회+ · 달 착륙'},
+ {y:2033.0,l:'2033',s:'1단 해상 회수 시험'},
+ {y:2034.0,l:'2034',s:'제2우주센터 완공'},
+ {y:2035.0,l:'2035',s:'연 20회 발사 역량'}
+];
+const s=document.getElementById('trajsvg');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const narrow=W<520,pl=narrow?18:30,pr=narrow?18:30,pt=40,pb=46;
+ const x=y=>pl+(y-2026)/9*(W-pl-pr);
+ const yv=t=>H-pb-Math.pow((t-2026)/9,0.62)*(H-pt-pb);
+ let d='';for(let t=2026;t<=2035.001;t+=0.1){d+=(d?'L':'M')+x(t).toFixed(1)+' '+yv(t).toFixed(1)}
+ let stars='';for(let i=0;i<60;i++){const a=(i*97)%W,b=(i*53)%(H-pb);stars+=`<circle cx="${a}" cy="${b}" r="${i%7?0.8:1.4}" fill="#fff" opacity="${0.15+(i%5)*0.08}"/>`}
+ let ticks='';if(!narrow){for(let t=2026;t<=2035;t++)ticks+=`<text x="${x(t)}" y="${H-18}" fill="#6f7894" font-size="12" text-anchor="middle" font-family="Space Grotesk">${t}</text>`}
+ else{[2026,2030,2035].forEach(t=>ticks+=`<text x="${x(t)}" y="${H-18}" fill="#6f7894" font-size="12" text-anchor="${t==2026?'start':t==2035?'end':'middle'}" font-family="Space Grotesk">${t}</text>`)}
+ const pts=narrow?ms.filter((m,i)=>[0,3,5,6].includes(i)):ms;
+ let marks='';pts.forEach((m,i)=>{
+  const cx=x(m.y),cy=yv(m.y),above=i%2===0;
+  const anchor=cx<W*0.2?'start':cx>W*0.8?'end':'middle';
+  const ty=above?cy-30:cy+26;
+  marks+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${above?cy-18:cy+12}" stroke="#3a4670"/>`
+   +`<circle cx="${cx}" cy="${cy}" r="${m.hot?8:5}" fill="${m.hot?'#ff5a48':'#eef1f8'}" stroke="#070a14" stroke-width="2"/>`
+   +(m.hot?`<circle cx="${cx}" cy="${cy}" r="14" fill="none" stroke="#ff5a48" opacity=".5"><animate attributeName="r" values="8;18;8" dur="2.4s" repeatCount="indefinite"/></circle>`:'')
+   +`<text x="${cx}" y="${ty}" text-anchor="${anchor}" font-size="12" fill="${m.hot?'#ff8f80':'#97a0b8'}" font-family="Space Grotesk">${esc(m.l)}</text>`
+   +`<text x="${cx}" y="${ty+15}" text-anchor="${anchor}" font-size="${narrow?12:13}" fill="#eef1f8" font-family="Noto Sans KR" font-weight="500">${esc(m.s)}</text>`;
+ });
+ s.innerHTML=`<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff5a48"/><stop offset="1" stop-color="#7aa2ff"/></linearGradient></defs>${stars}<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="#222a40"/>${ticks}<path d="${d}" fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>${marks}`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
