@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-Space 브리핑 12.22</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 관제실 아침 브리핑 — 간결, 사실 중심
+   IDEA: 발사 관제 콘솔의 비행 궤적 기록지
+   PICTURE: 2026→2035 한국 우주 로드맵 상승 궤적
+   COLOUR/TYPE: 라벤더 바탕, 깊은 우주색 히어로, 적색 하나 / Noto Sans KR 900 + Space Grotesk 숫자
+   LAYOUT: 히어로 → 수치 → 국내·해외 코너 → 데이터 → 관전 포인트 */
+:root{color-scheme:light dark;--bg:light-dark(#e9e3f7,#1b1530);--panel:light-dark(#faf8ff,#251d3d);--ink:light-dark(#0c1222,#eef1f8);--mute:light-dark(#566079,#a8a3c0);--line:light-dark(#d3c9ec,#3a2f5a);--red:light-dark(#d62f22,#ff5a48);--blue:light-dark(#1a4fd6,#8fb0ff);--hero:#070a14;--heroInk:#eef1f8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);font-weight:900;margin-bottom:18px}
+.num{font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+html{scroll-padding-top:72px}
+a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--hero);color:var(--heroInk);background-image:radial-gradient(1200px 500px at 85% 0%,#1a2550 0%,transparent 60%),radial-gradient(600px 300px at 10% 100%,#2a1020 0%,transparent 70%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:stretch}
+.date{color:#97a0b8;font-size:15px;margin-bottom:14px}
+.date b{color:#ff5a48;font-weight:700}
+.hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:900;line-height:1.08}
+.lede{color:#c9cfdf;font-size:17px;margin:18px 0 0;max-width:34em}
+.today{margin-top:24px;border:1px solid #2b3558;border-radius:14px;padding:16px 18px;background:#0d1328}
+.today .t{font-size:14px;color:#97a0b8}
+.today p{margin:6px 0 0;font-size:15px;color:#dfe4f0}
+.today p+p{margin-top:8px;padding-top:8px;border-top:1px solid #1e2744}
+.hero .fig{min-height:400px}
+.figcap{font-size:13px;color:#8d96ad;margin-top:6px}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.hero .fig{min-height:340px}}
+</style>
+<header class="band hero">
+ <div class="wrap hgrid">
+  <div>
+   <div class="date">K-Space 데일리 브리핑 · <b>2026년 12월 22일 (화)</b></div>
+   <h1>절반의 ‘더블 캐치’ — 스타십 부스터 잡았다, 우주선은 내일 새벽</h1>
+   <p class="lede">스타십 16차 비행이 하루 늦게 이륙해, 3세대(V3) 슈퍼헤비 부스터를 처음으로 발사탑에 붙잡았습니다. 궤도에 오른 우주선은 한국시간 23일 새벽 같은 발사탑으로 돌아옵니다. 국내에선 새 국가우주위원회 부위원장이 ‘한국형 우주 패키지’ 수출을 제안했습니다.</p>
+   <div class="today">
+    <div class="t">오늘·내일 일정 · 12.22 (화)–23 (수)</div>
+    <p><b>아리안 6 VA272</b> — 오늘 오전 9시 36분 KST, 세 번째 발사 시도.</p>
+    <p><b>스타십 우주선(Ship 43) 회수 시도</b> — 23일(수) 새벽 5시 전후 KST, 발사탑 ‘캐치’.</p>
+    <p><b>NASA LOXSAT</b> — 12월 말 로켓랩 전자 로켓 발사 대기.</p>
+   </div>
+  </div>
+  <div>
+   <div class="fig"><svg id="trajsvg" role="img" aria-label="2026년부터 2035년까지 한국 우주수송 로드맵 궤적"></svg></div>
+   <div class="figcap">우주수송 역량 확대 전략 일정 궤적 · 우주항공청 발표와 언론 보도 기준, 일정은 변경될 수 있음</div>
+  </div>
+ </div>
+</header>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.kpi{background:var(--panel);padding:20px}
+.kpi .v{font-size:clamp(28px,3.2vw,40px);font-weight:700;line-height:1.1}
+.kpi .v small{font-size:.5em;font-weight:500;margin-left:2px}
+.kpi .l{font-size:15px;font-weight:700;margin-top:6px}
+.kpi .d{font-size:14px;color:var(--mute);margin-top:2px}
+.up{color:var(--red)}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.kpis{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-bottom:0">
+ <div class="wrap kpis">
+  <div class="kpi"><div class="v num">4<small>번째</small></div><div class="l">슈퍼헤비 부스터 발사탑 회수</div><div class="d">V3 첫 회수 · 2025년 3월 이후 처음</div></div>
+  <div class="kpi"><div class="v num">24<small>기</small></div><div class="l">스타링크 V3 위성 배치</div><div class="d">우주선은 약 22시간 반 궤도 비행</div></div>
+  <div class="kpi"><div class="v num">299<small>건</small></div><div class="l">올해 궤도 발사 시도</div><div class="d">12.17 기준 · 전년 대비 5% 감소</div></div>
+  <div class="kpi"><div class="v num">2013</div><div class="l">국산 복합소재 첫 우주 적용</div><div class="d">과학기술위성 3호 이후 사례 드묾 · 소재 코너</div></div>
+ </div>
+</section>
+
+<style>
+.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.card .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:6px}
+.tag{border:1px solid var(--line);border-radius:99px;padding:0 9px}
+.card h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.card p{margin:0;font-size:15.5px;color:var(--ink)}
+.card .why{margin-top:10px;font-size:14px;color:var(--mute)}
+.card .why b{color:var(--red);font-weight:700}
+@media(max-width:760px){.news{grid-template-columns:1fr}}
+.region{font-size:15px;color:var(--mute);margin:-8px 0 14px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.jump a{display:inline-flex;align-items:center;min-height:36px;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:4px 13px;color:var(--ink);background:var(--panel)}
+.jump a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.corner{margin-top:30px}
+.corner>h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:21px;font-weight:900;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+.corner>h3 small{font-size:14px;font-weight:500;color:var(--mute)}
+.cnote{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.none{font-size:15px;color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:14px 18px;margin:0}
+details.card summary{list-style:none;cursor:pointer;padding:18px 22px;border-radius:14px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:hover h3{text-decoration:underline;text-underline-offset:3px}
+details.card summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.more{font-size:13px;color:var(--blue)}
+.more::after{content:'내용·출처 보기 ▾'}
+details[open] .more::after{content:'접기 ▴'}
+.body{padding:0 22px 18px}
+.src1{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.src1 a{font-weight:700;overflow-wrap:anywhere}
+</style>
+<section class="band" id="domestic">
+ <div class="wrap">
+  <h2>국내 코너</h2>
+  <p class="region">정부부처 · 출연연 · 대학 · 기업 — 12.21–12.22 소식 중심</p>
+  <nav class="jump" aria-label="코너 바로가기"><a href="#gov">정부부처</a><a href="#gri">출연연</a><a href="#univ">대학</a><a href="#corp">국내 기업</a><a href="#nasa">NASA</a><a href="#jaxa">JAXA</a><a href="#esa">ESA</a><a href="#cnsa">중국</a><a href="#gcorp">해외 기업</a><a href="#materials">우주 소재 연구</a><a href="#data">스타십 16차 타임라인</a><a href="#watch">관전 포인트</a></nav>
+  <div id="dom"></div>
+ </div>
+</section>
+<section class="band" id="global" style="padding-top:0">
+ <div class="wrap">
+  <h2>해외 코너</h2>
+  <p class="region">NASA · JAXA · ESA · 중국(CNSA 등) · 해외 기업</p>
+  <div id="glob"></div>
+ </div>
+</section>
+<section class="band" id="materials" style="padding-top:0">
+ <div class="wrap">
+  <h2>우주 소재 연구</h2>
+  <p class="region">방사선 차폐 · 초고온 열방호 · 극저온 · 경량 구조 · 우주 현지 제조 — 최근 연구와 인프라</p>
+  <div id="mat"></div>
+ </div>
+</section>
+
+<style>
+.vs{display:grid;grid-template-columns:8em minmax(0,1fr) minmax(0,1fr);border-top:2px solid var(--ink)}
+.vs>div{padding:12px 10px;border-bottom:1px solid var(--line);font-size:15px}
+.vs .h{font-weight:900;font-size:17px}
+.vs .k{color:var(--mute);font-size:14px}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:600px){.vs{grid-template-columns:5.5em minmax(0,1fr) minmax(0,1fr)}.vs>div{font-size:14px;padding:10px 6px}}
+</style>
+<section class="band" id="data" style="background:var(--panel);border-block:1px solid var(--line)">
+ <div class="wrap">
+  <h2>스타십 16차 — 어디까지 왔나</h2>
+  <div class="vs">
+   <div></div><div class="h">결과</div><div class="h">의미</div>
+   <div class="k">12.20 1차 시도</div><div>발사 약 21분 전 지상 추진제 계통 누출로 중단</div><div>기체 문제가 아닌 지상 설비 — 하루 만에 수리</div>
+   <div class="k">12.21 이륙</div><div>현지 오후 3시 14분 스타베이스 2번 발사대에서 이륙 (KST 22일 오전 6시 14분)</div><div>15차 비행 이후 약 5주 만</div>
+   <div class="k">부스터 회수</div><div><b>성공</b> — 이륙 약 6분 30초 뒤 부스터 23호를 발사탑 팔로 포획</div><div>3세대(V3) 부스터 첫 회수. 15차 때는 연료 부족으로 회수를 자동 중단하고 바다에 떨어졌음</div>
+   <div class="k">우주선 궤도 비행</div><div>우주선 43호 궤도 진입, 스타링크 V3 위성 24기 배치</div><div>새로 설계한 열차폐가 재진입을 견디는지가 관건</div>
+   <div class="k">우주선 회수</div><div><b>대기</b> — 23일(수) 새벽 5시 전후 KST</div><div>성공 시 궤도급 발사체 1·2단 첫 완전 회수</div>
+  </div>
+  <p class="note">출처: SpacePolicyOnline, Space.com, Teslarati 등(2026.12.21–22 KST). 회수 결과는 내일 브리핑에서 확인합니다.</p>
+ </div>
+</section>
+
+<style>
+.watch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.w{border-top:3px solid var(--ink);padding-top:14px}
+.w .q{font-size:13px;color:var(--mute)}
+.w h3{font-size:18px;font-weight:700;margin:4px 0 6px}
+.w p{margin:0;font-size:15px}
+@media(max-width:860px){.watch{grid-template-columns:1fr}}
+</style>
+<section class="band" id="watch">
+ <div class="wrap">
+  <h2>이번 주 관전 포인트</h2>
+  <div class="watch">
+   <div class="w"><div class="q">12.23 (수) 새벽</div><h3>스타십 우주선 캐치</h3><p>재진입 후 발사탑으로 돌아오는 우주선을 붙잡으면 ‘더블 캐치’ 완성. 열차폐 상태도 공개될 전망입니다.</p></div>
+   <div class="w"><div class="q">12.22 (화) 09:36</div><h3>아리안 6 세 번째 시도</h3><p>지상설비·고층풍으로 두 번 미뤄진 유럽 기상위성 발사입니다.</p></div>
+   <div class="w"><div class="q">이번 주</div><h3>한화 HLV-1 예비설계검토</h3><p>2028년 첫 발사를 노리는 독자 로켓 설계 검증 결과가 나올지 주목됩니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gov=[
+ {d:'12.21',t:'국가우주위원회',h:'한재흥 신임 부위원장 “한국형 우주 패키지로 세계 공략”',p:'KAIST 석좌교수 겸 우주연구원장인 한재흥 신임 국가우주위원회 부위원장이 인터뷰에서, 한국은 세계적 수준의 우주기술을 갖췄지만 내수 시장이 좁아 산업화에 한계가 있다고 진단했습니다. 위성 제작·발사·운용과 데이터 서비스를 묶은 ‘한국형 우주 패키지’로 해외 시장에 나가야 한다는 제안입니다. 고흥 제2우주센터에서 재사용·친환경·저비용 발사체가 나오길 기대한다고도 밝혔습니다.',w:'국가우주위 실무 사령탑의 방향 — 수출형 패키지 사업이 정책 우선순위로 올라올 가능성.',s:['서울경제','https://www.sedaily.com/article/20129443']}
+];
+const gri=[];
+const univ=[];
+const corp=[];
+const nasa=[];
+const jaxa=[];
+const esa=[
+ {d:'12.22 09:36 KST',t:'발사',h:'아리안 6 VA272, 오늘 세 번째 시도',p:'17일 지상설비 문제, 19일 고층 바람으로 미뤄진 기상위성 MetOp-SG B1 발사가 쿠루 현지 21일 밤 9시 36분(한국시간 22일 오전 9시 36분)으로 잡혔습니다. 결과는 브리핑 작성 시점 이후에 나옵니다.',w:'A1(2025년 8월)과 짝을 이뤄 유럽 2세대 극궤도 기상관측 완성.',s:['SpaceWatch.GLOBAL','https://spacewatch.global/2026/12/arianespace-reschedules-ariane-6-launch-of-europes-metop-sg-b1-weather-satellite/']},
+ {d:'12.21',t:'독일 · 방산 우주',h:'독일, 미사일 조기경보 위성 2기 발주',p:'독일이 궤도에서 열 감지로 미사일 발사를 탐지하는 조기경보 위성 2기 개발을 발주했고, 에어버스 디펜스앤스페이스가 따내 OHB와 함께 개발합니다. 제프리스는 유럽 독자 방산 우주 투자와 적외선 센서 수요가 늘 것으로 봤습니다.',w:'유럽의 ‘미국 의존 줄이기’가 유인 우주에서 안보 위성까지 확대.',s:['Investing.com','https://kr.investing.com/news/stock-market-news/article-2215742']}
+];
+const cnsa=[];
+const gcorp=[
+ {d:'12.21 (KST 22일 06:14)',t:'SpaceX · 스타십',h:'스타십 16차 이륙, V3 슈퍼헤비 부스터 발사탑 회수 성공',p:'지상 누출로 하루 늦게 이륙한 스타십이 약 6분 30초 뒤 슈퍼헤비 부스터 23호를 발사탑 팔로 붙잡았습니다. 3세대(V3) 부스터의 첫 회수이자 통산 네 번째 부스터 회수로, 2025년 3월 이후 처음입니다. 우주선 43호는 궤도에 올라 스타링크 V3 위성을 배치했고, 약 22시간 반 뒤 발사탑 회수에 도전합니다.',w:'‘더블 캐치’의 절반 달성 — 우주선 회수까지 성공하면 궤도급 발사체 첫 완전 회수.',s:['SpacePolicyOnline','https://spacepolicyonline.com/news/starship-flight-16-lifts-off-booster-returns-for-a-catch/']},
+ {d:'12.17 기준',t:'업계 통계',h:'올해 궤도 발사 시도 299건, 전년보다 5% 감소',p:'제프리스 집계로 12월 17일까지 전 세계 궤도 발사 시도는 299건으로 연초 대비 누적 기준 5% 줄었고, 궤도에 올린 위성 수도 8% 감소했습니다.',w:'스타링크 발사 공백(11월) 등이 반영된 숨 고르기 — 스타십 본격 운용 전 과도기.',s:['Investing.com','https://kr.investing.com/news/stock-market-news/article-2215742']}
+];
+const matD=[
+ {d:'7월 (최근 동향)',t:'KIST 우주용복합소재연구단',h:'“국산 복합소재, 2013년 이후 우주 실사용 사례 거의 없어”',p:'양철민 KIST 우주용복합소재연구단장은 2013년 과학기술위성 3호에 국산 복합소재가 처음 쓰인 뒤 실제 우주환경에서 활용된 사례가 거의 없고, 최근 위성도 대부분 우주 검증을 마친 해외 소재·부품에 의존한다고 지적했습니다. 연구단은 2026~2028년 소재 개발·지상 실증, 2029~2031년 위성 탑재 우주 실증, 2032~2035년 로버 등 시스템 적용 순으로 국산화를 추진합니다.',w:'소재 국산화의 병목은 ‘우주 비행 이력(헤리티지)’ — 2029년 이후 위성 탑재 실증이 분수령.',s:['머니투데이','https://www.mt.co.kr/tech/2026/07/07/2026070710054818677']}
+];
+const matG=[
+ {d:'12.23 KST 예정',t:'SpaceX · 열차폐',h:'스타십 새 열차폐, 오늘 밤 재진입에서 첫 실전 검증',p:'궤도에 오른 우주선 43호가 23일 새벽(한국시간) 재진입합니다. 재진입 결정 전 우주선에 실은 점검용 위성 3기가 다시 설계된 열차폐를 촬영하도록 돼 있습니다. 약 1만 8000장의 세라믹 타일로 된 열차폐는 그동안 타일 균열과 틈새 과열이 문제로 지적돼 왔습니다.',w:'발사탑 회수에 성공하면 타일 상태를 직접 확인 가능 — 재사용 열차폐 소재 평가의 첫 실물 데이터.',s:['GadgetReview','https://www.gadgetreview.com/spacex-plans-first-attempt-to-catch-both-starship-stages']}
+];
+const card=n=>`<details class="card"><summary><div class="meta"><span class="num">${esc(n.d)}</span><span class="tag">${esc(n.t)}</span></div><h3>${esc(n.h)}</h3><span class="more"></span></summary><div class="body"><p>${esc(n.p)}</p><div class="why"><b>의미</b> · ${esc(n.w)}</div>${n.s?`<div class="src1">출처 · ${esc(n.s[0])} · <a href="${esc(n.s[1])}" target="_blank" rel="noopener">원문 보기 ↗</a></div>`:''}</div></details>`;
+const corner=c=>`<div class="corner" id="${c.id}"><h3>${esc(c.t)}<small>${esc(c.s)}</small></h3>${c.n?`<p class="cnote">${esc(c.n)}</p>`:''}${c.items.length?`<div class="news">${c.items.map(card).join('')}</div>`:`<p class="none">새 소식 없음</p>`}</div>`;
+document.getElementById('dom').innerHTML=[
+ {id:'gov',t:'정부부처',s:'우주항공청 · 국가우주위원회',n:'우주항공청의 새 공식 발표는 확인되지 않았습니다.',items:gov},
+ {id:'gri',t:'출연연',s:'항우연 · 천문연 · 재료연 · KIST 등',items:gri},
+ {id:'univ',t:'대학',s:'연구실 · 인재 양성',items:univ},
+ {id:'corp',t:'국내 기업',s:'체계종합 · 위성 · 발사',items:corp}
+].map(corner).join('');
+document.getElementById('glob').innerHTML=[
+ {id:'nasa',t:'NASA',s:'미국 항공우주국 · 의회',items:nasa},
+ {id:'jaxa',t:'JAXA',s:'일본 우주항공연구개발기구',items:jaxa},
+ {id:'esa',t:'ESA · 유럽',s:'유럽우주국 · 회원국',items:esa},
+ {id:'cnsa',t:'중국',s:'CNSA · CASC',items:cnsa},
+ {id:'gcorp',t:'해외 기업',s:'SpaceX · 업계 통계',items:gcorp}
+].map(corner).join('');
+document.getElementById('mat').innerHTML=[
+ {id:'matd',t:'국내 소재 연구',s:'출연연 · 대학 · 인프라',n:'새 연구 발표가 없어, 국산 우주 소재가 처한 상황을 짚는 자료를 실었습니다.',items:matD},
+ {id:'matg',t:'해외 소재 연구',s:'NASA · 대학 · ISS 실험',items:matG}
+].map(corner).join('');
+
+const ms=[
+ {y:2026.0,l:'지난주',s:'고흥 확정 · 전략 의결',hot:1},
+ {y:2027.0,l:'2027',s:'고체발사체 · 나로 민간 발사장'},
+ {y:2028.2,l:'2028',s:'제2우주센터 착공'},
+ {y:2030.0,l:'2030',s:'누리호 연 2회+ · 달 착륙'},
+ {y:2033.0,l:'2033',s:'1단 해상 회수 시험'},
+ {y:2034.0,l:'2034',s:'제2우주센터 완공'},
+ {y:2035.0,l:'2035',s:'연 20회 발사 역량'}
+];
+const s=document.getElementById('trajsvg');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const narrow=W<520,pl=narrow?18:30,pr=narrow?18:30,pt=40,pb=46;
+ const x=y=>pl+(y-2026)/9*(W-pl-pr);
+ const yv=t=>H-pb-Math.pow((t-2026)/9,0.62)*(H-pt-pb);
+ let d='';for(let t=2026;t<=2035.001;t+=0.1){d+=(d?'L':'M')+x(t).toFixed(1)+' '+yv(t).toFixed(1)}
+ let stars='';for(let i=0;i<60;i++){const a=(i*97)%W,b=(i*53)%(H-pb);stars+=`<circle cx="${a}" cy="${b}" r="${i%7?0.8:1.4}" fill="#fff" opacity="${0.15+(i%5)*0.08}"/>`}
+ let ticks='';if(!narrow){for(let t=2026;t<=2035;t++)ticks+=`<text x="${x(t)}" y="${H-18}" fill="#6f7894" font-size="12" text-anchor="middle" font-family="Space Grotesk">${t}</text>`}
+ else{[2026,2030,2035].forEach(t=>ticks+=`<text x="${x(t)}" y="${H-18}" fill="#6f7894" font-size="12" text-anchor="${t==2026?'start':t==2035?'end':'middle'}" font-family="Space Grotesk">${t}</text>`)}
+ const pts=narrow?ms.filter((m,i)=>[0,3,5,6].includes(i)):ms;
+ let marks='';pts.forEach((m,i)=>{
+  const cx=x(m.y),cy=yv(m.y),above=i%2===0;
+  const anchor=cx<W*0.2?'start':cx>W*0.8?'end':'middle';
+  const ty=above?cy-30:cy+26;
+  marks+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${above?cy-18:cy+12}" stroke="#3a4670"/>`
+   +`<circle cx="${cx}" cy="${cy}" r="${m.hot?8:5}" fill="${m.hot?'#ff5a48':'#eef1f8'}" stroke="#070a14" stroke-width="2"/>`
+   +(m.hot?`<circle cx="${cx}" cy="${cy}" r="14" fill="none" stroke="#ff5a48" opacity=".5"><animate attributeName="r" values="8;18;8" dur="2.4s" repeatCount="indefinite"/></circle>`:'')
+   +`<text x="${cx}" y="${ty}" text-anchor="${anchor}" font-size="12" fill="${m.hot?'#ff8f80':'#97a0b8'}" font-family="Space Grotesk">${esc(m.l)}</text>`
+   +`<text x="${cx}" y="${ty+15}" text-anchor="${anchor}" font-size="${narrow?12:13}" fill="#eef1f8" font-family="Noto Sans KR" font-weight="500">${esc(m.s)}</text>`;
+ });
+ s.innerHTML=`<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff5a48"/><stop offset="1" stop-color="#7aa2ff"/></linearGradient></defs>${stars}<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="#222a40"/>${ticks}<path d="${d}" fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>${marks}`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
