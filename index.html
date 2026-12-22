@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-Space 브리핑 12.23</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 관제실 아침 브리핑 — 간결, 사실 중심
+   IDEA: 발사 관제 콘솔의 비행 궤적 기록지
+   PICTURE: 2026→2035 한국 우주 로드맵 상승 궤적
+   COLOUR/TYPE: 라벤더 바탕, 깊은 우주색 히어로, 적색 하나 / Noto Sans KR 900 + Space Grotesk 숫자
+   LAYOUT: 히어로 → 수치 → 국내·해외 코너 → 데이터 → 관전 포인트 */
+:root{color-scheme:light dark;--bg:light-dark(#e9e3f7,#1b1530);--panel:light-dark(#faf8ff,#251d3d);--ink:light-dark(#0c1222,#eef1f8);--mute:light-dark(#566079,#a8a3c0);--line:light-dark(#d3c9ec,#3a2f5a);--red:light-dark(#d62f22,#ff5a48);--blue:light-dark(#1a4fd6,#8fb0ff);--hero:#070a14;--heroInk:#eef1f8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);font-weight:900;margin-bottom:18px}
+.num{font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+html{scroll-padding-top:72px}
+a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--hero);color:var(--heroInk);background-image:radial-gradient(1200px 500px at 85% 0%,#1a2550 0%,transparent 60%),radial-gradient(600px 300px at 10% 100%,#2a1020 0%,transparent 70%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:stretch}
+.date{color:#97a0b8;font-size:15px;margin-bottom:14px}
+.date b{color:#ff5a48;font-weight:700}
+.hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:900;line-height:1.08}
+.lede{color:#c9cfdf;font-size:17px;margin:18px 0 0;max-width:34em}
+.today{margin-top:24px;border:1px solid #2b3558;border-radius:14px;padding:16px 18px;background:#0d1328}
+.today .t{font-size:14px;color:#97a0b8}
+.today p{margin:6px 0 0;font-size:15px;color:#dfe4f0}
+.today p+p{margin-top:8px;padding-top:8px;border-top:1px solid #1e2744}
+.hero .fig{min-height:400px}
+.figcap{font-size:13px;color:#8d96ad;margin-top:6px}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.hero .fig{min-height:340px}}
+</style>
+<header class="band hero">
+ <div class="wrap hgrid">
+  <div>
+   <div class="date">K-Space 데일리 브리핑 · <b>2026년 12월 23일 (수)</b></div>
+   <h1>인류 첫 ‘더블 캐치’ — 스타십, 1·2단 모두 발사탑으로 돌아왔다</h1>
+   <p class="lede">오늘 새벽 4시 47분경(한국시간) 스타십 우주선이 발사탑 팔에 안기며, 궤도급 발사체 전체를 한 임무에서 회수한 첫 사례가 됐습니다. 같은 날 국내에선 항우연 발사체연구소장이 “발사체 경쟁력은 소재에서 시작한다”며 특수소재 국산화를 촉구했습니다. 아리안 6는 지상설비 문제로 네 번째 연기됐습니다.</p>
+   <div class="today">
+    <div class="t">오늘 일정 · 12.23 (수)</div>
+    <p><b>아리안 6 VA272</b> — CNES 일정상 오늘 오전 9시 36분 KST, 단 ESA는 ‘새 날짜 추후 발표’.</p>
+    <p><b>스타십 회수 기체 점검</b> — 열차폐 타일 상태 공개 여부 주목.</p>
+    <p><b>NASA LOXSAT</b> — 12월 말 전자 로켓 발사 대기.</p>
+   </div>
+  </div>
+  <div>
+   <div class="fig"><svg id="trajsvg" role="img" aria-label="2026년부터 2035년까지 한국 우주수송 로드맵 궤적"></svg></div>
+   <div class="figcap">우주수송 역량 확대 전략 일정 궤적 · 우주항공청 발표와 언론 보도 기준, 일정은 변경될 수 있음</div>
+  </div>
+ </div>
+</header>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.kpi{background:var(--panel);padding:20px}
+.kpi .v{font-size:clamp(28px,3.2vw,40px);font-weight:700;line-height:1.1}
+.kpi .v small{font-size:.5em;font-weight:500;margin-left:2px}
+.kpi .l{font-size:15px;font-weight:700;margin-top:6px}
+.kpi .d{font-size:14px;color:var(--mute);margin-top:2px}
+.up{color:var(--red)}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.kpis{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-bottom:0">
+ <div class="wrap kpis">
+  <div class="kpi"><div class="v num">2<small>/2</small></div><div class="l">스타십 16차 회수</div><div class="d">부스터 + 우주선, 첫 완전 회수</div></div>
+  <div class="kpi"><div class="v num">22.5<small>시간</small></div><div class="l">우주선 궤도 비행</div><div class="d">지구 14바퀴 · 스타링크 V3 24기 배치</div></div>
+  <div class="kpi"><div class="v num">2<small>배</small></div><div class="l">차세대발사체 엔진 연소압력</div><div class="d">누리호 대비 목표 · 소재 코너</div></div>
+  <div class="kpi"><div class="v num">4<small>번째</small></div><div class="l">아리안 6 VA272 연기</div><div class="d">지상설비 1회·고층풍 2회·지상지원 1회</div></div>
+ </div>
+</section>
+
+<style>
+.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.card .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:6px}
+.tag{border:1px solid var(--line);border-radius:99px;padding:0 9px}
+.card h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.card p{margin:0;font-size:15.5px;color:var(--ink)}
+.card .why{margin-top:10px;font-size:14px;color:var(--mute)}
+.card .why b{color:var(--red);font-weight:700}
+@media(max-width:760px){.news{grid-template-columns:1fr}}
+.region{font-size:15px;color:var(--mute);margin:-8px 0 14px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.jump a{display:inline-flex;align-items:center;min-height:36px;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:4px 13px;color:var(--ink);background:var(--panel)}
+.jump a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.corner{margin-top:30px}
+.corner>h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:21px;font-weight:900;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+.corner>h3 small{font-size:14px;font-weight:500;color:var(--mute)}
+.cnote{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.none{font-size:15px;color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:14px 18px;margin:0}
+details.card summary{list-style:none;cursor:pointer;padding:18px 22px;border-radius:14px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:hover h3{text-decoration:underline;text-underline-offset:3px}
+details.card summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.more{font-size:13px;color:var(--blue)}
+.more::after{content:'내용·출처 보기 ▾'}
+details[open] .more::after{content:'접기 ▴'}
+.body{padding:0 22px 18px}
+.src1{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.src1 a{font-weight:700;overflow-wrap:anywhere}
+</style>
+<section class="band" id="domestic">
+ <div class="wrap">
+  <h2>국내 코너</h2>
+  <p class="region">정부부처 · 출연연 · 대학 · 기업 — 12.22–12.23 소식 중심</p>
+  <nav class="jump" aria-label="코너 바로가기"><a href="#gov">정부부처</a><a href="#gri">출연연</a><a href="#univ">대학</a><a href="#corp">국내 기업</a><a href="#nasa">NASA</a><a href="#jaxa">JAXA</a><a href="#esa">ESA</a><a href="#cnsa">중국</a><a href="#gcorp">해외 기업</a><a href="#materials">우주 소재 연구</a><a href="#data">더블 캐치가 바꾸는 것</a><a href="#watch">관전 포인트</a></nav>
+  <div id="dom"></div>
+ </div>
+</section>
+<section class="band" id="global" style="padding-top:0">
+ <div class="wrap">
+  <h2>해외 코너</h2>
+  <p class="region">NASA · JAXA · ESA · 중국(CNSA 등) · 해외 기업</p>
+  <div id="glob"></div>
+ </div>
+</section>
+<section class="band" id="materials" style="padding-top:0">
+ <div class="wrap">
+  <h2>우주 소재 연구</h2>
+  <p class="region">방사선 차폐 · 초고온 열방호 · 극저온 · 경량 구조 · 우주 현지 제조 — 최근 연구와 인프라</p>
+  <div id="mat"></div>
+ </div>
+</section>
+
+<style>
+.vs{display:grid;grid-template-columns:8em minmax(0,1fr) minmax(0,1fr);border-top:2px solid var(--ink)}
+.vs>div{padding:12px 10px;border-bottom:1px solid var(--line);font-size:15px}
+.vs .h{font-weight:900;font-size:17px}
+.vs .k{color:var(--mute);font-size:14px}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:600px){.vs{grid-template-columns:5.5em minmax(0,1fr) minmax(0,1fr)}.vs>div{font-size:14px;padding:10px 6px}}
+</style>
+<section class="band" id="data" style="background:var(--panel);border-block:1px solid var(--line)">
+ <div class="wrap">
+  <h2>더블 캐치 — 무엇을 증명했고, 무엇이 남았나</h2>
+  <div class="vs">
+   <div></div><div class="h">증명한 것</div><div class="h">남은 과제</div>
+   <div class="k">회수</div><div>궤도급 발사체 1·2단을 한 임무에서 모두 발사탑으로 회수(부스터 22일 06:21경, 우주선 23일 04:47경 KST)</div><div>‘회수’와 ‘재사용’은 다름 — 두 기체 모두 아직 다시 날지 않았음</div>
+   <div class="k">열차폐</div><div>재진입(배면 최고 약 1400℃)을 견디고 온전한 형태로 귀환</div><div>타일 손상 정도·정비 시간 공개 전 — 빠른 재사용 가능 여부의 관건</div>
+   <div class="k">운용</div><div>착륙 다리·회수선 없이 발사·회수 설비를 한곳에 통합</div><div>플로리다 39A 두 번째 발사대 완공(다음 달 말 목표) 후 17차 비행</div>
+   <div class="k">한국에 주는 의미</div><div>재사용이 ‘개념’에서 ‘운용 경쟁’으로 넘어감</div><div>우리 1단 해상 회수 실증은 2033년 — 국내 언론은 ‘초격차’ 우려 제기</div>
+  </div>
+  <p class="note">출처: SBS, 이데일리, 조달경제신문, 데일리안, DEV Community 등(2026.12.23). 회수 시각은 보도 기준.</p>
+ </div>
+</section>
+
+<style>
+.watch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.w{border-top:3px solid var(--ink);padding-top:14px}
+.w .q{font-size:13px;color:var(--mute)}
+.w h3{font-size:18px;font-weight:700;margin:4px 0 6px}
+.w p{margin:0;font-size:15px}
+@media(max-width:860px){.watch{grid-template-columns:1fr}}
+</style>
+<section class="band" id="watch">
+ <div class="wrap">
+  <h2>연말 관전 포인트</h2>
+  <div class="watch">
+   <div class="w"><div class="q">12.23 이후</div><h3>스타십 열차폐 상태</h3><p>회수된 우주선의 타일 손상이 적다면 ‘빠른 재사용’ 주장이 힘을 얻습니다.</p></div>
+   <div class="w"><div class="q">미정</div><h3>아리안 6 VA272 재일정</h3><p>지상 지원설비 점검 결과에 따라 새 날짜가 발표됩니다. 같은 이유로 베가-C 일정도 밀렸습니다.</p></div>
+   <div class="w"><div class="q">12월 말</div><h3>NASA LOXSAT 발사</h3><p>궤도에서 극저온 액체산소 저장·이송을 9개월간 시험하는 위성입니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gov=[
+ {d:'12.22',t:'우주항공청 · 우주안보',h:'한국우주상황인식정보관 민간투자사업 시행자 지정',p:'우주청이 ‘한국우주상황인식정보관 임대형 민간투자사업(BTL)’의 사업시행자 지정을 공고했습니다. 우주물체·위성 충돌 위험 등을 감시하는 우주상황인식(SSA) 거점을 민간 자본으로 짓는 사업입니다.',w:'중국의 우주물체 감시센터 신설(12.17)처럼 각국이 SSA를 안보 인프라로 격상하는 흐름.',s:['우주항공청','https://www.kasa.go.kr/']},
+ {d:'12.22',t:'정부 · R&D',h:'내년 국가전략기술 R&D 13조 7000억 원, 재사용 발사체 포함',p:'정부는 내년 R&D 예산에서 국가전략기술 분야에 13조 7000억 원을 반영하고, 우주항공 분야 과제로 재사용 우주발사체 개발, 위성통신 기술 자립, 독자 항공기 엔진 개발을 제시했습니다.',w:'기술개발부터 실증·사업화까지 지원 — 재사용 발사체가 국가전략기술 핵심 과제로.',s:['뉴스핌','https://www.newspim.com/news/view/20261222000457']}
+];
+const gri=[
+ {d:'12.18',t:'항우연 · 칼럼',h:'한영민 발사체연구소장 “발사체 경쟁력, 소재가 시작이다”',p:'누리호 개발 때 엔진용 특수합금, 탱크용 알루미늄 합금, 고압가스 탱크용 티타늄 합금 등 해외 소재를 오래 기다려야 했다고 회고했습니다. 차세대발사체는 누리호보다 약 두 배 높은 엔진 연소압력을 목표로 해, 더 강한 내열 소재와 3D 프린팅용 고품질 금속분말이 필요하다고 밝혔습니다.',w:'발사체 책임자가 직접 꼽은 ‘소재 병목’ — 아래 우주 소재 코너에 세부 정리.',s:['네이트뉴스','https://m.news.nate.com/view/20261218n01895']}
+];
+const univ=[];
+const corp=[
+ {d:'12.22',t:'STEPI 인사이트 372호',h:'“정부는 아직 우주산업의 ‘고객’ 아닌 ‘협력자’”',p:'과학기술정책연구원 분석은 한국 정부가 우주 산업에서 구매자보다 공동 개발자 역할에 머물러 있다고 봤습니다. 발사체·위성 발사 계약이 지연되거나 실패할 때 정부와 기업의 책임을 가를 법적 기준도 부족하다고 지적했습니다. 11가지 계약 유형과 감면 특례를 갖춘 방위사업과 대조적이라는 설명입니다.',w:'‘한국형 COTS’ 추진에 앞서 계약·책임 제도 정비가 선결 과제.',s:['서플 · 연합뉴스','https://supple.kr/news/cmxz7w88m14pbcmlosr4hilfy']}
+];
+const nasa=[];
+const jaxa=[];
+const esa=[
+ {d:'12.21–22',t:'발사 연기',h:'아리안 6, 이번엔 지상 지원설비 문제로 네 번째 연기',p:'21일(현지) 발사 준비 중 발사체 지상 지원설비에 기술적 문제가 생겨 카운트다운이 이동식 정비탑 철수 전에 멈췄습니다. 아리안스페이스는 로켓과 위성이 안정적이고 안전한 상태라고 밝혔습니다. ESA는 새 날짜를 추후 발표한다고 했고, 프랑스 CNES 일정에는 23일 오전 9시 36분(한국시간)이 올라 있습니다. 일부 매체가 ‘발사됐다’고 보도했으나 ESA 공식 발표와 맞지 않습니다.',w:'17일부터 4회 연기 — 같은 설비 문제로 베가-C 일정도 밀림.',s:['ESA','https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/meteorological-missions/metop-second-generation/watch-live-metop-sg-b1-launch-on-ariane-6']}
+];
+const cnsa=[];
+const gcorp=[
+ {d:'12.22 (KST 23일 04:47)',t:'SpaceX · 스타십',h:'인류 첫 ‘더블 캐치’ — 스타십 1·2단 완전 회수',p:'21일 부스터를 회수한 데 이어, 궤도에서 스타링크 V3 위성 24기를 배치하고 지구를 14바퀴 돈 우주선 43호가 22일(현지) 대기권에 재진입해 같은 발사탑 팔에 붙잡혔습니다. 한 임무에서 궤도급 발사체 1·2단을 모두 회수한 것은 처음입니다. SpaceX는 다음 달 말 플로리다 케네디우주센터에 두 번째 발사대를 완공하고 17차 비행에 나설 계획입니다.',w:'다만 ‘회수’일 뿐 아직 ‘재사용’은 아님 — 두 기체 재비행이 다음 관문.',s:['SBS','https://news.sbs.co.kr/news/endPage.do?news_id=N1008905648']},
+ {d:'12.22',t:'SpaceX · 우주 데이터센터',h:'우주 데이터센터 위성, 내년 4분기 첫 발사 일정',p:'증권가 분석에 따르면 SpaceX의 우주 데이터센터용 1세대 위성은 내년 4분기 첫 발사, 2028년부터 본격 확대 일정입니다. FCC 승인 조건상 2035년 10만 기, 2040년까지 100만 기 배치 계획이 담겨 있습니다.',w:'스타십 완전 재사용이 대량 배치의 전제 — 국내 위성 부품주 동반 상승.',s:['뉴스핌','https://www.newspim.com/news/view/20261222000457']}
+];
+const matD=[
+ {d:'12.18',t:'항우연 발사체연구소 · 발사체 소재',h:'차세대·재사용 발사체에 필요한 소재 목록',p:'한영민 소장은 차세대발사체에 추진제 탱크 경량화용 알루미늄·리튬 합금, 상단 엔진 노즐 확장부용 니오븀 합금이 필요하다고 짚었습니다. 재사용 발사체에는 극저온과 고온을 반복해 견디는 고강도 스테인리스강, 재진입 공력가열을 견디는 세라믹 열보호재, 착륙 충격용 경량 소재가 필요하지만, 국내엔 이런 특수소재와 제작공정이 없거나 수급이 어렵다고 밝혔습니다. 해외 사례로 SpaceX의 독자 초합금 SX500과 NASA 구리합금 GRCop-42(렐러티비티 테란1 엔진 적용)를 들었습니다.',w:'‘소재부터 혁신’ — 극한소재 실증시설(2029)·KIST 3S 복합소재와 연결되는 국산화 로드맵 필요.',s:['네이트뉴스','https://m.news.nate.com/view/20261218n01895']}
+];
+const matG=[
+ {d:'12.23',t:'SpaceX · 열차폐',h:'새 열차폐, 첫 궤도 재진입 후 온전히 귀환',p:'다시 설계한 열차폐를 단 우주선 43호가 재진입 때 배면 최고 약 1400℃(2600℉)를 견디고 발사탑에 회수됐습니다. 이제 회수된 타일을 직접 점검할 수 있게 됐으며, 손상 정도는 아직 공개되지 않았습니다.',w:'바다 낙하 후 회수가 아닌 ‘실물 그대로’의 첫 타일 데이터 — 재사용 세라믹 열보호재 평가의 기준.',s:['Tesla Oracle','https://www.teslaoracle.com/2026/12/22/flight-16-starship-catch-live-updates-and-live-streams/']},
+ {d:'12.22',t:'키오시아 · 우주용 메모리',h:'방사선·온도변화에 견디는 ‘자가복구’ SSD 연구 착수',p:'키오시아가 우주 방사선으로 생기는 소프트 오류를 줄이고 저궤도의 주기적 온도 변동에 대응하는 펌웨어를 개발합니다. 온도가 오르는 시기를 이용해 반복 쓰기로 열화된 플래시 메모리 특성을 되살리는 것이 핵심이며, 악셀스페이스·스페이스 BD가 참여합니다.',w:'새 우주용 하드웨어 없이 상용 부품을 우주에 쓰는 접근 — 항우연 우주 반도체 국산화와 같은 방향.',s:['스타트업레시피','https://startuprecipe.co.kr/archives/5845803']}
+];
+const card=n=>`<details class="card"><summary><div class="meta"><span class="num">${esc(n.d)}</span><span class="tag">${esc(n.t)}</span></div><h3>${esc(n.h)}</h3><span class="more"></span></summary><div class="body"><p>${esc(n.p)}</p><div class="why"><b>의미</b> · ${esc(n.w)}</div>${n.s?`<div class="src1">출처 · ${esc(n.s[0])} · <a href="${esc(n.s[1])}" target="_blank" rel="noopener">원문 보기 ↗</a></div>`:''}</div></details>`;
+const corner=c=>`<div class="corner" id="${c.id}"><h3>${esc(c.t)}<small>${esc(c.s)}</small></h3>${c.n?`<p class="cnote">${esc(c.n)}</p>`:''}${c.items.length?`<div class="news">${c.items.map(card).join('')}</div>`:`<p class="none">새 소식 없음</p>`}</div>`;
+document.getElementById('dom').innerHTML=[
+ {id:'gov',t:'정부부처',s:'우주항공청 · 정부 R&D',items:gov},
+ {id:'gri',t:'출연연',s:'항우연 · 천문연 · 재료연 · KIST 등',items:gri},
+ {id:'univ',t:'대학',s:'연구실 · 인재 양성',items:univ},
+ {id:'corp',t:'국내 기업 · 산업',s:'체계종합 · 위성 · 발사 · 정책 분석',items:corp}
+].map(corner).join('');
+document.getElementById('glob').innerHTML=[
+ {id:'nasa',t:'NASA',s:'미국 항공우주국 · 의회',items:nasa},
+ {id:'jaxa',t:'JAXA',s:'일본 우주항공연구개발기구',items:jaxa},
+ {id:'esa',t:'ESA · 유럽',s:'유럽우주국 · 회원국',items:esa},
+ {id:'cnsa',t:'중국',s:'CNSA · CASC',items:cnsa},
+ {id:'gcorp',t:'해외 기업',s:'SpaceX',items:gcorp}
+].map(corner).join('');
+document.getElementById('mat').innerHTML=[
+ {id:'matd',t:'국내 소재 연구',s:'출연연 · 대학 · 인프라',items:matD},
+ {id:'matg',t:'해외 소재 연구',s:'NASA · 대학 · ISS 실험',items:matG}
+].map(corner).join('');
+
+const ms=[
+ {y:2026.0,l:'지난주',s:'고흥 확정 · 전략 의결',hot:1},
+ {y:2027.0,l:'2027',s:'고체발사체 · 나로 민간 발사장'},
+ {y:2028.2,l:'2028',s:'제2우주센터 착공'},
+ {y:2030.0,l:'2030',s:'누리호 연 2회+ · 달 착륙'},
+ {y:2033.0,l:'2033',s:'1단 해상 회수 시험'},
+ {y:2034.0,l:'2034',s:'제2우주센터 완공'},
+ {y:2035.0,l:'2035',s:'연 20회 발사 역량'}
+];
+const s=document.getElementById('trajsvg');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const narrow=W<520,pl=narrow?18:30,pr=narrow?18:30,pt=40,pb=46;
+ const x=y=>pl+(y-2026)/9*(W-pl-pr);
+ const yv=t=>H-pb-Math.pow((t-2026)/9,0.62)*(H-pt-pb);
+ let d='';for(let t=2026;t<=2035.001;t+=0.1){d+=(d?'L':'M')+x(t).toFixed(1)+' '+yv(t).toFixed(1)}
+ let stars='';for(let i=0;i<60;i++){const a=(i*97)%W,b=(i*53)%(H-pb);stars+=`<circle cx="${a}" cy="${b}" r="${i%7?0.8:1.4}" fill="#fff" opacity="${0.15+(i%5)*0.08}"/>`}
+ let ticks='';if(!narrow){for(let t=2026;t<=2035;t++)ticks+=`<text x="${x(t)}" y="${H-18}" fill="#6f7894" font-size="12" text-anchor="middle" font-family="Space Grotesk">${t}</text>`}
+ else{[2026,2030,2035].forEach(t=>ticks+=`<text x="${x(t)}" y="${H-18}" fill="#6f7894" font-size="12" text-anchor="${t==2026?'start':t==2035?'end':'middle'}" font-family="Space Grotesk">${t}</text>`)}
+ const pts=narrow?ms.filter((m,i)=>[0,3,5,6].includes(i)):ms;
+ let marks='';pts.forEach((m,i)=>{
+  const cx=x(m.y),cy=yv(m.y),above=i%2===0;
+  const anchor=cx<W*0.2?'start':cx>W*0.8?'end':'middle';
+  const ty=above?cy-30:cy+26;
+  marks+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${above?cy-18:cy+12}" stroke="#3a4670"/>`
+   +`<circle cx="${cx}" cy="${cy}" r="${m.hot?8:5}" fill="${m.hot?'#ff5a48':'#eef1f8'}" stroke="#070a14" stroke-width="2"/>`
+   +(m.hot?`<circle cx="${cx}" cy="${cy}" r="14" fill="none" stroke="#ff5a48" opacity=".5"><animate attributeName="r" values="8;18;8" dur="2.4s" repeatCount="indefinite"/></circle>`:'')
+   +`<text x="${cx}" y="${ty}" text-anchor="${anchor}" font-size="12" fill="${m.hot?'#ff8f80':'#97a0b8'}" font-family="Space Grotesk">${esc(m.l)}</text>`
+   +`<text x="${cx}" y="${ty+15}" text-anchor="${anchor}" font-size="${narrow?12:13}" fill="#eef1f8" font-family="Noto Sans KR" font-weight="500">${esc(m.s)}</text>`;
+ });
+ s.innerHTML=`<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff5a48"/><stop offset="1" stop-color="#7aa2ff"/></linearGradient></defs>${stars}<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="#222a40"/>${ticks}<path d="${d}" fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>${marks}`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
