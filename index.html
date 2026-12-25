@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-Space 브리핑 12.26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 관제실 아침 브리핑 — 간결, 사실 중심
+   IDEA: 발사 관제 콘솔의 비행 궤적 기록지
+   PICTURE: 2026→2035 한국 우주 로드맵 상승 궤적
+   COLOUR/TYPE: 라벤더 바탕, 깊은 우주색 히어로, 적색 하나 / Noto Sans KR 900 + Space Grotesk 숫자
+   LAYOUT: 히어로 → 수치 → 국내·해외 코너 → 데이터 → 관전 포인트 */
+:root{color-scheme:light dark;--bg:light-dark(#e9e3f7,#1b1530);--panel:light-dark(#faf8ff,#251d3d);--ink:light-dark(#0c1222,#eef1f8);--mute:light-dark(#566079,#a8a3c0);--line:light-dark(#d3c9ec,#3a2f5a);--red:light-dark(#d62f22,#ff5a48);--blue:light-dark(#1a4fd6,#8fb0ff);--hero:#070a14;--heroInk:#eef1f8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);font-weight:900;margin-bottom:18px}
+.num{font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+html{scroll-padding-top:72px}
+a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--hero);color:var(--heroInk);background-image:radial-gradient(1200px 500px at 85% 0%,#1a2550 0%,transparent 60%),radial-gradient(600px 300px at 10% 100%,#2a1020 0%,transparent 70%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:stretch}
+.date{color:#97a0b8;font-size:15px;margin-bottom:14px}
+.date b{color:#ff5a48;font-weight:700}
+.hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:900;line-height:1.08}
+.lede{color:#c9cfdf;font-size:17px;margin:18px 0 0;max-width:34em}
+.today{margin-top:24px;border:1px solid #2b3558;border-radius:14px;padding:16px 18px;background:#0d1328}
+.today .t{font-size:14px;color:#97a0b8}
+.today p{margin:6px 0 0;font-size:15px;color:#dfe4f0}
+.today p+p{margin-top:8px;padding-top:8px;border-top:1px solid #1e2744}
+.hero .fig{min-height:400px}
+.figcap{font-size:13px;color:#8d96ad;margin-top:6px}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.hero .fig{min-height:340px}}
+</style>
+<header class="band hero">
+ <div class="wrap hgrid">
+  <div>
+   <div class="date">K-Space 데일리 브리핑 · <b>2026년 12월 26일 (토)</b></div>
+   <h1>중국, 한 해 91번째 발사 성공 — 역대 최다 기록 경신</h1>
+   <p class="lede">성탄 이브 창정 2C 발사로 중국이 올해 91번째 궤도 발사에 성공해 지난해 기록을 넘어섰고, 내년 유인 우주 8대 임무 계획도 내놓았습니다. ISS 냉각 펌프 교체는 성탄 이브 우주유영에서 절반만 진행돼 2차 작업이 27일 이후로 밀렸습니다. 국내에선 한화그룹의 발사체 23조·위성 20조 원 투자 구상이 정리됐습니다.</p>
+   <div class="today">
+    <div class="t">주말 일정</div>
+    <p><b>ISS 2차 우주유영</b> — 27일(일) 이후(현지), 고장 펌프 분리·예비품 설치.</p>
+    <p><b>아리안 6 VA272</b> — 2027년 1월 초, 날짜 추후 발표.</p>
+    <p><b>중국 연말 발사</b> — 창정 4B·쾌주 11 등 12월 내 대기.</p>
+   </div>
+  </div>
+  <div>
+   <div class="fig"><svg id="trajsvg" role="img" aria-label="2026년부터 2035년까지 한국 우주수송 로드맵 궤적"></svg></div>
+   <div class="figcap">우주수송 역량 확대 전략 일정 궤적 · 우주항공청 발표와 언론 보도 기준, 일정은 변경될 수 있음</div>
+  </div>
+ </div>
+</header>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.kpi{background:var(--panel);padding:20px}
+.kpi .v{font-size:clamp(28px,3.2vw,40px);font-weight:700;line-height:1.1}
+.kpi .v small{font-size:.5em;font-weight:500;margin-left:2px}
+.kpi .l{font-size:15px;font-weight:700;margin-top:6px}
+.kpi .d{font-size:14px;color:var(--mute);margin-top:2px}
+.up{color:var(--red)}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.kpis{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-bottom:0">
+ <div class="wrap kpis">
+  <div class="kpi"><div class="v num">91<small>회</small></div><div class="l">중국 올해 발사 성공</div><div class="d">지난해 90회 기록 경신</div></div>
+  <div class="kpi"><div class="v num">8<small>개</small></div><div class="l">중국 2027 유인 우주 임무</div><div class="d">멍저우·창정 10·란웨 시험 포함</div></div>
+  <div class="kpi"><div class="v num">2/4</div><div class="l">ISS 고장 펌프 냉각관 분리</div><div class="d">6시간 20분 우주유영, 걸쇠 고착</div></div>
+  <div class="kpi"><div class="v num">43<small>조 원</small></div><div class="l">한화 2040 우주 투자 구상</div><div class="d">발사체 23조 + 위성 20조</div></div>
+ </div>
+</section>
+
+<style>
+.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.card .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:6px}
+.tag{border:1px solid var(--line);border-radius:99px;padding:0 9px}
+.card h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.card p{margin:0;font-size:15.5px;color:var(--ink)}
+.card .why{margin-top:10px;font-size:14px;color:var(--mute)}
+.card .why b{color:var(--red);font-weight:700}
+@media(max-width:760px){.news{grid-template-columns:1fr}}
+.region{font-size:15px;color:var(--mute);margin:-8px 0 14px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.jump a{display:inline-flex;align-items:center;min-height:36px;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:4px 13px;color:var(--ink);background:var(--panel)}
+.jump a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.corner{margin-top:30px}
+.corner>h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:21px;font-weight:900;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+.corner>h3 small{font-size:14px;font-weight:500;color:var(--mute)}
+.cnote{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.none{font-size:15px;color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:14px 18px;margin:0}
+details.card summary{list-style:none;cursor:pointer;padding:18px 22px;border-radius:14px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:hover h3{text-decoration:underline;text-underline-offset:3px}
+details.card summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.more{font-size:13px;color:var(--blue)}
+.more::after{content:'내용·출처 보기 ▾'}
+details[open] .more::after{content:'접기 ▴'}
+.body{padding:0 22px 18px}
+.src1{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.src1 a{font-weight:700;overflow-wrap:anywhere}
+</style>
+<section class="band" id="domestic">
+ <div class="wrap">
+  <h2>국내 코너</h2>
+  <p class="region">정부부처 · 출연연 · 대학 · 기업 — 12.24–12.26 성탄 연휴 소식 중심</p>
+  <nav class="jump" aria-label="코너 바로가기"><a href="#gov">정부부처</a><a href="#gri">출연연</a><a href="#univ">대학</a><a href="#corp">국내 기업</a><a href="#nasa">NASA</a><a href="#jaxa">JAXA</a><a href="#esa">ESA</a><a href="#cnsa">중국</a><a href="#gcorp">해외 기업</a><a href="#materials">우주 소재 연구</a><a href="#data">2026 발사 순위</a><a href="#watch">관전 포인트</a></nav>
+  <div id="dom"></div>
+ </div>
+</section>
+<section class="band" id="global" style="padding-top:0">
+ <div class="wrap">
+  <h2>해외 코너</h2>
+  <p class="region">NASA · JAXA · ESA · 중국(CNSA 등) · 해외 기업</p>
+  <div id="glob"></div>
+ </div>
+</section>
+<section class="band" id="materials" style="padding-top:0">
+ <div class="wrap">
+  <h2>우주 소재 연구</h2>
+  <p class="region">방사선 차폐 · 초고온 열방호 · 극저온 · 경량 구조 · 우주 현지 제조 — 최근 연구와 인프라</p>
+  <div id="mat"></div>
+ </div>
+</section>
+
+<style>
+.vs{display:grid;grid-template-columns:8em minmax(0,1fr) minmax(0,1fr);border-top:2px solid var(--ink)}
+.vs>div{padding:12px 10px;border-bottom:1px solid var(--line);font-size:15px}
+.vs .h{font-weight:900;font-size:17px}
+.vs .k{color:var(--mute);font-size:14px}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:600px){.vs{grid-template-columns:5.5em minmax(0,1fr) minmax(0,1fr)}.vs>div{font-size:14px;padding:10px 6px}}
+</style>
+<section class="band" id="data" style="background:var(--panel);border-block:1px solid var(--line)">
+ <div class="wrap">
+  <h2>2026년 궤도 발사 성공 순위 — 12월 24일 기준</h2>
+  <div class="vs">
+   <div></div><div class="h">발사 성공</div><div class="h">눈여겨볼 점</div>
+   <div class="k">SpaceX</div><div>138회</div><div>단일 기업 1위지만, 나머지 세계 전체(153회)보다는 적음 — 11월 스타링크 발사 공백 영향</div>
+   <div class="k">중국</div><div>91회</div><div>지난해 90회 기록 경신. 궈왕·천범 위성망 구축과 상업 발사체 확대</div>
+   <div class="k">로켓랩</div><div>22회 (+준궤도 HASTE 3회)</div><div>LOXSAT 등 위성 제작·발사 통합 모델</div>
+   <div class="k">러시아</div><div>17회</div><div>소유스-5 첫 비행 등</div>
+   <div class="k">한국</div><div>누리호 4차(2025.11) 이후 국내 발사 공백</div><div>2032년 연 10회·2035년 연 20회 목표(우주수송 전략)</div>
+  </div>
+  <p class="note">출처: Behind the Black 집계(2026.12.24), 중국 CMSA 발표(신화통신, 2026.12.24). 연말까지 수치가 바뀔 수 있습니다.</p>
+ </div>
+</section>
+
+<style>
+.watch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.w{border-top:3px solid var(--ink);padding-top:14px}
+.w .q{font-size:13px;color:var(--mute)}
+.w h3{font-size:18px;font-weight:700;margin:4px 0 6px}
+.w p{margin:0;font-size:15px}
+@media(max-width:860px){.watch{grid-template-columns:1fr}}
+</style>
+<section class="band" id="watch">
+ <div class="wrap">
+  <h2>연말·연초 관전 포인트</h2>
+  <div class="watch">
+   <div class="w"><div class="q">12.27 이후</div><h3>ISS 펌프 교체 2차</h3><p>걸린 냉각관을 풀어야 예비 펌프를 달 수 있습니다. 그동안 정거장은 A 루프 하나로 운용됩니다.</p></div>
+   <div class="w"><div class="q">연말</div><h3>중국 연간 발사 최종 집계</h3><p>창정 4B·쾌주 11 등이 남아 있어 기록이 더 늘어날 수 있습니다.</p></div>
+   <div class="w"><div class="q">1월</div><h3>아리안 6 재도전 · 스타십 재비행</h3><p>유럽 기상위성 발사와 회수 기체 재사용 계획이 새해 첫 관심사입니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gov=[];
+const gri=[];
+const univ=[];
+const corp=[
+ {d:'12.25 보도',t:'한화그룹 · 우주 투자',h:'발사체 23조·위성 20조 — 한화의 2040 우주 밸류체인',p:'한화에어로스페이스는 2040년까지 발사체에 23조 원을 투자하고 순천사업장을 준공했습니다. 한화시스템은 위성 분야에 20조 원을 투입하고 제주에 1조 원대 투자협약을 맺었습니다. 발사체(우주 수송)와 위성 제조·통신·데이터 인프라를 묶어 위성 제작부터 발사·운용·정보 활용까지 잇는 구조를 갖추겠다는 구상입니다.',w:'그동안 발사체·위성·지상국이 따로 움직여 상업화가 더뎠다는 지적에 대한 답 — 국내판 ‘수직계열화’.',s:['미디어펜','https://www.mediapen.com/news/view/1147187']}
+];
+const nasa=[
+ {d:'12.24',t:'ISS · 긴급 정비',h:'성탄 이브 우주유영, 걸쇠가 걸려 절반만 진행',p:'NASA 아닐 메넌과 캐나다 조슈아 쿠트릭이 6시간 20분 동안 고장 난 B 루프 펌프의 냉각관 4개 중 2개, 전기 커넥터 5개 중 3개를 분리했지만, 걸쇠가 고착돼 나머지 냉각관을 떼지 못했습니다. ISS 통산 287번째 우주유영입니다. NASA는 2차 우주유영을 27일(현지) 이후로 조정했고, 승무원은 안전하며 A 루프가 정상 작동 중입니다.',w:'12.25 브리핑 정정 — 2차 일정은 26일이 아닌 27일 이후. 노후 ISS 정비 부담이 다시 부각.',s:['NASA','https://www.nasa.gov/blogs/spacestation/2026/12/24/nasa-updates-spacewalk-dates-to-replace-space-station-pump-module/']},
+ {d:'12.24',t:'관측 · 찬드라',h:'NASA, 2500광년 너머 ‘우주 크리스마스트리’ 공개',p:'외뿔소자리 별 생성 영역 NGC 2264를 찬드라 X선 망원경 자료와 지상 광학 관측을 합쳐 담았습니다. 파란색·분홍색 어린 별들이 트리 장식처럼 보이고, 주변 가스와 먼지는 초록색 가상색으로 표현됐습니다.',w:'성탄 시즌 과학 소통.',s:['한국경제','https://www.hankyung.com/article/2026122525447']}
+];
+const jaxa=[];
+const esa=[];
+const cnsa=[
+ {d:'12.24',t:'발사 · 기록',h:'창정 2C, 요감 위성 3기 발사 — 올해 91번째 성공',p:'중국이 시창 발사장에서 창정 2C로 기밀 원격탐사 위성 3기를 궤도에 올렸습니다. 이로써 올해 발사 성공 91회로 지난해 기록(90회)을 넘었습니다. 같은 날 기상위성 펑윈 3H호도 정식 운용에 들어갔습니다.',w:'SpaceX 단독(138회)에 이은 2위 — 발사 빈도에서 한국과의 격차가 더 벌어짐.',s:['Behind the Black','https://behindtheblack.com/behind-the-black/points-of-information/china-launches-three-classified-remote-sensing-satellites-2/']},
+ {d:'12.24',t:'유인 우주 · 2027 계획',h:'내년 유인 우주 8대 임무 — 멍저우·창정 10·달 착륙선 시험',p:'중국유인우주국(CMSA)은 2027년 선저우 25·26호 유인 임무, 톈저우 11호 화물선, 창어 7호 달 탐사, 그리고 4건의 시험비행을 수행한다고 밝혔습니다. 차세대 유인선 멍저우 1호는 우주정거장에 도킹하며, 달 착륙선 란웨 1호는 창정 10호로 발사됩니다.',w:'2030년 유인 달 착륙을 향한 하드웨어 시험이 내년 본격화.',s:['중국 정부(신화통신)','https://english.www.gov.cn/news/202612/25/content_WS6b2dbf5ac6d00ca5f9a0f187.html']}
+];
+const gcorp=[];
+const matD=[
+ {d:'2026 결산',t:'우주항공청 · 항공우주 소재 R&D',h:'올해 시작된 우주청 소재 사업 두 가지',p:'6월에는 항공 가스터빈 엔진용 고강도 소재·부품 개발에 착수해 2030년 12월까지 429억 원을 들여 경량·내열 소재 5종과 핵심 부품 4종을 개발합니다(한화에어로스페이스 등 9개 소재기업·서울대 등 11개 기관). 7월에는 재활용 가능한 난연 열가소성 복합소재 개발에 5년간 303억 원(정부 250억 원)을 투입하는 사업을 시작했습니다(송월테크놀로지 주관, 재료연·화학연 등 18개 기관).',w:'초내열 합금·복합재 기반 기술은 발사체 엔진·구조물에도 이어짐 — 극한소재 실증시설(2029)과 함께 소재 자립의 축.',s:['전자신문','https://www.etnews.com/20260617000083']}
+];
+const matG=[];
+const card=n=>`<details class="card"><summary><div class="meta"><span class="num">${esc(n.d)}</span><span class="tag">${esc(n.t)}</span></div><h3>${esc(n.h)}</h3><span class="more"></span></summary><div class="body"><p>${esc(n.p)}</p><div class="why"><b>의미</b> · ${esc(n.w)}</div>${n.s?`<div class="src1">출처 · ${esc(n.s[0])} · <a href="${esc(n.s[1])}" target="_blank" rel="noopener">원문 보기 ↗</a></div>`:''}</div></details>`;
+const corner=c=>`<div class="corner" id="${c.id}"><h3>${esc(c.t)}<small>${esc(c.s)}</small></h3>${c.n?`<p class="cnote">${esc(c.n)}</p>`:''}${c.items.length?`<div class="news">${c.items.map(card).join('')}</div>`:`<p class="none">새 소식 없음</p>`}</div>`;
+document.getElementById('dom').innerHTML=[
+ {id:'gov',t:'정부부처',s:'우주항공청 · 정부 R&D',n:'성탄 연휴로 우주청 새 발표는 확인되지 않았습니다.',items:gov},
+ {id:'gri',t:'출연연',s:'항우연 · 천문연 · 재료연 · KIST 등',n:'성탄 연휴로 새 발표가 없습니다.',items:gri},
+ {id:'univ',t:'대학',s:'연구실 · 인재 양성',n:'성탄 연휴로 새 발표가 없습니다.',items:univ},
+ {id:'corp',t:'국내 기업',s:'체계종합 · 위성 · 발사',items:corp}
+].map(corner).join('');
+document.getElementById('glob').innerHTML=[
+ {id:'nasa',t:'NASA',s:'미국 항공우주국 · 의회',items:nasa},
+ {id:'jaxa',t:'JAXA',s:'일본 우주항공연구개발기구',items:jaxa},
+ {id:'esa',t:'ESA · 유럽',s:'유럽우주국 · 회원국',n:'새 발표가 없습니다. 아리안 6 VA272는 2027년 1월 초로 연기된 상태입니다.',items:esa},
+ {id:'cnsa',t:'중국',s:'CNSA · CASC · CMSA',items:cnsa},
+ {id:'gcorp',t:'해외 기업',s:'SpaceX 등',n:'성탄 연휴로 새 발표가 없습니다. 스타십 회수 기체 점검 결과를 기다리는 중입니다. 올해 발사 순위는 아래 표를 참고하세요.',items:gcorp}
+].map(corner).join('');
+document.getElementById('mat').innerHTML=[
+ {id:'matd',t:'국내 소재 연구',s:'출연연 · 대학 · 인프라',items:matD},
+ {id:'matg',t:'해외 소재 연구',s:'NASA · 대학 · ISS 실험',n:'성탄 연휴로 새 발표가 없습니다.',items:matG}
+].map(corner).join('');
+
+const ms=[
+ {y:2026.0,l:'지난주',s:'고흥 확정 · 전략 의결',hot:1},
+ {y:2027.0,l:'2027',s:'고체발사체 · 나로 민간 발사장'},
+ {y:2028.2,l:'2028',s:'제2우주센터 착공'},
+ {y:2030.0,l:'2030',s:'누리호 연 2회+ · 달 착륙'},
+ {y:2033.0,l:'2033',s:'1단 해상 회수 시험'},
+ {y:2034.0,l:'2034',s:'제2우주센터 완공'},
+ {y:2035.0,l:'2035',s:'연 20회 발사 역량'}
+];
+const s=document.getElementById('trajsvg');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const narrow=W<520,pl=narrow?18:30,pr=narrow?18:30,pt=40,pb=46;
+ const x=y=>pl+(y-2026)/9*(W-pl-pr);
+ const yv=t=>H-pb-Math.pow((t-2026)/9,0.62)*(H-pt-pb);
+ let d='';for(let t=2026;t<=2035.001;t+=0.1){d+=(d?'L':'M')+x(t).toFixed(1)+' '+yv(t).toFixed(1)}
+ let stars='';for(let i=0;i<60;i++){const a=(i*97)%W,b=(i*53)%(H-pb);stars+=`<circle cx="${a}" cy="${b}" r="${i%7?0.8:1.4}" fill="#fff" opacity="${0.15+(i%5)*0.08}"/>`}
+ let ticks='';if(!narrow){for(let t=2026;t<=2035;t++)ticks+=`<text x="${x(t)}" y="${H-18}" fill="#6f7894" font-size="12" text-anchor="middle" font-family="Space Grotesk">${t}</text>`}
+ else{[2026,2030,2035].forEach(t=>ticks+=`<text x="${x(t)}" y="${H-18}" fill="#6f7894" font-size="12" text-anchor="${t==2026?'start':t==2035?'end':'middle'}" font-family="Space Grotesk">${t}</text>`)}
+ const pts=narrow?ms.filter((m,i)=>[0,3,5,6].includes(i)):ms;
+ let marks='';pts.forEach((m,i)=>{
+  const cx=x(m.y),cy=yv(m.y),above=i%2===0;
+  const anchor=cx<W*0.2?'start':cx>W*0.8?'end':'middle';
+  const ty=above?cy-30:cy+26;
+  marks+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${above?cy-18:cy+12}" stroke="#3a4670"/>`
+   +`<circle cx="${cx}" cy="${cy}" r="${m.hot?8:5}" fill="${m.hot?'#ff5a48':'#eef1f8'}" stroke="#070a14" stroke-width="2"/>`
+   +(m.hot?`<circle cx="${cx}" cy="${cy}" r="14" fill="none" stroke="#ff5a48" opacity=".5"><animate attributeName="r" values="8;18;8" dur="2.4s" repeatCount="indefinite"/></circle>`:'')
+   +`<text x="${cx}" y="${ty}" text-anchor="${anchor}" font-size="12" fill="${m.hot?'#ff8f80':'#97a0b8'}" font-family="Space Grotesk">${esc(m.l)}</text>`
+   +`<text x="${cx}" y="${ty+15}" text-anchor="${anchor}" font-size="${narrow?12:13}" fill="#eef1f8" font-family="Noto Sans KR" font-weight="500">${esc(m.s)}</text>`;
+ });
+ s.innerHTML=`<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff5a48"/><stop offset="1" stop-color="#7aa2ff"/></linearGradient></defs>${stars}<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="#222a40"/>${ticks}<path d="${d}" fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>${marks}`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
