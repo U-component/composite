@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-Space 브리핑 12.29</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 관제실 아침 브리핑 — 간결, 사실 중심
+   IDEA: 발사 관제 콘솔의 비행 궤적 기록지
+   PICTURE: 2026→2035 한국 우주 로드맵 상승 궤적
+   COLOUR/TYPE: 라벤더 바탕, 깊은 우주색 히어로, 적색 하나 / Noto Sans KR 900 + Space Grotesk 숫자
+   LAYOUT: 히어로 → 수치 → 국내·해외 코너 → 데이터 → 관전 포인트 */
+:root{color-scheme:light dark;--bg:light-dark(#e9e3f7,#1b1530);--panel:light-dark(#faf8ff,#251d3d);--ink:light-dark(#0c1222,#eef1f8);--mute:light-dark(#566079,#a8a3c0);--line:light-dark(#d3c9ec,#3a2f5a);--red:light-dark(#d62f22,#ff5a48);--blue:light-dark(#1a4fd6,#8fb0ff);--hero:#070a14;--heroInk:#eef1f8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);font-weight:900;margin-bottom:18px}
+.num{font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+html{scroll-padding-top:72px}
+a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--hero);color:var(--heroInk);background-image:radial-gradient(1200px 500px at 85% 0%,#1a2550 0%,transparent 60%),radial-gradient(600px 300px at 10% 100%,#2a1020 0%,transparent 70%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:stretch}
+.date{color:#97a0b8;font-size:15px;margin-bottom:14px}
+.date b{color:#ff5a48;font-weight:700}
+.hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:900;line-height:1.08}
+.lede{color:#c9cfdf;font-size:17px;margin:18px 0 0;max-width:34em}
+.today{margin-top:24px;border:1px solid #2b3558;border-radius:14px;padding:16px 18px;background:#0d1328}
+.today .t{font-size:14px;color:#97a0b8}
+.today p{margin:6px 0 0;font-size:15px;color:#dfe4f0}
+.today p+p{margin-top:8px;padding-top:8px;border-top:1px solid #1e2744}
+.hero .fig{min-height:400px}
+.figcap{font-size:13px;color:#8d96ad;margin-top:6px}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.hero .fig{min-height:340px}}
+</style>
+<header class="band hero">
+ <div class="wrap hgrid">
+  <div>
+   <div class="date">K-Space 데일리 브리핑 · <b>2026년 12월 29일 (화)</b></div>
+   <h1>발사체 매출 2.7배, 첫 600억 원 수출 — 숫자로 본 한국 우주산업</h1>
+   <p class="lede">우주청이 2025년 국내 우주항공산업 실태조사를 내놨습니다. 산업 매출은 13조 4319억 원으로 19.9% 늘었고, 누리호 체계종합이 민간으로 넘어가며 발사체 제작 매출이 169.9% 뛰었습니다. 같은 날 정지궤도 위성을 지키는 ‘고에너지 전자 경보’도 시작됐습니다. ISS 냉각계통 복구는 오늘 밤 3차 우주유영에서 마무리됩니다.</p>
+   <div class="today">
+    <div class="t">오늘 일정 · 12.29 (화)</div>
+    <p><b>ISS 3차 우주유영</b> — 오늘 밤 9시 30분 KST, 새 펌프에 암모니아 냉각관 4개 연결.</p>
+    <p><b>NASA SLS ‘숏 스택’</b> — 39B 발사대 도착, 1월 6일 연료 주입 시험.</p>
+    <p><b>팰컨 9 USSF-494</b> — 30일 오전 10시 20분 KST, 반덴버그.</p>
+   </div>
+  </div>
+  <div>
+   <div class="fig"><svg id="trajsvg" role="img" aria-label="2026년부터 2035년까지 한국 우주수송 로드맵 궤적"></svg></div>
+   <div class="figcap">우주수송 역량 확대 전략 일정 궤적 · 우주항공청 발표와 언론 보도 기준, 일정은 변경될 수 있음</div>
+  </div>
+ </div>
+</header>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.kpi{background:var(--panel);padding:20px}
+.kpi .v{font-size:clamp(28px,3.2vw,40px);font-weight:700;line-height:1.1}
+.kpi .v small{font-size:.5em;font-weight:500;margin-left:2px}
+.kpi .l{font-size:15px;font-weight:700;margin-top:6px}
+.kpi .d{font-size:14px;color:var(--mute);margin-top:2px}
+.up{color:var(--red)}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.kpis{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-bottom:0">
+ <div class="wrap kpis">
+  <div class="kpi"><div class="v num">13.4<small>조 원</small></div><div class="l">2025 우주항공산업 매출</div><div class="d">전년 대비 19.9% 증가</div></div>
+  <div class="kpi"><div class="v num">+169.9<small>%</small></div><div class="l">발사체 제작 매출</div><div class="d">1801억 → 4861억 원</div></div>
+  <div class="kpi"><div class="v num">600<small>억 원</small></div><div class="l">발사체 분야 첫 수출</div><div class="d">수백억 원대 수출 첫 달성</div></div>
+  <div class="kpi"><div class="v num">2<small>MeV</small></div><div class="l">고에너지 전자 경보 기준</div><div class="d">12.28부터 정식 서비스</div></div>
+ </div>
+</section>
+
+<style>
+.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.card .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:6px}
+.tag{border:1px solid var(--line);border-radius:99px;padding:0 9px}
+.card h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.card p{margin:0;font-size:15.5px;color:var(--ink)}
+.card .why{margin-top:10px;font-size:14px;color:var(--mute)}
+.card .why b{color:var(--red);font-weight:700}
+@media(max-width:760px){.news{grid-template-columns:1fr}}
+.region{font-size:15px;color:var(--mute);margin:-8px 0 14px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.jump a{display:inline-flex;align-items:center;min-height:36px;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:4px 13px;color:var(--ink);background:var(--panel)}
+.jump a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.corner{margin-top:30px}
+.corner>h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:21px;font-weight:900;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+.corner>h3 small{font-size:14px;font-weight:500;color:var(--mute)}
+.cnote{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.none{font-size:15px;color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:14px 18px;margin:0}
+details.card summary{list-style:none;cursor:pointer;padding:18px 22px;border-radius:14px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:hover h3{text-decoration:underline;text-underline-offset:3px}
+details.card summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.more{font-size:13px;color:var(--blue)}
+.more::after{content:'내용·출처 보기 ▾'}
+details[open] .more::after{content:'접기 ▴'}
+.body{padding:0 22px 18px}
+.src1{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.src1 a{font-weight:700;overflow-wrap:anywhere}
+</style>
+<section class="band" id="domestic">
+ <div class="wrap">
+  <h2>국내 코너</h2>
+  <p class="region">정부부처 · 출연연 · 대학 · 기업 — 12.28–12.29 소식 중심</p>
+  <nav class="jump" aria-label="코너 바로가기"><a href="#gov">정부부처</a><a href="#gri">출연연</a><a href="#univ">대학</a><a href="#corp">국내 기업</a><a href="#nasa">NASA</a><a href="#jaxa">JAXA</a><a href="#esa">ESA</a><a href="#cnsa">중국</a><a href="#gcorp">해외 기업</a><a href="#materials">우주 소재 연구</a><a href="#data">우주산업 실태조사</a><a href="#watch">관전 포인트</a></nav>
+  <div id="dom"></div>
+ </div>
+</section>
+<section class="band" id="global" style="padding-top:0">
+ <div class="wrap">
+  <h2>해외 코너</h2>
+  <p class="region">NASA · JAXA · ESA · 중국(CNSA 등) · 해외 기업</p>
+  <div id="glob"></div>
+ </div>
+</section>
+<section class="band" id="materials" style="padding-top:0">
+ <div class="wrap">
+  <h2>우주 소재 연구</h2>
+  <p class="region">방사선 차폐 · 초고온 열방호 · 극저온 · 경량 구조 · 우주 현지 제조 — 최근 연구와 인프라</p>
+  <div id="mat"></div>
+ </div>
+</section>
+
+<style>
+.vs{display:grid;grid-template-columns:8em minmax(0,1fr) minmax(0,1fr);border-top:2px solid var(--ink)}
+.vs>div{padding:12px 10px;border-bottom:1px solid var(--line);font-size:15px}
+.vs .h{font-weight:900;font-size:17px}
+.vs .k{color:var(--mute);font-size:14px}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:600px){.vs{grid-template-columns:5.5em minmax(0,1fr) minmax(0,1fr)}.vs>div{font-size:14px;padding:10px 6px}}
+</style>
+<section class="band" id="data" style="background:var(--panel);border-block:1px solid var(--line)">
+ <div class="wrap">
+  <h2>2026 우주산업·항공제조산업 실태조사 (2025년 실적)</h2>
+  <div class="vs">
+   <div></div><div class="h">2025년</div><div class="h">변화와 의미</div>
+   <div class="k">우주항공 전체</div><div>매출 13조 4319억 원</div><div>전년 대비 19.9% 증가 — 민간 매출·시설 투자 확대(우주청 평가)</div>
+   <div class="k">항공제조</div><div>9조 3841억 원</div><div>22.3% 증가</div>
+   <div class="k">발사체 제작</div><div>4861억 원</div><div>1801억 원에서 169.9% 급증 — 누리호 체계종합을 한화에어로스페이스가 맡으며 매출이 민간으로 이동. 발사체 분야 첫 수백억 원대(약 600억 원) 수출</div>
+   <div class="k">위성체 제작</div><div>1조 187억 원</div><div>6140억 원에서 65.9% 증가</div>
+  </div>
+  <p class="note">출처: 우주항공청 발표(2026.12.28), 시사월드·SBS Biz 보도. 전체 결과는 우주항공청 누리집과 KOSIS에서 볼 수 있습니다.</p>
+ </div>
+</section>
+
+<style>
+.watch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.w{border-top:3px solid var(--ink);padding-top:14px}
+.w .q{font-size:13px;color:var(--mute)}
+.w h3{font-size:18px;font-weight:700;margin:4px 0 6px}
+.w p{margin:0;font-size:15px}
+@media(max-width:860px){.watch{grid-template-columns:1fr}}
+</style>
+<section class="band" id="watch">
+ <div class="wrap">
+  <h2>연말·연초 관전 포인트</h2>
+  <div class="watch">
+   <div class="w"><div class="q">12.29 (화) 21:30</div><h3>ISS 3차 우주유영</h3><p>냉각관 4개 연결·새 펌프 시험·고장 펌프 영구 보관. 성공하면 21일부터 이어진 냉각 루프 B 고장이 해결됩니다.</p></div>
+   <div class="w"><div class="q">1.6</div><h3>아르테미스 III SLS 연료 주입 시험</h3><p>오리온 없이 코어 단·RS-25 엔진 4기·고체 부스터만 쌓아 수소 누출을 점검합니다.</p></div>
+   <div class="w"><div class="q">1월 초</div><h3>아리안 6 VA272 재도전</h3><p>지상 지원설비 문제로 넘어온 유럽 기상위성 발사입니다.</p></div>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gov=[
+ {d:'12.28',t:'우주항공청 · 산업 통계',h:'2025년 우주항공산업 매출 13조 4319억 원, 19.9% 성장',p:'우주청이 매년 내는 국가승인통계 ‘우주산업 및 항공제조산업 실태조사’ 결과를 발표했습니다. 발사체 제작 매출은 4861억 원으로 전년보다 169.9% 늘었고, 위성체 제작은 1조 187억 원으로 65.9% 증가했습니다. 발사체 분야에서 처음으로 수백억 원대 수출도 나왔습니다. 오태석 청장은 민간 매출과 시설·장비 투자 확대를 긍정 신호로 꼽았습니다.',w:'누리호 민간 이전 효과가 통계로 확인 — 아래 표 참고.',s:['시사월드','https://www.sisaworld.kr/news/articleView.html?idxno=27545']},
+ {d:'12.28',t:'우주항공청 · 우주환경',h:'정지궤도 위성 지키는 ‘고에너지 전자 경보’ 정식 시작',p:'태양풍과 지구 자기장 상호작용으로 방사선대에서 빛에 가까운 속도로 가속된 2MeV 이상 전자가 늘면 위성 외피를 뚫고 내부 전자부품에 피해를 줄 수 있습니다. 미국 GOES 위성이 관측한 전자 플럭스가 15분 이상 기준값(1000 pfu) 이상이면 경보를 내고, 기준 아래로 떨어질 때까지 24시간마다 유지·해제 정보를 문자로 알립니다. 우주환경센터 누리집에서 신청할 수 있습니다.',w:'방송·통신·기상 위성이 있는 정지궤도(약 3만 6000km) 운영 안정성 강화.',s:['네이트뉴스','https://m.news.nate.com/view/20261228n13838']}
+];
+const gri=[];
+const univ=[];
+const corp=[
+ {d:'12.28 보도',t:'스페이스린텍 · 우주의약',h:'“우주에서 키운 단백질 결정, 지상보다 5~10배 커”',p:'누리호 4차 발사로 올린 6U 큐브위성 ‘비천’에서 키운 단백질 결정이 지상보다 약 5~10배 컸다고 회사가 밝혔습니다. 다만 결정 크기가 구조 분석에 어떤 이점을 주는지는 추가 분석이 필요하다고 했습니다. JW중외제약과 첫 우주 위탁연구 상업계약을 맺었고, 약 230억 원 규모 국책과제 주관기관으로 선정됐습니다.',w:'국산 발사체로 올린 위성이 ‘우주 활용 매출’로 이어진 사례.',s:['네이트뉴스 · 브릿지경제','https://news.nate.com/view/20261228n02048']}
+];
+const nasa=[
+ {d:'12.29 21:30 KST',t:'ISS · 긴급 정비',h:'오늘 밤 3차 우주유영 — 냉각관 4개 연결로 복구 마무리',p:'27일 6시간 9분 우주유영에서 고장 펌프를 떼고 약 354kg의 예비 펌프를 트러스에 고정했지만, 암모니아 냉각관 4개는 아직 연결되지 않았습니다. 3차 우주유영(미국 우주유영 104번)에서 냉각관 연결, 새 펌프 작동 시험, 고장 펌프의 영구 보관을 마칩니다.',w:'현지 중계팀 표현으로 “펌프에 심장박동은 있지만 혈관은 아직” — 오늘 밤 연결되면 냉각 이중화 복구.',s:['Space.com','https://www.space.com/space-exploration/international-space-station/watch-2-astronauts-take-a-year-end-spacewalk-to-repair-vital-iss-cooling-system-today']},
+ {d:'12.28',t:'아르테미스 III',h:'SLS ‘숏 스택’ 39B 발사대로 이동',p:'아르테미스 III용 SLS 코어 단과 RS-25 엔진 4기, 측면 고체 부스터 2개로 구성된 ‘숏 스택’이 케네디우주센터 39B 발사대로 옮겨졌습니다. 1월 6일 연료 주입 시험에서 수소 누출 여부를 점검합니다.',w:'NASA는 이탈리아우주청(ASI)에 달 기지 거주 모듈 제작도 맡겼습니다.',s:['Space.com','https://www.space.com/space-exploration/artemis/short-stack-of-giant-sls-rocket-rolls-out-space-photo-of-the-day-for-dec-28-2026']}
+];
+const jaxa=[];
+const esa=[
+ {d:'12.28',t:'발사 · 베가-C',h:'베가-C, 이탈리아 레이더 위성군 IRIDE 발사 — 올해 마지막',p:'아비오의 베가-C가 쿠루에서 이탈리아 지구관측 위성군 IRIDE의 레이더 위성들을 쏘아 올렸습니다. 베가-C의 올해 세 번째이자 마지막 비행입니다.',w:'아리안 6가 해를 넘긴 가운데 유럽 소형 발사체는 연내 임무 완수.',s:['European Spaceflight (via Space Launch Schedule)','https://www.spacelaunchschedule.com/space-news/']}
+];
+const cnsa=[];
+const gcorp=[];
+const matD=[
+ {d:'12.18 보충',t:'항우연 · 발사체 소재 공정',h:'복합재 압력용기·적층제조 후공정도 ‘소재 기술’',p:'한영민 항우연 발사체연구소장은 칼럼에서, 극저온에서 수백 기압의 헬륨을 담는 복합재 압력용기(COPV)는 금속과 복합재의 열수축 차이를 극복해야 하는 고난도 기술이라고 짚었습니다. 금속 3D 프린팅도 출력으로 끝나지 않고 열간등방압가압(HIP), 열처리, 정밀가공, 비파괴검사, 연소시험까지 이어져야 한다고 강조했습니다.',w:'소재 연구기관·발사체 개발기관·산업체를 잇는 협력체계 필요 — 오늘 실태조사에서 커진 발사체 매출이 소재 투자로 이어질지 주목.',s:['네이트뉴스','https://news.nate.com/view/20261218n01895']}
+];
+const matG=[
+ {d:'2025.10 (최근 동향)',t:'몬탄대학교 레오벤 · 알루미늄 합금',h:'우주 알루미늄 합금의 과거와 미래 — 정착 시대의 새 숙제',p:'오스트리아 몬탄대 연구진의 리뷰는 가볍고 강하며 가공이 쉬운 알루미늄 합금이 위성·우주선 구조재로 우주 탐사사를 이끌어 왔다고 정리했습니다. 그러나 장기 심우주 임무와 외계 정착에는 방사선 손상과 차폐, 열 순환, 미세운석 충돌, 수소 취성 같은 새로운 난제가 있다고 지적했습니다.',w:'항우연이 꼽은 차세대발사체용 알루미늄·리튬 합금과 같은 계열 — 극한 환경 내구성 데이터가 관건.',s:['ACS Materials Au (PMC)','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12810036/']}
+];
+const card=n=>`<details class="card"><summary><div class="meta"><span class="num">${esc(n.d)}</span><span class="tag">${esc(n.t)}</span></div><h3>${esc(n.h)}</h3><span class="more"></span></summary><div class="body"><p>${esc(n.p)}</p><div class="why"><b>의미</b> · ${esc(n.w)}</div>${n.s?`<div class="src1">출처 · ${esc(n.s[0])} · <a href="${esc(n.s[1])}" target="_blank" rel="noopener">원문 보기 ↗</a></div>`:''}</div></details>`;
+const corner=c=>`<div class="corner" id="${c.id}"><h3>${esc(c.t)}<small>${esc(c.s)}</small></h3>${c.n?`<p class="cnote">${esc(c.n)}</p>`:''}${c.items.length?`<div class="news">${c.items.map(card).join('')}</div>`:`<p class="none">새 소식 없음</p>`}</div>`;
+document.getElementById('dom').innerHTML=[
+ {id:'gov',t:'정부부처',s:'우주항공청 · 정부 R&D',items:gov},
+ {id:'gri',t:'출연연',s:'항우연 · 천문연 · 재료연 · KIST 등',n:'새로 확인된 발표가 없습니다.',items:gri},
+ {id:'univ',t:'대학',s:'연구실 · 인재 양성',n:'새로 확인된 발표가 없습니다.',items:univ},
+ {id:'corp',t:'국내 기업',s:'체계종합 · 위성 · 발사',items:corp}
+].map(corner).join('');
+document.getElementById('glob').innerHTML=[
+ {id:'nasa',t:'NASA',s:'미국 항공우주국 · 의회',items:nasa},
+ {id:'jaxa',t:'JAXA',s:'일본 우주항공연구개발기구',items:jaxa},
+ {id:'esa',t:'ESA · 유럽',s:'유럽우주국 · 회원국',items:esa},
+ {id:'cnsa',t:'중국',s:'CNSA · CASC · CMSA',n:'새로 확인된 발표가 없습니다.',items:cnsa},
+ {id:'gcorp',t:'해외 기업',s:'SpaceX 등',n:'새로 확인된 발표가 없습니다. 팰컨 9 USSF-494가 30일 발사 대기 중입니다.',items:gcorp}
+].map(corner).join('');
+document.getElementById('mat').innerHTML=[
+ {id:'matd',t:'국내 소재 연구',s:'출연연 · 대학 · 인프라',items:matD},
+ {id:'matg',t:'해외 소재 연구',s:'NASA · 대학 · ISS 실험',n:'새로 확인된 발표가 없습니다.',items:matG}
+].map(corner).join('');
+
+const ms=[
+ {y:2026.0,l:'지난주',s:'고흥 확정 · 전략 의결',hot:1},
+ {y:2027.0,l:'2027',s:'고체발사체 · 나로 민간 발사장'},
+ {y:2028.2,l:'2028',s:'제2우주센터 착공'},
+ {y:2030.0,l:'2030',s:'누리호 연 2회+ · 달 착륙'},
+ {y:2033.0,l:'2033',s:'1단 해상 회수 시험'},
+ {y:2034.0,l:'2034',s:'제2우주센터 완공'},
+ {y:2035.0,l:'2035',s:'연 20회 발사 역량'}
+];
+const s=document.getElementById('trajsvg');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const narrow=W<520,pl=narrow?18:30,pr=narrow?18:30,pt=40,pb=46;
+ const x=y=>pl+(y-2026)/9*(W-pl-pr);
+ const yv=t=>H-pb-Math.pow((t-2026)/9,0.62)*(H-pt-pb);
+ let d='';for(let t=2026;t<=2035.001;t+=0.1){d+=(d?'L':'M')+x(t).toFixed(1)+' '+yv(t).toFixed(1)}
+ let stars='';for(let i=0;i<60;i++){const a=(i*97)%W,b=(i*53)%(H-pb);stars+=`<circle cx="${a}" cy="${b}" r="${i%7?0.8:1.4}" fill="#fff" opacity="${0.15+(i%5)*0.08}"/>`}
+ let ticks='';if(!narrow){for(let t=2026;t<=2035;t++)ticks+=`<text x="${x(t)}" y="${H-18}" fill="#6f7894" font-size="12" text-anchor="middle" font-family="Space Grotesk">${t}</text>`}
+ else{[2026,2030,2035].forEach(t=>ticks+=`<text x="${x(t)}" y="${H-18}" fill="#6f7894" font-size="12" text-anchor="${t==2026?'start':t==2035?'end':'middle'}" font-family="Space Grotesk">${t}</text>`)}
+ const pts=narrow?ms.filter((m,i)=>[0,3,5,6].includes(i)):ms;
+ let marks='';pts.forEach((m,i)=>{
+  const cx=x(m.y),cy=yv(m.y),above=i%2===0;
+  const anchor=cx<W*0.2?'start':cx>W*0.8?'end':'middle';
+  const ty=above?cy-30:cy+26;
+  marks+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${above?cy-18:cy+12}" stroke="#3a4670"/>`
+   +`<circle cx="${cx}" cy="${cy}" r="${m.hot?8:5}" fill="${m.hot?'#ff5a48':'#eef1f8'}" stroke="#070a14" stroke-width="2"/>`
+   +(m.hot?`<circle cx="${cx}" cy="${cy}" r="14" fill="none" stroke="#ff5a48" opacity=".5"><animate attributeName="r" values="8;18;8" dur="2.4s" repeatCount="indefinite"/></circle>`:'')
+   +`<text x="${cx}" y="${ty}" text-anchor="${anchor}" font-size="12" fill="${m.hot?'#ff8f80':'#97a0b8'}" font-family="Space Grotesk">${esc(m.l)}</text>`
+   +`<text x="${cx}" y="${ty+15}" text-anchor="${anchor}" font-size="${narrow?12:13}" fill="#eef1f8" font-family="Noto Sans KR" font-weight="500">${esc(m.s)}</text>`;
+ });
+ s.innerHTML=`<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff5a48"/><stop offset="1" stop-color="#7aa2ff"/></linearGradient></defs>${stars}<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="#222a40"/>${ticks}<path d="${d}" fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>${marks}`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
