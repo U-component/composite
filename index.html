@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-Space 브리핑 01.02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 관제실 아침 브리핑 — 간결, 사실 중심
+   IDEA: 발사 관제 콘솔의 비행 궤적 기록지
+   PICTURE: 2026→2035 한국 우주 로드맵 상승 궤적
+   COLOUR/TYPE: 라벤더 바탕, 깊은 우주색 히어로, 적색 하나 / Noto Sans KR 900 + Space Grotesk 숫자
+   LAYOUT: 히어로 → 수치 → 국내·해외 코너 → 데이터 → 관전 포인트 */
+:root{color-scheme:light dark;--bg:light-dark(#e9e3f7,#1b1530);--panel:light-dark(#faf8ff,#251d3d);--ink:light-dark(#0c1222,#eef1f8);--mute:light-dark(#566079,#a8a3c0);--line:light-dark(#d3c9ec,#3a2f5a);--red:light-dark(#d62f22,#ff5a48);--blue:light-dark(#1a4fd6,#8fb0ff);--hero:#070a14;--heroInk:#eef1f8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);font-weight:900;margin-bottom:18px}
+.num{font-family:"Space Grotesk","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+html{scroll-padding-top:72px}
+a{color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--hero);color:var(--heroInk);background-image:radial-gradient(1200px 500px at 85% 0%,#1a2550 0%,transparent 60%),radial-gradient(600px 300px at 10% 100%,#2a1020 0%,transparent 70%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:stretch}
+.date{color:#97a0b8;font-size:15px;margin-bottom:14px}
+.date b{color:#ff5a48;font-weight:700}
+.hero h1{font-size:clamp(32px,4.4vw,52px);font-weight:900;line-height:1.08}
+.lede{color:#c9cfdf;font-size:17px;margin:18px 0 0;max-width:34em}
+.today{margin-top:24px;border:1px solid #2b3558;border-radius:14px;padding:16px 18px;background:#0d1328}
+.today .t{font-size:14px;color:#97a0b8}
+.today p{margin:6px 0 0;font-size:15px;color:#dfe4f0}
+.today p+p{margin-top:8px;padding-top:8px;border-top:1px solid #1e2744}
+.hero .fig{min-height:400px}
+.figcap{font-size:13px;color:#8d96ad;margin-top:6px}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.hero .fig{min-height:340px}}
+</style>
+<header class="band hero">
+ <div class="wrap hgrid">
+  <div>
+   <div class="date">K-Space 데일리 브리핑 · <b>2027년 1월 2일 (토)</b></div>
+   <h1>2027년 첫 브리핑 — 우주청 “누리호 6차·달 착륙선 차질 없이”, 美는 4년 만에 NASA 수권법</h1>
+   <p class="lede">오태석 우주청장이 신년사에서 핵심 임무 완수, 기업 금융 지원, 우주제조·우주바이오 신산업, 지역 산업벨트의 4대 과제를 내놨습니다. 미국에서는 달 기지와 2032년까지의 ISS 운영을 담은 NASA 수권법이 발효됐고, 유럽에서는 ICEYE의 아비오 인수 심사가 재개됐습니다. 2027년 세계 궤도 발사는 아직 한 번도 없었습니다.</p>
+   <div class="today">
+    <div class="t">새해 첫 주 일정</div>
+    <p><b>1.7</b> — 伊 CONSOB, ICEYE의 아비오 인수 서류 심사 마감.</p>
+    <p><b>1.8</b> — 팰컨 9 USSF-494 재도전(목표 또 변경).</p>
+    <p><b>1.11 오전 KST</b> — H3, 일본 정보수집위성 발사.</p>
+   </div>
+  </div>
+  <div>
+   <div class="fig"><svg id="trajsvg" role="img" aria-label="2026년부터 2035년까지 한국 우주수송 로드맵 궤적"></svg></div>
+   <div class="figcap">우주수송 역량 확대 전략 일정 궤적 · 우주항공청 발표와 언론 보도 기준, 일정은 변경될 수 있음</div>
+  </div>
+ </div>
+</header>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.kpi{background:var(--panel);padding:20px}
+.kpi .v{font-size:clamp(28px,3.2vw,40px);font-weight:700;line-height:1.1}
+.kpi .v small{font-size:.5em;font-weight:500;margin-left:2px}
+.kpi .l{font-size:15px;font-weight:700;margin-top:6px}
+.kpi .d{font-size:14px;color:var(--mute);margin-top:2px}
+.up{color:var(--red)}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.kpis{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-bottom:0">
+ <div class="wrap kpis">
+  <div class="kpi"><div class="v num">4<small>대 과제</small></div><div class="l">우주청 2027 신년 과제</div><div class="d">임무·금융·신산업·지역</div></div>
+  <div class="kpi"><div class="v num">2032<small>년</small></div><div class="l">NASA 수권법의 ISS 운영 시한</div><div class="d">2032년 9월까지 · 안전 조건부</div></div>
+  <div class="kpi"><div class="v num">€2.05<small>B</small></div><div class="l">ICEYE의 아비오 인수 제안</div><div class="d">伊 심사 1.7 마감</div></div>
+  <div class="kpi"><div class="v num">0<small>회</small></div><div class="l">2027년 궤도 발사</div><div class="d">1.2 기준 · 아직 없음</div></div>
+ </div>
+</section>
+
+<style>
+.news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.card .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:6px}
+.tag{border:1px solid var(--line);border-radius:99px;padding:0 9px}
+.card h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.card p{margin:0;font-size:15.5px;color:var(--ink)}
+.card .why{margin-top:10px;font-size:14px;color:var(--mute)}
+.card .why b{color:var(--red);font-weight:700}
+@media(max-width:760px){.news{grid-template-columns:1fr}}
+.region{font-size:15px;color:var(--mute);margin:-8px 0 14px}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.jump a{display:inline-flex;align-items:center;min-height:36px;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:4px 13px;color:var(--ink);background:var(--panel)}
+.jump a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.corner{margin-top:30px}
+.corner>h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:21px;font-weight:900;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+.corner>h3 small{font-size:14px;font-weight:500;color:var(--mute)}
+.cnote{font-size:14px;color:var(--mute);margin:-4px 0 12px}
+.none{font-size:15px;color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:14px 18px;margin:0}
+details.card summary{list-style:none;cursor:pointer;padding:18px 22px;border-radius:14px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary:hover h3{text-decoration:underline;text-underline-offset:3px}
+details.card summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.more{font-size:13px;color:var(--blue)}
+.more::after{content:'내용·출처 보기 ▾'}
+details[open] .more::after{content:'접기 ▴'}
+.body{padding:0 22px 18px}
+.src1{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.src1 a{font-weight:700;overflow-wrap:anywhere}
+</style>
+<section class="band" id="domestic">
+ <div class="wrap">
+  <h2>국내 코너</h2>
+  <p class="region">정부부처 · 출연연 · 대학 · 기업 — 12.31–1.2 새해 연휴 소식</p>
+  <nav class="jump" aria-label="코너 바로가기"><a href="#gov">정부부처</a><a href="#gri">출연연</a><a href="#univ">대학</a><a href="#corp">국내 기업</a><a href="#nasa">NASA</a><a href="#jaxa">JAXA</a><a href="#esa">ESA</a><a href="#cnsa">중국</a><a href="#gcorp">해외 기업</a><a href="#materials">우주 소재 연구</a><a href="#data">2027 주요 일정</a><a href="#watch">관전 포인트</a></nav>
+  <div id="dom"></div>
+ </div>
+</section>
+<section class="band" id="global" style="padding-top:0">
+ <div class="wrap">
+  <h2>해외 코너</h2>
+  <p class="region">NASA · JAXA · ESA · 중국(CNSA 등) · 해외 기업</p>
+  <div id="glob"></div>
+ </div>
+</section>
+<section class="band" id="materials" style="padding-top:0">
+ <div class="wrap">
+  <h2>우주 소재 연구</h2>
+  <p class="region">방사선 차폐 · 초고온 열방호 · 극저온 · 경량 구조 · 우주 현지 제조 — 최근 연구와 인프라</p>
+  <div id="mat"></div>
+ </div>
+</section>
+
+<style>
+.vs{display:grid;grid-template-columns:8em minmax(0,1fr) minmax(0,1fr);border-top:2px solid var(--ink)}
+.vs>div{padding:12px 10px;border-bottom:1px solid var(--line);font-size:15px}
+.vs .h{font-weight:900;font-size:17px}
+.vs .k{color:var(--mute);font-size:14px}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:600px){.vs{grid-template-columns:5.5em minmax(0,1fr) minmax(0,1fr)}.vs>div{font-size:14px;padding:10px 6px}}
+</style>
+<section class="band" id="data" style="background:var(--panel);border-block:1px solid var(--line)">
+ <div class="wrap">
+  <h2>2027년에 지켜볼 우주 일정</h2>
+  <div class="vs">
+   <div></div><div class="h">임무</div><div class="h">의미</div>
+   <div class="k">1월</div><div>H3 정보수집위성(1.11 KST) · 스타라이너-1 무인 비행(1.19 목표)</div><div>일본 H3 발사 리듬 회복, 보잉 유인 인증 관문</div>
+   <div class="k">2월</div><div>루미르 ‘루미르X-1’ — 팰컨 9 트랜스포터-19</div><div>국내 민간 0.3m급 SAR 위성, 본체·탑재체 자체 개발</div>
+   <div class="k">2.27</div><div>H3 12호기, 日 방위성 우주영역인식 위성</div><div>일본의 전용 우주감시 위성</div>
+   <div class="k">상반기</div><div>中 멍저우 1호 + 창정 10A 첫 무인 비행 · 쉰톈 우주망원경</div><div>중국 유인 달 탐사 준비의 핵심 시험</div>
+   <div class="k">하반기</div><div>누리호 6차 발사</div><div>우주청 신년사 ‘핵심 임무’ 1순위 · 민간 체계종합 반복 발사</div>
+  </div>
+  <p class="note">정정: 12.31 브리핑은 팰컨 9 USSF-494 재도전을 1월 4일로 적었지만, 1월 2일 기준 발사 추적 사이트의 목표는 1월 8일로 다시 바뀌었습니다. 일정은 계속 바뀔 수 있습니다.</p>
+ </div>
+</section>
+
+<style>
+.watch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.w{border-top:3px solid var(--ink);padding-top:14px}
+.w .q{font-size:13px;color:var(--mute)}
+.w h3{font-size:18px;font-weight:700;margin:4px 0 6px}
+.w p{margin:0;font-size:15px}
+@media(max-width:860px){.watch{grid-template-columns:1fr}}
+</style>
+<section class="band" id="watch">
+ <div class="wrap">
+  <h2>새해 첫 주 관전 포인트</h2>
+  <div class="watch">
+   <div class="w"><div class="q">1.7</div><h3>ICEYE–아비오 심사 결론</h3><p>伊 금융감독기관이 승인하면 ICEYE가 주주에게 조건을 공식 제시. 정부의 ‘골든 파워’ 심사는 따로 남아 있음.</p></div>
+   <div class="w"><div class="q">1.8</div><h3>팰컨 9 USSF-494</h3><p>날씨로 해를 넘긴 미 우주군 데이터망 위성 발사. 2027년 스페이스X 첫 궤도 발사 후보 중 하나.</p></div>
+   <div class="w"><div class="q">1.11 오전 KST</div><h3>H3 정보수집위성</h3><p>다네가시마에서 광학 정찰위성 발사. 아리안 6 VA272도 1월 초 재도전.</p></div>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gov=[
+ {d:'1.1',t:'우주항공청 · 신년사',h:'오태석 청장 “대체불가 우주항공 강국” — 2027년 4대 중점 과제',p:'첫째, 누리호 6차 발사와 다목적실용위성 등 첨단 위성 개발·발사, 달 착륙선과 달 궤도 통신위성 사업을 차질 없이 추진하고 발사체 다양화와 발사 인프라 확충에 나섭니다. 둘째, 올해 새로 우주항공이 포함된 ‘국민성장펀드’와 연계해 대규모 성장 자금을 공급하고 맞춤형 금융 지원을 마련합니다. 셋째, 저궤도·미세중력을 활용한 우주제조·우주바이오 기반을 만들고 AI 자율비행 등 항공기술을 키웁니다. 넷째, 사천을 중심으로 고흥·진주·창원을 잇는 산업벨트를 지방 주도 성장 모델로 육성합니다.',w:'‘우주제조·우주바이오’가 국가 과제로 명시 — 스페이스린텍 등 우주 제조 기업과 우주 소재 연구에 직접 닿는 대목.',s:['데일리안','https://www.dailian.co.kr/news/view/1734590/%EC%98%A4%ED%83%9C%EC%84%9D-%EC%B2%AD%EC%9E%A5-%E2%80%9C%EC%98%AC%ED%95%B4-%EC%9A%B0%EC%A3%BC%ED%95%AD%EA%B3%B5-%EB%8C%80%EA%B7%9C%EB%AA%A8-2027']}
+];
+const gri=[];
+const univ=[];
+const corp=[
+ {d:'12.22 (최근 동향)',t:'루미르 · SAR 위성',h:'자체 개발 SAR 위성 ‘루미르X-1’, 2월 팰컨 9로 발사',p:'루미르는 0.3m급 초고해상도 소형 SAR 위성 루미르X-1의 제작과 우주환경시험을 마치고 미국 반덴버그 기지로 옮겼습니다. 스페이스X 트랜스포터-19 임무로 2027년 2월께 발사할 예정이며, 발사체 일정에 따라 바뀔 수 있습니다. 150kg급으로 탑재체와 본체를 모두 자체 개발했고, 2031년까지 30기 이상의 SAR 군집을 구축할 계획입니다.',w:'2027년 국내 민간 위성 발사의 첫 주자 — 위성 제조에서 영상 서비스 사업으로 확장.',s:['머니투데이','https://www.mt.co.kr/stock/2026/12/22/2026122214384652759']}
+];
+const nasa=[
+ {d:'12.30 서명',t:'미국 의회 · 정책',h:'NASA 수권법 2026 발효 — 2022년 이후 첫 재승인',p:'트럼프 대통령이 12월 30일 NASA 수권법(H.R. 7273)에 서명했습니다. 2027 회계연도 NASA의 방향과 승인 예산 수준을 정한 법으로, 달 표면 기지의 초기 요소를 2030년 말까지 우선 배치하도록 하고, 안전 조건 아래 ISS를 2032년 9월까지 지원하며, 상업 저궤도 개발 프로그램을 만듭니다. 대만과의 민간 우주협력 조항(TASA법)도 포함됐습니다. 다만 실제 예산은 별도 세출법으로 정해집니다.',w:'미국이 달 기지·상업 정거장으로 가는 길을 법으로 굳힘 — 아르테미스 협정국 한국의 협력 공간도 여기서 정해짐.',s:['SpacePolicyOnline','https://spacepolicyonline.com/news/trump-signs-2026-nasa-authorization-into-law/']}
+];
+const jaxa=[];
+const esa=[
+ {d:'12.31',t:'유럽 산업 · 인수합병',h:'伊 CONSOB, ICEYE의 20.5억 유로 아비오 인수 심사 재개',p:'핀란드 위성 기업 ICEYE가 베가-C 제작사인 이탈리아 아비오를 인수하려는 20.5억 유로 규모 제안에 대해, 이탈리아 금융시장 감독기관 CONSOB가 15일간의 중단 끝에 심사를 다시 시작했습니다. 심사 기간은 1월 7일에 끝납니다. 승인되면 ICEYE가 주주들에게 조건을 공식 제시할 수 있지만, 정부의 ‘골든 파워’ 심사는 따로 남아 있습니다.',w:'위성 운영사가 발사체 기업을 사는 수직 통합 — 한국의 발사-위성 계열화 흐름과 비교해 볼 사례.',s:['Hype · European Spaceflight 외','https://hype.aero/cluster/italys-consob-resumes-review-of-iceyes-2-05-billion-bid-for-avio/880035c4-11b5-43d5-94b1-b0b24a01b3ba/']}
+];
+const cnsa=[
+ {d:'2027 계획',t:'중국 유인 달 탐사 · 우주망원경',h:'2027년 초 멍저우 1호·창정 10A 첫 무인 비행, 쉰톈 망원경 발사 계획',p:'중국은 2027년 초 유인 달 탐사용 신형 우주선 멍저우의 첫 무인 궤도 비행을 완성형 창정 10A 로켓으로 수행할 계획입니다. 같은 시기 톈궁 정거장과 함께 궤도를 도는 대형 우주망원경 쉰톈도 발사할 예정입니다.',w:'2026년 99회 발사 기록에 이어, 2027년은 중국 유인 달 탐사 준비가 본격 시험대에 오르는 해.',s:['Wikipedia · 2027 in spaceflight','https://en.wikipedia.org/wiki/2027_in_spaceflight']}
+];
+const gcorp=[
+ {d:'1.2 보도',t:'로켓랩 · NASA 과학위성',h:'로켓랩, 올해 NASA 과학위성 3건 발사 예정',p:'로켓랩이 NASA의 태양에너지 관측(TSIS-2)과 지구 기후 관측(PolSIR) 프로젝트를 위해 일렉트론 로켓을 세 차례 뉴질랜드에서 발사할 예정입니다. NASA의 소형 발사체 조달 프로그램(VADR, 10년간 최대 3억 달러) 안에서 진행되며, 개별 계약 금액은 공개되지 않았습니다.',w:'소형 전용 발사 시장의 정부 수요 — 국내 소형 발사체 기업들이 노리는 시장.',s:['제민일보','https://www.jemin.com/news/articleView.html?idxno=856910']},
+ {d:'1.2 기준',t:'SpaceX · 일정',h:'USSF-494 목표 1월 8일로 다시 변경 — 2027년 궤도 발사는 아직 0회',p:'발사 추적 사이트 KeepTrack은 1월 2일 기준 2027년 궤도 발사 시도가 아직 없다고 집계했습니다. 날씨로 연기된 팰컨 9 USSF-494는 1월 8일, 아마존 레오 위성을 싣는 팰컨 9은 1월 7일로 올라와 있습니다.',w:'연휴 동안 세계 발사장이 쉬어 가는 중 — 다음 주부터 2027년 발사 시즌 시작.',s:['KeepTrack','https://keeptrack.space/launches/2027']}
+];
+const matD=[
+ {d:'2026.6 보도 (최근 동향)',t:'KIST 우주용복합소재연구단',h:'ISS 밖에서 6개월 버틴 국산 BNNT 복합소재',p:'KIST 연구단의 질화붕소나노튜브(BNNT) 복합소재가 ISS 바깥에 6개월 노출 실험을 거쳤습니다. 우주방사선 속에서도 성능을 유지했고 230℃에서도 변형 없이 버텼으며, 원자산소 때문에 표면이 약간 부식됐지만 기능에는 큰 영향이 없었습니다. 연구단은 30% 더 가벼운 구조체, 10배 높은 방사선 차폐, 50% 높은 열전도 소재를 목표로 하고 있습니다.',w:'신년사의 ‘우주제조·우주바이오’와 함께, 실제 우주 검증 이력을 가진 국산 소재를 늘리는 것이 2027년 과제.',s:['디지털타임스','https://www.dt.co.kr/article/12069869']}
+];
+const matG=[
+ {d:'2026 (최근 동향)',t:'방사선 방호 학술지 · 리뷰',h:'달 표토를 방사선 차폐재로 — 측정·모델·실험 종합 리뷰',p:'이 리뷰는 달 표면·궤도 관측, 방사선 수송 모델링, 빔·중성자 투과 실험을 한데 모아, 달 표토를 거주시설 차폐재로 현지 활용(ISRU)할 수 있는지 평가했습니다. 은하우주선이 표토와 부딪혀 생기는 2차 고속 중성자까지 따져야 한다는 점을 정리했습니다.',w:'12.31 브리핑에서 소개한 ‘표토 + 수소 풍부 소재’ 다층 차폐 연구의 근거가 되는 종합 자료.',s:['Journal of Radiological Protection (IOP)','https://iopscience.iop.org/article/10.1088/1361-6498/ae7d37/pdf']}
+];
+const card=n=>`<details class="card"><summary><div class="meta"><span class="num">${esc(n.d)}</span><span class="tag">${esc(n.t)}</span></div><h3>${esc(n.h)}</h3><span class="more"></span></summary><div class="body"><p>${esc(n.p)}</p><div class="why"><b>의미</b> · ${esc(n.w)}</div>${n.s?`<div class="src1">출처 · ${esc(n.s[0])} · <a href="${esc(n.s[1])}" target="_blank" rel="noopener">원문 보기 ↗</a></div>`:''}</div></details>`;
+const corner=c=>`<div class="corner" id="${c.id}"><h3>${esc(c.t)}<small>${esc(c.s)}</small></h3>${c.n?`<p class="cnote">${esc(c.n)}</p>`:''}${c.items.length?`<div class="news">${c.items.map(card).join('')}</div>`:`<p class="none">새 소식 없음</p>`}</div>`;
+document.getElementById('dom').innerHTML=[
+ {id:'gov',t:'정부부처',s:'우주항공청 · 정부 R&D',items:gov},
+ {id:'gri',t:'출연연',s:'항우연 · 천문연 · 재료연 · KIST 등',n:'연휴라 새로 확인된 발표가 없습니다.',items:gri},
+ {id:'univ',t:'대학',s:'연구실 · 인재 양성',n:'연휴라 새로 확인된 발표가 없습니다.',items:univ},
+ {id:'corp',t:'국내 기업',s:'체계종합 · 위성 · 발사',items:corp}
+].map(corner).join('');
+document.getElementById('glob').innerHTML=[
+ {id:'nasa',t:'NASA',s:'미국 항공우주국 · 의회',items:nasa},
+ {id:'jaxa',t:'JAXA',s:'일본 우주항공연구개발기구',n:'새 발표가 없습니다. H3 정보수집위성 발사가 1월 11일 오전(KST)으로 예정돼 있습니다.',items:jaxa},
+ {id:'esa',t:'ESA · 유럽',s:'유럽우주국 · 회원국',items:esa},
+ {id:'cnsa',t:'중국',s:'CNSA · CASC · CMSA',items:cnsa},
+ {id:'gcorp',t:'해외 기업',s:'SpaceX 등',items:gcorp}
+].map(corner).join('');
+document.getElementById('mat').innerHTML=[
+ {id:'matd',t:'국내 소재 연구',s:'출연연 · 대학 · 인프라',items:matD},
+ {id:'matg',t:'해외 소재 연구',s:'NASA · 대학 · ISS 실험',items:matG}
+].map(corner).join('');
+
+const ms=[
+ {y:2026.0,l:'지난주',s:'고흥 확정 · 전략 의결',hot:1},
+ {y:2027.0,l:'2027',s:'고체발사체 · 나로 민간 발사장'},
+ {y:2028.2,l:'2028',s:'제2우주센터 착공'},
+ {y:2030.0,l:'2030',s:'누리호 연 2회+ · 달 착륙'},
+ {y:2033.0,l:'2033',s:'1단 해상 회수 시험'},
+ {y:2034.0,l:'2034',s:'제2우주센터 완공'},
+ {y:2035.0,l:'2035',s:'연 20회 발사 역량'}
+];
+const s=document.getElementById('trajsvg');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const narrow=W<520,pl=narrow?18:30,pr=narrow?18:30,pt=40,pb=46;
+ const x=y=>pl+(y-2026)/9*(W-pl-pr);
+ const yv=t=>H-pb-Math.pow((t-2026)/9,0.62)*(H-pt-pb);
+ let d='';for(let t=2026;t<=2035.001;t+=0.1){d+=(d?'L':'M')+x(t).toFixed(1)+' '+yv(t).toFixed(1)}
+ let stars='';for(let i=0;i<60;i++){const a=(i*97)%W,b=(i*53)%(H-pb);stars+=`<circle cx="${a}" cy="${b}" r="${i%7?0.8:1.4}" fill="#fff" opacity="${0.15+(i%5)*0.08}"/>`}
+ let ticks='';if(!narrow){for(let t=2026;t<=2035;t++)ticks+=`<text x="${x(t)}" y="${H-18}" fill="#6f7894" font-size="12" text-anchor="middle" font-family="Space Grotesk">${t}</text>`}
+ else{[2026,2030,2035].forEach(t=>ticks+=`<text x="${x(t)}" y="${H-18}" fill="#6f7894" font-size="12" text-anchor="${t==2026?'start':t==2035?'end':'middle'}" font-family="Space Grotesk">${t}</text>`)}
+ const pts=narrow?ms.filter((m,i)=>[0,3,5,6].includes(i)):ms;
+ let marks='';pts.forEach((m,i)=>{
+  const cx=x(m.y),cy=yv(m.y),above=i%2===0;
+  const anchor=cx<W*0.2?'start':cx>W*0.8?'end':'middle';
+  const ty=above?cy-30:cy+26;
+  marks+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${above?cy-18:cy+12}" stroke="#3a4670"/>`
+   +`<circle cx="${cx}" cy="${cy}" r="${m.hot?8:5}" fill="${m.hot?'#ff5a48':'#eef1f8'}" stroke="#070a14" stroke-width="2"/>`
+   +(m.hot?`<circle cx="${cx}" cy="${cy}" r="14" fill="none" stroke="#ff5a48" opacity=".5"><animate attributeName="r" values="8;18;8" dur="2.4s" repeatCount="indefinite"/></circle>`:'')
+   +`<text x="${cx}" y="${ty}" text-anchor="${anchor}" font-size="12" fill="${m.hot?'#ff8f80':'#97a0b8'}" font-family="Space Grotesk">${esc(m.l)}</text>`
+   +`<text x="${cx}" y="${ty+15}" text-anchor="${anchor}" font-size="${narrow?12:13}" fill="#eef1f8" font-family="Noto Sans KR" font-weight="500">${esc(m.s)}</text>`;
+ });
+ s.innerHTML=`<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ff5a48"/><stop offset="1" stop-color="#7aa2ff"/></linearGradient></defs>${stars}<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="#222a40"/>${ticks}<path d="${d}" fill="none" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/>${marks}`;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
